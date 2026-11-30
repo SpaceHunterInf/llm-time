@@ -283,6 +283,10 @@ def collect_dashboard_telemetry(workspace_root: Path) -> dict[str, Any]:
         for d in runs_dir.iterdir():
             if d.is_dir() and d.name.startswith("gate8b_s"):
                 superseded_shards.add(d.name)
+    if (runs_dir / "alphadesk_v4_decoupling_gate1_8streams").is_dir() and runs_dir.is_dir():
+        for d in runs_dir.iterdir():
+            if d.is_dir() and d.name.startswith("v4_gate1_"):
+                superseded_shards.add(d.name)
 
     if runs_dir.is_dir():
         for run_subdir in sorted(runs_dir.iterdir()):

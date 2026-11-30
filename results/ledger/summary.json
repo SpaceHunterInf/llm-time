@@ -1,18 +1,18 @@
 {
   "by_model": {
     "Qwen/Qwen3-8B": {
-      "calls": 735,
-      "input_tokens": 1266448,
-      "output_tokens": 117941,
+      "calls": 1094,
+      "input_tokens": 1890660,
+      "output_tokens": 301749,
       "thinking_tokens": 0,
       "usd": 0.0
     },
     "gemini-3.8-flash": {
-      "calls": 86244,
-      "input_tokens": 159003442,
-      "output_tokens": 7432415,
-      "thinking_tokens": 6360707,
-      "usd": 170.417085
+      "calls": 89806,
+      "input_tokens": 167421943,
+      "output_tokens": 8973584,
+      "thinking_tokens": 6384595,
+      "usd": 182.594706
     },
     "gemini-4-hydrogen": {
       "calls": 7795,
@@ -44,15 +44,15 @@
     }
   },
   "by_phase": {
-    "dev": 214.999747
+    "dev": 227.177388
   },
   "credit_pool_usd": 70000.0,
   "monitor_contact_masked": "gs***@gmail.com",
-  "remaining_credit_pool_usd": 69785.0003,
-  "total_calls": 95718,
-  "total_input_tokens": 178198214,
-  "total_output_tokens": 8451134,
-  "total_thinking_tokens": 8635601,
-  "total_usd": 214.999747,
-  "updated_at_utc": "2026-11-28T19:28:31.514653+00:00"
+  "remaining_credit_pool_usd": 69772.8226,
+  "total_calls": 99639,
+  "total_input_tokens": 187240927,
+  "total_output_tokens": 10176111,
+  "total_thinking_tokens": 8659489,
+  "total_usd": 227.177388,
+  "updated_at_utc": "2026-11-30T23:06:20.949486+00:00"
 }

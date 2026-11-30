@@ -2258,6 +2258,113 @@ def _render_qwen8b_keep_or_apply_card(mrep: dict[str, Any]) -> str:
     )
 
 
+def _render_alphadesk_v4_decoupling_card(mrep: dict[str, Any]) -> str:
+    """Render `AlphaDesk-v0.4` Traps + Official Ken French Real Replay & Calibrated Decoupling Bento Card."""
+    run_id = str(mrep.get("run_id", "alphadesk_v4_decoupling"))
+    main_mdl = str(mrep.get("main_model", "gemini-3.8-flash"))
+    qwen_mdl = str(mrep.get("qwen_drafter_model", "Qwen/Qwen3-8B"))
+    n_ss = int(mrep.get("n_stream_seeds", 0))
+    streams = mrep.get("streams", [])
+    usd = float(mrep.get("total_run_usd", 0.0))
+    arms = mrep.get("arms", [])
+    overall = mrep.get("overall_by_arm", {})
+    by_trk = mrep.get("by_track_arm", {})
+    pcon = mrep.get("paired_contrasts", {})
+
+    arm_labels = {
+        "monolithic_2call": ("Monolithic 2-Pass + Ledger", "MATCHED BUDGET", "neutral"),
+        "srn_baseline": ("SRN Periodic Notes", "LIT BASELINE", "neutral"),
+        "sgeh_vbq_v3": ("Directive-SGEH-VBQ", "CONTROLLER", "accent"),
+        "decoupled_uncalibrated": ("Drafter + Uncalibrated Judge", "ABLATION · VERBAL", "amber"),
+        "decoupled_calibrated": ("Drafter + Calibrated Judge (Ours)", "OURS · SAME-MODEL", "emerald"),
+        "qwen8b_drafter_cal": ("Qwen3-8B Drafter + Calibrated Judge", "OURS · CROSS-SCALE", "emerald"),
+    }
+
+    def _build_table(arm_dict: dict[str, Any]) -> str:
+        rows: list[str] = []
+        for a in arms:
+            if a not in arm_dict:
+                continue
+            d = arm_dict[a]
+            lbl, btxt, btone = arm_labels.get(a, (a, "ARM", "neutral"))
+            hl = ' class="row-highlight"' if a in ("decoupled_calibrated", "qwen8b_drafter_cal") else ""
+            rows.append(
+                f"<tr{hl}>"
+                f'<td><strong>{esc(lbl)}</strong> <span class="badge badge-{btone}">{esc(btxt)}</span></td>'
+                f'<td class="num mono"><strong>{float(d.get("post_dp_utility_pct", 0.0)):.2f}%</strong></td>'
+                f'<td class="num mono">{float(d.get("full_dp_utility_pct", 0.0)):.2f}%</td>'
+                f'<td class="num mono"><strong>{_fmt_signed(float(d.get("crps_skill_pct", 0.0)), 2)}%</strong></td>'
+                f'<td class="num mono">{float(d.get("mean_crps", 0.0)):.2f}</td>'
+                f'<td class="num mono">{float(d.get("coverage_80_pct", 0.0)):.1f}%</td>'
+                f'<td class="num mono">{float(d.get("brier_regime_shift", 0.0)):.4f}</td>'
+                f'<td class="num mono">{float(d.get("mean_probes", 0.0)):.1f}</td>'
+                f'<td class="num mono">{float(d.get("mean_calls", 0.0)):.0f}</td>'
+                f'<td class="num mono">${float(d.get("mean_usd", 0.0)):.4f}</td>'
+                f"</tr>"
+            )
+        return (
+            '<div class="table-wrap"><table class="data-table compact-table">'
+            '<thead><tr><th>Method</th><th class="num">Post-W1 DP (%)</th><th class="num">Full DP (%)</th>'
+            '<th class="num">CRPS Skill (%)</th><th class="num">Mean CRPS ↓</th><th class="num">80% Cov</th>'
+            '<th class="num">Break Brier ↓</th><th class="num">Probes</th><th class="num">Calls</th>'
+            '<th class="num">USD</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+        )
+
+    c_notes: list[str] = []
+    for ck, clbl in (
+        ("util__cal_minus_monolithic", "DP Util (Calibrated − Monolithic)"),
+        ("crps_skill__cal_minus_monolithic", "CRPS Skill (Calibrated − Monolithic)"),
+        ("crps_skill__cal_minus_uncalibrated", "CRPS Skill (Calibrated − Uncalibrated)"),
+        ("util__qwen8b_cal_minus_monolithic", "DP Util (Qwen8B+Cal − Monolithic)"),
+    ):
+        if ck in pcon:
+            cv = pcon[ck]
+            c_notes.append(
+                f'<strong>{esc(clbl)}: {_fmt_signed(float(cv.get("mean", 0.0)), 2)} '
+                f'[{_fmt_signed(float(cv.get("ci95", [0.0, 0.0])[0]), 1)}, {_fmt_signed(float(cv.get("ci95", [0.0, 0.0])[1]), 1)}]</strong>'
+            )
+
+    sub_panels = [
+        f'<div class="chart-panel">'
+        f'<div class="chart-panel-title">Co-Primary Overall Leaderboard (<code>M = {n_ss}</code> Streams){(" · " + " · ".join(c_notes)) if c_notes else ""}</div>'
+        f"{_build_table(overall)}"
+        f"</div>"
+    ]
+    if by_trk.get("trap"):
+        sub_panels.append(
+            f'<div class="chart-panel">'
+            f'<div class="chart-panel-title">Mode A: <code>AlphaDesk-v0.4</code> Pull-Forward, Consensus-Spin &amp; Twin Traps (Exact Latent &amp; DP Ground Truth)</div>'
+            f'{_build_table(by_trk["trap"])}'
+            f"</div>"
+        )
+    if by_trk.get("real"):
+        sub_panels.append(
+            f'<div class="chart-panel">'
+            f'<div class="chart-panel-title">Mode B: De-Identified Official Kenneth French 10-Industry Real Returns (<code>dev ≤ 201912</code>, <code>eval ≥ 202001</code> Held Out)</div>'
+            f'{_build_table(by_trk["real"])}'
+            f"</div>"
+        )
+
+    return (
+        f'<article id="run-{esc(run_id)}" class="bento-card bento-12 causal-run-card">'
+        f'<div class="pill-strip">'
+        f'<span class="badge badge-emerald">ALPHADESK-V0.4 + REAL KEN FRENCH · CALIBRATED DECOUPLING</span>'
+        f'<span class="badge badge-neutral mono">main: {esc(main_mdl)}</span>'
+        f'<span class="badge badge-neutral mono">local drafter: {esc(qwen_mdl)} ($0 GPU)</span>'
+        f'<span class="badge badge-neutral mono">streams: {n_ss} · spend: ${usd:.4f}</span>'
+        f"</div>"
+        f'<h3 class="card-title"><code>AlphaDesk-v0.4</code> Time-Series/Spin Traps &amp; Real Industry Returns: <code>Drafter + Calibrated-Judge</code> (<code>{esc(run_id)}</code>)</h3>'
+        f'<p class="card-prose">'
+        f"Evaluates <code>{esc(streams)}</code> on Co-Primary <strong>Proper CRPS Forecast Skill (%)</strong> and "
+        f"<strong>After-Fee Bellman-DP Net Utility (%)</strong>, comparing matched-budget 2-pass monolithic reasoning against "
+        f"<strong>Competing-Hypothesis Drafter (K=4) + Likelihood-Calibrated Judge</strong> (both Same-Model and Cross-Scale with local FP16 <code>{esc(qwen_mdl)}</code>)."
+        f"</p>"
+        + "".join(sub_panels)
+        + "</article>"
+    )
+
+
 def _render_matrix_reports(
     matrix_reports: list[dict[str, Any]], run_summaries: list[dict[str, str]]
 ) -> tuple[str, str]:
@@ -2270,6 +2377,10 @@ def _render_matrix_reports(
         run_id = str(mrep.get("run_id", "matrix_run"))
         rfile = str(mrep.get("report_file", "report.json"))
         by_mode = mrep.get("by_mode_summary")
+        if str(mrep.get("experiment_type", "")) == "alphadesk_v4_calibrated_decoupling":
+            rendered_matrix_ids.add(run_id)
+            top_blocks.insert(0, _render_alphadesk_v4_decoupling_card(mrep))
+            continue
         if str(mrep.get("experiment_type", "")) == "qwen8b_keep_or_apply_gate":
             rendered_matrix_ids.add(run_id)
             top_blocks.insert(0, _render_qwen8b_keep_or_apply_card(mrep))
