@@ -1,9 +1,9 @@
 <section class="brief-slide brief-cover" id="brief" data-slide="The question" aria-labelledby="brief-title">
   <div class="cover-copy">
-    <p class="brief-kicker"><span class="kicker-rule"></span>Group meeting <span aria-hidden="true">/</span> 29 November 2026</p>
-    <h1 id="brief-title">Can an agent rewrite its own learning rule without erasing what works?</h1>
-    <p class="cover-lead">Over the past week we moved from hand-written checking controllers to agents that edit their own reviewer rules—and tested an untuned local 8B reviewer before weight training.</p>
-    <p class="brief-body">Across 95,718 metered calls ($$215.00 of $$70,000 spent), we isolated when factual memory suffices, when paid verification beats rigid alarms, why zero-shot self-editing nets ~0 on average despite +21 to +27 pt wins on individual rules, and what an 8B model must learn.</p>
+    <p class="brief-kicker"><span class="kicker-rule"></span>Research Observatory <span aria-hidden="true">/</span> Updated 1 December 2026</p>
+    <h1 id="brief-title">Can an agent separate transitory noise from structural regime shifts?</h1>
+    <p class="cover-lead">From causal memory surgery and 60-session self-editing reviewers to AlphaDesk-v0.4 destocking/spin traps, real Kenneth French market eras, and likelihood-calibrated decoupling.</p>
+    <p class="brief-body">Across $$227.54 of $$70,000 spent, we show why existing self-evolving harnesses fail asymmetrically across synthetic regime breaks vs. fat-tailed real market returns—and how decoupling hypothesis drafting from empirical CRPS likelihood calibration fixes probabilistic overconfidence.</p>
     <a class="brief-link reading-only" href="#experiment">Walk through the evidence <span aria-hidden="true">↓</span></a>
   </div>
   <figure class="probe-figure">
@@ -75,10 +75,21 @@
   <p class="brief-note"><strong>Critical catch before GPU training.</strong> Oracle − Always-Keep on untuned 8B proposals was only +0.17 pts (max +1.53 pts, 0 proposals ≥ +2 pts): untuned 8B writes generic weighting tweaks rather than paid-check falsification rules. Act 3 must train <em>both</em> rule proposal and gatekeeping.</p>
 </section>
 
+<section class="brief-slide" id="v4-decoupling" data-slide="AlphaDesk v0.4 &amp; calibrated judge" aria-labelledby="v4-title">
+  <p class="brief-kicker">Nov 30 · AlphaDesk-v0.4 traps + official Ken French real replay</p>
+  <h2 id="v4-title">Synthetic traps vs. real market returns:<br>decoupling drafting from calibration.</h2>
+  <p class="brief-deck">We added <code>100 → 120 → 105</code> pull-forward normalizations, bullish sell-side spin masking decay, counterfactual twins, and 4 de-identified Kenneth French 10-Industry eras (<code>dev ≤ 201912</code>; <code>≥ 202001</code> held out), testing a <code>K = 4</code> Competing-Hypothesis Drafter + Likelihood-Calibrated Judge.</p>
+  <div class="results-layout">
+    <div class="brief-stat"><strong>81.0%</strong><span>overall 80%-interval coverage (#1; 73.5% on real markets vs. 58.3% monolithic) &amp; #1 CRPS (6.31).</span></div>
+    <div><div class="brief-table-wrap">$v4_decouple_table</div><p class="figure-note">VBQ dominates v0.4 traps &amp; twins (86.3%) yet ranks last on real markets (78.6%, 19.5 probes). Calibrated decoupling wins 4/4 real eras vs. uncalibrated (+4.1 pts) and VBQ (+8.5 pts), while Qwen3-8B cross-scale hits 87.0% at 68% lower cost ($$0.115).</p></div>
+  </div>
+  <p class="brief-note"><strong>Candid Mode-A catch.</strong> On unobserved sleeves, LLM-drafted point guesses clustered near ~50–55, suppressing Mode-A probes (0.2 probes → 60.9% DP). Adding an unprobed-staleness uncertainty bonus unifies both tracks next.</p>
+</section>
+
 <section class="brief-slide" id="banking" data-slide="External benchmarks &amp; ICML bar" aria-labelledby="banking-title">
   <p class="brief-kicker">External anchor &amp; venue readiness</p>
   <h2 id="banking-title">Where we stand on banking<br>and the ICML 2027 bar.</h2>
-  <p class="brief-deck">ICML 2027 abstracts are due 14 January 2027 (full paper 22 January, AoE). Our strongest current contribution is causal evaluation of self-modifying reviewers under non-stationary rewards; external scale-up remains ahead.</p>
+  <p class="brief-deck">ICML 2027 abstracts are due 14 January 2027 (full paper 22 January, AoE). Peers own LifeCompanion/non-finance settings while our strand focuses on making AlphaDesk-v0.4 a citation-grade frontier benchmark.</p>
   <div class="results-layout">
     <div class="brief-stat"><strong>28 / 40</strong><span>post-shift banking cases passed with ScopedSGEH (70.0% vs. 62.5% SRN, 45.0% SkillBook) on our 6-window slice.</span></div>
     <div><div class="brief-table-wrap">$banking_table</div><p class="figure-note">Even-stride transferred procedure pilot scored 45.0% (93.3% General compliance) on a sparse 9-case/window slice, hitting binary-feedback sample limits.</p></div>
@@ -86,14 +97,14 @@
   <p class="brief-note"><strong>External reference targets.</strong> Full-protocol reference bars are 73.4 average hidden reward across 9 ServeLearnBench settings (Continual Harness) and 60.19 overall / 81.12 task performance on ReScopeBench.</p>
 </section>
 
-<section class="brief-slide" id="next-study" data-slide="Tomorrow's group decisions" aria-labelledby="next-title">
-  <p class="brief-kicker">29 November meeting · decisions needed</p>
-  <h2 id="next-title">Three decisions for Week 3</h2>
+<section class="brief-slide" id="next-study" data-slide="Next queued steps" aria-labelledby="next-title">
+  <p class="brief-kicker">1 December status · stopped at explicit GO</p>
+  <h2 id="next-title">Next steps on AlphaDesk-v0.4 &amp; frontier evaluation</h2>
   <ol class="next-steps">
-    <li><div><h3>1. Second setting (LifeCompanion) → Joint 8B proposer + gatekeeper training.</h3><p>Run the preselected Keep-or-Apply baseline on LifeCompanion (keeping CoalitionOps 100% untouched for 3-fold held-out transfer), and train Qwen3-8B via multi-candidate rollout GRPO so it learns to <em>propose</em> falsification rules as well as reject bad rewrites.</p></div></li>
-    <li><div><h3>2. Dated real-data slice in AlphaDesk.</h3><p>Replay chronological Kenneth French 10-Industry Portfolio returns under strict decision-date causality (reviewer sees only history up to date t; period t+1 scores the allocation; later era held out).</p></div></li>
-    <li><div><h3>3. Full-protocol ServeLearnBench → ReScopeBench &amp; human audit.</h3><p>Scale ServeLearnBench beyond <12-case dev slices under matched actor/budget, evaluate ReScopeBench, and schedule the mid-December human coauthor trace verification required for ICML disclosure.</p></div></li>
+    <li><div><h3>1. Unprobed-staleness uncertainty bonus in the Calibrated Judge.</h3><p>Add <code>σ_unprobed(s) ∝ √Δt_s</code> + a 1-probe VBQ check on <code>z_surprise ≥ 2.3</code> inside <code>HypothesisCalibrationTracker</code> so Calibrated-Decoupled combines VBQ’s 86.3% Mode-A trap recovery with its 87.1% real-market return and 81% calibration.</p></div></li>
+    <li><div><h3>2. Multi-seed Gemini family scale-up (Gate 2).</h3><p>Evaluate <code>Gemini 3.8 Flash</code>, <code>Gemini 4 Hydrogen</code>, <code>Gemma 4 31B IT</code>, and <code>Gemini 4 Argon</code> across multi-seed AlphaDesk-v0.4 traps and Kenneth French historical windows.</p></div></li>
+    <li><div><h3>3. One-shot held-out era (2020–2026) &amp; DeepSeek frontier leaderboard (Gate 3).</h3><p>Run the single frozen evaluation pass on held-out post-2020 market eras (COVID, 2022 inflation/rate flip, 2023–2026 AI cycle) across flagship Gemini 4 and DeepSeek.</p></div></li>
   </ol>
-  <p class="brief-note"><strong>Budget &amp; status.</strong> All runs stopped cleanly. Cumulative spend: <strong>$$215.00 / $$70,000.00 (99.69% remaining)</strong>. Ready to execute whichever track the group prioritizes.</p>
+  <p class="brief-note"><strong>Budget &amp; status.</strong> All runs stopped cleanly. Cumulative spend: <strong>$$227.54 / $$70,000.00 (99.68% remaining)</strong>.</p>
   <a class="brief-link reading-only" href="#meeting-evidence">Executive Q&amp;A and full run notebook <span aria-hidden="true">↓</span></a>
 </section>

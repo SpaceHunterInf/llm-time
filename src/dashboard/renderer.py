@@ -3079,7 +3079,7 @@ def _render_section_06_debates_roadmap(telemetry: dict[str, Any]) -> str:
   <div class="bento-grid">
     <!-- CHRONOLOGICAL DEBATE TIMELINE (12 COLS) -->
     <article class="bento-card bento-12">
-      <div class="card-eyebrow">ADVERSARIAL CO-LEAD REVIEW LOG · ROUNDS 1 THROUGH 15</div>
+      <div class="card-eyebrow">ADVERSARIAL CO-LEAD REVIEW LOG · ROUNDS 1 THROUGH 16</div>
       <h3 class="card-title">How Peer Audits Shaped Our Experimental Identification</h3>
       <div class="debate-timeline">
         {"".join(debate_cards)}
@@ -3272,9 +3272,11 @@ def render_dashboard_html(
       <p class="brief-kicker">Supporting material</p><h2 id="notebook-title">Research notebook</h2>
       <p class="brief-deck">Follow a decision from the task prompt through the agent’s actions to its score, or inspect how the methods changed across runs. Gemini’s dashboard from 21 November is also available in its original layout. <a href="roadmap_dashboard.html">Open the original roadmap</a></p>
       <nav class="notebook-toc" aria-label="Research notebook contents"><ul>{chapter_links}</ul></nav>
-      <details class="notebook-chapter" id="meeting-evidence"><summary>Meeting questions and evidence (updated 29 November)</summary>
+      <details class="notebook-chapter" id="meeting-evidence"><summary>Meeting questions and evidence (updated 1 December)</summary>
         <div class="notebook-body score-guide meeting-qa">
-          <h3>What changed since the 23 November group meeting?</h3>
+          <h3>What did AlphaDesk-v0.4 + real Kenneth French returns + Calibrated Decoupling show?</h3>
+          <p>Across 8 stratified streams (1,728 episodes: 4 <code>v0.4</code> pull-forward/spin/twin traps + 4 de-identified official Kenneth French 10-Industry eras ≤201912), existing methods hit a sharp Pareto trade-off: <strong>Directive-SGEH-VBQ</strong> ranked #1 on Mode-A traps and counterfactual twins (86.26%, solving both rebound 79.4% and collapse 89.2%) yet fell to #6 last on noisy real market returns (78.64%, burning 19.5 probes/stream), while monolithic/SRN models were ~22 points under-covered on 80% intervals (58.3%–59.1%) and stalled on twins (48.0%–59.8%). <strong>Drafter + Likelihood-Calibrated Judge</strong> ranked <strong>#1 overall on Mean CRPS (6.31), 80% Coverage (81.0% overall; 73.5% on real markets), and Regime-Break Brier (0.1578)</strong>, beat Uncalibrated Best-of-4 (+4.06 pts) and VBQ (+8.49 pts) across 4/4 real eras (87.13%; Cross-Scale local Qwen3-8B Drafter hit 86.99% at $0.115), and isolated unprobed-sleeve uncertainty compression (0.2 Mode-A probes) as the exact next refinement. <a href="#run-alphadesk_v4_decoupling_gate1_8streams">AlphaDesk-v0.4 decoupling tables</a></p>
+          <h3>What changed between 23 and 28 November?</h3>
           <p>Four empirical studies completed across 25–28 November ($90.55 incremental spend; $215.00 cumulative): (1) matched-loss Hidden-Ambiguity VOI + <strong>Verify-Before-Quarantine (SGEH-VBQ)</strong> (+28.64 pts dip rescue, #1 across all five 3-window streams at 85.6% mean); (2) 60-session two-level reviewer self-improvement across two endings (<code>A'</code> and <code>Dip→C</code>) on Gemini Flash and Hydrogen; (3) <code>K = 8</code> constant-header, strategy-anonymized rule replays proving both genuine upgrades (+27.41 pts on 704, +21.12 pts on 709) and harmful rule erasures (−19.95 pts on 711, plus catching single-rollout reversal +28.73 → −22.36 pts on 705); and (4) local FP16 <strong>Qwen/Qwen3-8B</strong> pre-outcome Keep-or-Apply gatekeeping across 8 fresh streams (<code>CoalitionOps</code> untouched). <a href="#run-qwen8b_keep_or_apply_n8">Qwen3-8B gatekeeper</a> · <a href="#run-repeated_rule_replay_stage1_k8">K=8 replay audit</a></p>
           <h3>Why did untuned Flash Editable-Reviewer net ~0 live despite +21 to +27 pt rule upgrades?</h3>
           <p>Across 12 fresh 60-session Flash lifetimes (6 on partial recurrence <code>A'</code>, 6 on recurrence-free <code>Dip→C</code>), <code>Editable − Frozen</code> averaged −1.23 and −2.05 points in W4 because untuned Flash is symmetric: it invents useful yield-drop checks on some seeds (704, 709) and overwrites existing checks with “keep probes disabled” on others (711: −19.95 points, p = 0.0078). Gemini 4 Hydrogen spontaneously wrote strategy-agnostic rules on 3/3 seeds and ranked #1 (84.0% W4, +3.55 pts Post DiD). <a href="#run-meta_dip_c_h60_flash_n6">Fresh Dip→C study</a> · <a href="#run-meta_reviewer_h60_hydrogen_n3">Hydrogen H=60 study</a></p>

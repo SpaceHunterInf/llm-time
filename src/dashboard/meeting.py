@@ -162,6 +162,36 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
     nt_apply = qwen_rep.get("distinct_proposal_summary", {}).get("apply_rate_pct")
     qwen_apply_stat = f"{float(nt_apply):.1f}%" if nt_apply is not None else "—"
 
+    # Nov 30 AlphaDesk-v0.4 + Ken French Real Replay & Calibrated Decoupling
+    v4_rep = next((r for r in m_reports if r.get("run_id") == "alphadesk_v4_decoupling_gate1_8streams"), {})
+    v4_rows: list[list[str]] = []
+    v4_ov = v4_rep.get("overall_by_arm", {})
+    v4_tr = v4_rep.get("by_track_arm", {}).get("trap", {})
+    v4_rl = v4_rep.get("by_track_arm", {}).get("real", {})
+    for ak, albl in (
+        ("monolithic_2call", "Monolithic 2-pass"),
+        ("srn_baseline", "SRN periodic notes"),
+        ("sgeh_vbq_v3", "Directive-SGEH-VBQ"),
+        ("decoupled_uncalibrated", "Drafter + uncalibrated judge"),
+        ("decoupled_calibrated", "Drafter + calibrated judge"),
+        ("qwen8b_drafter_cal", "Qwen3-8B drafter + cal. judge"),
+    ):
+        if ak in v4_ov:
+            ov_d = v4_ov[ak]
+            tr_dp = float(v4_tr.get(ak, {}).get("post_dp_utility_pct", 0.0))
+            rl_dp = float(v4_rl.get(ak, {}).get("post_dp_utility_pct", 0.0))
+            rl_cov = float(v4_rl.get(ak, {}).get("coverage_80_pct", 0.0))
+            v4_rows.append(
+                [
+                    albl,
+                    f"{tr_dp:.1f}%",
+                    f"{rl_dp:.1f}%",
+                    f'{float(ov_d.get("mean_crps", 0.0)):.2f}',
+                    f'{float(ov_d.get("coverage_80_pct", 0.0)):.1f}% ({rl_cov:.0f}% real)',
+                    f'{float(ov_d.get("brier_regime_shift", 0.0)):.3f}',
+                ]
+            )
+
     template = Template(Path(__file__).with_name("meeting.html").read_text(encoding="utf-8"))
     return template.substitute(
         reversal_tally=f"{sum(g > 0 for g in gains)}/{len(gains)}" if gains else "—",
@@ -203,5 +233,10 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
             "Untuned Qwen3-8B pre-outcome Keep-or-Apply vs. baselines (Seeds 731–738, K=6)",
             ("Slice", "8B Apply%", "Always-Keep", "Always-Apply", "Untuned 8B", "Oracle ceiling"),
             qwen_rows,
+        ),
+        v4_decouple_table=_table(
+            "AlphaDesk-v0.4 traps & official Ken French real returns (8 streams = 1,728 episodes)",
+            ("Method", "v0.4 traps DP", "Ken French DP", "Mean CRPS ↓", "80% coverage", "Break Brier ↓"),
+            v4_rows,
         ),
     )

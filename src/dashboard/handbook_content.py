@@ -1323,6 +1323,27 @@ CHRONOLOGICAL_DEBATE_LOG: list[dict[str, str]] = [
             "(3) Critically, `Oracle - Keep` on untuned `8B` proposals was only **`+0.17 pts`** (`0/32` proposals `>= +2.0 pts`), proving `Act 3` must jointly train **candidate rule proposal + gatekeeping**."
         ),
     },
+    {
+        "step": "Round 16 · `AlphaDesk-v0.4` Traps + Official Ken French Real Replay & `Drafter + Calibrated-Judge`",
+        "timestamp": "2026-11-30 (23:09 UTC)",
+        "focus": "Destocking/Spin Time-Series Traps, De-Identified Real Industry Eras (`<=201912`), & Likelihood-Calibrated Decoupling",
+        "critique": (
+            "Post-meeting alignment highlighted two needs: (1) evolve `AlphaDesk` beyond flat step payoffs (`92->18`) to test realistic "
+            "`100->120->105` pull-forward normalizations, bullish consensus spin masking decay, and real historical Kenneth French industry "
+            "returns (`>=202001` held out); and (2) test our collaborator's hypothesis of decoupling a multi-strategy `Drafter (K=4)` from "
+            "a `Decision Judge` grounded in empirical historical forecast calibration (`CRPS` / `Brier`)."
+        ),
+        "resolution": (
+            "Executed `alphadesk_v4_decoupling_gate1_8streams` (`8` streams = `1,728` eps, `$10.07`): "
+            "(1) Exposed a clean benchmark Pareto split: `Directive-SGEH-VBQ` ranked `#1` on Mode-A traps & counterfactual twins (`86.26%`) "
+            "but `#6` last (`78.64%`, `19.5` probes) on real Kenneth French markets, while `Monolithic`/`SRN` rode real momentum (`87.5%-88.8%`) "
+            "with severe `~22-pt` interval under-coverage (`58.3%-59.1%`) and twin whipsaws (`48.0%-59.8%`). "
+            "(2) `Drafter + Likelihood-Calibrated Judge` ranked **`#1` overall on Mean CRPS (`6.31`), `#1` on `80%` Coverage (`81.0%` overall; "
+            "`73.5%` on real markets), and `#1` on Regime-Break Brier (`0.1578`)**, beating `Uncalibrated Best-of-4` (`+4.06 pts`) and `SGEH-VBQ` "
+            "(`+8.49 pts`) on `4/4` real Ken French eras (`87.13%`; Cross-Scale `Qwen3-8B` Drafter hit `86.99%` at `68%` lower cost), while "
+            "isolating unprobed-sleeve uncertainty inflation as the exact next fix for Mode-A under-probing (`0.2` probes)."
+        ),
+    },
 ]
 
 LATIN_SQUARE_COUNTERBALANCING: list[dict[str, str]] = [
