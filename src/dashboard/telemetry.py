@@ -287,6 +287,10 @@ def collect_dashboard_telemetry(workspace_root: Path) -> dict[str, Any]:
         for d in runs_dir.iterdir():
             if d.is_dir() and d.name.startswith("v4_gate1_"):
                 superseded_shards.add(d.name)
+    if (runs_dir / "alphadesk_frontier_bench_v1_dev32").is_dir() and runs_dir.is_dir():
+        for d in runs_dir.iterdir():
+            if d.is_dir() and d.name.startswith("fbench_dev_"):
+                superseded_shards.add(d.name)
 
     if runs_dir.is_dir():
         for run_subdir in sorted(runs_dir.iterdir()):
@@ -419,6 +423,8 @@ def collect_dashboard_telemetry(workspace_root: Path) -> dict[str, Any]:
         "gemini-4-neon",
         "gemini-4-argon",
         "gemini-4-carbon",
+        "deepseek-v4",
+        "deepseek-v4-reasoner",
     ):
         rate = get_model_rate(m_id)
         model_catalog.append(

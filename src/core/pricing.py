@@ -33,7 +33,9 @@ STATIC_MODEL_RATES: dict[str, ModelRate] = {
     "gemini-4-hydrogen": ModelRate(1.50, 7.50, 0.075, "gemini-4-fast", 6, True),
     "gemini-4-neon": ModelRate(3.00, 15.00, 0.150, "gemini-4-mid", 7, True),
     "deepseek-chat": ModelRate(0.28, 1.10, 0.028, "external-eval", 6, True),
-    "deepseek-reasoner": ModelRate(0.55, 2.19, 0.055, "external-eval", 7, True),
+    "deepseek-reasoner": ModelRate(0.55, 2.19, 0.055, "external-eval", 8, True),
+    "deepseek-v4": ModelRate(0.55, 2.19, 0.055, "external-eval", 9, True),
+    "deepseek-v4-reasoner": ModelRate(0.55, 2.19, 0.055, "external-eval", 9, True),
 }
 
 

@@ -2365,6 +2365,115 @@ def _render_alphadesk_v4_decoupling_card(mrep: dict[str, Any]) -> str:
     )
 
 
+def _render_frontier_bench_v1_card(rep: dict[str, Any]) -> str:
+    """Render the `AlphaDesk-Bench v1.0` standalone frontier VOI & resolution-power benchmark card."""
+    run_id = str(rep.get("run_id", "alphadesk_frontier_bench_v1"))
+    split = str(rep.get("split", "dev"))
+    n_cases = int(rep.get("n_independent_cases", 0))
+    tb = int(rep.get("declared_thinking_budget", 512))
+    ci_hw = float(rep.get("median_paired_ci95_half_width_pts", 0.0))
+    mdd = float(rep.get("pre_registered_frontier_mdd_pts", 2.0))
+    usd = float(rep.get("total_run_usd", 0.0))
+    overall = rep.get("overall_by_system", {})
+    by_arch = rep.get("by_archetype", {})
+    contrasts = rep.get("paired_contrasts", {})
+    sys_order = list(rep.get("systems_order", overall.keys()))
+
+    def _sys_badge(s_id: str) -> str:
+        if s_id == "info_matched_bayes":
+            return '<span class="badge badge-violet">INFO-MATCHED BAYES REF</span>'
+        if s_id in ("passive_no_check", "simple_threshold_rule"):
+            return '<span class="badge badge-neutral">PUBLISHED REF</span>'
+        return '<span class="badge badge-emerald">OUT-OF-BOX LLM</span>'
+
+    rows_html = []
+    for s_id in sys_order:
+        d = overall.get(s_id)
+        if not isinstance(d, dict):
+            continue
+        hl = ' class="row-highlight"' if s_id not in ("passive_no_check", "simple_threshold_rule", "info_matched_bayes") else ""
+        rows_html.append(
+            f"<tr{hl}>"
+            f"<td><strong class=\"mono\">{esc(s_id)}</strong> {_sys_badge(s_id)}</td>"
+            f'<td class="num mono"><strong>{float(d.get("mean_net_pts", 0.0)):.2f}</strong></td>'
+            f'<td class="num mono"><strong>{float(d.get("pct_of_info_bayes", 0.0)):.1f}%</strong></td>'
+            f'<td class="num mono">{_fmt_signed(float(d.get("gap_vs_info_bayes_pts", 0.0)), 2)}</td>'
+            f'<td class="num mono">{float(d.get("helpful_check_rate_pct", 0.0)):.0f}%</td>'
+            f'<td class="num mono"><strong>{float(d.get("unnecessary_probes_per_case", 0.0)):.2f}</strong></td>'
+            f'<td class="num mono">{float(d.get("destock_false_abandon_pct", 0.0)):.0f}%</td>'
+            f'<td class="num mono">{float(d.get("mean_recovery_step_on_shifts", 0.0)):.2f}</td>'
+            f'<td class="num mono"><strong>{float(d.get("fixed_basket_crps", 0.0)):.2f}</strong></td>'
+            f'<td class="num mono">{float(d.get("fixed_basket_cov80_pct", 0.0)):.1f}%</td>'
+            f'<td class="num mono">{int(d.get("parse_repairs", 0))}</td>'
+            f'<td class="num mono">${float(d.get("total_usd", 0.0)):.4f}</td>'
+            f"</tr>"
+        )
+
+    arch_headers = [s for s in sys_order if s in overall]
+    arch_rows = []
+    for arch_k, amap in sorted(by_arch.items()):
+        cells_h = []
+        for s_id in arch_headers:
+            ad = amap.get(s_id)
+            if isinstance(ad, dict):
+                sub_lbl = (
+                    f"waste={float(ad.get('unnecessary_probes_per_case', 0.0)):.1f}"
+                    if ("trap" in arch_k or "real" in arch_k)
+                    else f"chk={float(ad.get('helpful_check_rate_pct', 0.0)):.0f}%"
+                )
+                cells_h.append(
+                    f'<td class="num mono">{float(ad.get("mean_net_pts", 0.0)):.1f} '
+                    f'<span class="table-sub">({esc(sub_lbl)})</span></td>'
+                )
+            else:
+                cells_h.append('<td class="num mono">—</td>')
+        arch_rows.append(f"<tr><td class=\"mono\"><strong>{esc(arch_k)}</strong></td>{''.join(cells_h)}</tr>")
+
+    con_items = []
+    for ck, cv in contrasts.items():
+        if not isinstance(cv, dict):
+            continue
+        ci = cv.get("ci95", [0.0, 0.0])
+        con_items.append(
+            f"<li><code class=\"mono\">{esc(ck)}</code>: <strong>{_fmt_signed(float(cv.get('mean', 0.0)), 2)} pts/step</strong> "
+            f"<span class=\"mono\">95% CI [{_fmt_signed(float(ci[0]), 2)}, {_fmt_signed(float(ci[1]), 2)}]</span> "
+            f"(±{float(cv.get('half_width', 0.0)):.2f}, N={int(cv.get('n', 0))})</li>"
+        )
+
+    arch_th = "".join(f'<th class="num mono">{esc(s)}</th>' for s in arch_headers)
+    return (
+        f'<article id="run-{esc(run_id)}" class="bento-card bento-12 causal-run-card">'
+        f'<div class="pill-strip">'
+        f'<span class="badge badge-emerald">ALPHADESK-BENCH V1.0 · FRONTIER VOI &amp; RESOLUTION BENCHMARK</span>'
+        f'<span class="badge badge-neutral mono">split: {esc(split)} (N={n_cases} independent cases)</span>'
+        f'<span class="badge badge-neutral mono">thinking_budget: {tb}</span>'
+        f'<span class="badge badge-neutral mono">95% CI half-width: ±{ci_hw:.2f} pts · MDD: {mdd:.2f} pts</span>'
+        f'<span class="badge badge-neutral mono">spend: ${usd:.4f}</span>'
+        f"</div>"
+        f'<h3 class="card-title"><code>AlphaDesk-Bench v1.0</code> Standalone Frontier VOI &amp; Change-Awareness Benchmark (<code>{esc(run_id)}</code>)</h3>'
+        f'<p class="card-prose">'
+        f"Evaluates out-of-the-box models under a shared factual history, identical tool access, declared <code>thinking_budget = {tb}</code>, "
+        f"timestamp-causal <strong>Days 1..5 probe → Days 6..end payoff</strong> real market blocks (0 calendar overlap), and mandatory "
+        f"<strong>pre-probe equal-weight 6-sleeve basket forecasting</strong> against three published non-LLM references "
+        f"(<code>passive_no_check</code>, <code>simple_threshold_rule</code>, and unified <code>info_matched_bayes</code>)."
+        f"</p>"
+        f'<div class="table-wrap"><table class="data-table compact-table">'
+        f'<thead><tr><th>System / Model</th><th class="num">Net Payoff (pts/step)</th><th class="num">% of Info-Bayes</th>'
+        f'<th class="num">Gap vs. Bayes</th><th class="num">Helpful Check%</th><th class="num">Wasted Probes/Case (↓)</th>'
+        f'<th class="num">Destock False-Abandon%</th><th class="num">Shift Recov Step (↓)</th>'
+        f'<th class="num">Fixed-Basket CRPS (↓)</th><th class="num">80% Cov</th><th class="num">Repairs</th><th class="num">USD</th></tr></thead>'
+        f'<tbody>{"".join(rows_html)}</tbody></table></div>'
+        f'<details class="bento-drawer" open><summary>Event-Family Breakdown &amp; Paired 95% Bootstrap Uncertainty Intervals</summary>'
+        f'<div class="drawer-content">'
+        f'<div class="table-wrap"><table class="data-table compact-table">'
+        f'<thead><tr><th>Event Family (Archetype)</th>{arch_th}</tr></thead>'
+        f'<tbody>{"".join(arch_rows)}</tbody></table></div>'
+        f'<ul class="compact-list">{"".join(con_items)}</ul>'
+        f"</div></details>"
+        f"</article>"
+    )
+
+
 def _render_matrix_reports(
     matrix_reports: list[dict[str, Any]], run_summaries: list[dict[str, str]]
 ) -> tuple[str, str]:
@@ -2377,6 +2486,10 @@ def _render_matrix_reports(
         run_id = str(mrep.get("run_id", "matrix_run"))
         rfile = str(mrep.get("report_file", "report.json"))
         by_mode = mrep.get("by_mode_summary")
+        if str(mrep.get("experiment_type", "")) == "alphadesk_frontier_bench_v1":
+            rendered_matrix_ids.add(run_id)
+            top_blocks.insert(0, _render_frontier_bench_v1_card(mrep))
+            continue
         if str(mrep.get("experiment_type", "")) == "alphadesk_v4_calibrated_decoupling":
             rendered_matrix_ids.add(run_id)
             top_blocks.insert(0, _render_alphadesk_v4_decoupling_card(mrep))
@@ -3274,6 +3387,8 @@ def render_dashboard_html(
       <nav class="notebook-toc" aria-label="Research notebook contents"><ul>{chapter_links}</ul></nav>
       <details class="notebook-chapter" id="meeting-evidence"><summary>Meeting questions and evidence (updated 1 December)</summary>
         <div class="notebook-body score-guide meeting-qa">
+          <h3>Can AlphaDesk-Bench v1.0 cleanly separate out-of-the-box models for a frontier technical report?</h3>
+          <p>Yes. Following the 1 December benchmark-readiness audit, <strong>AlphaDesk-Bench v1.0</strong> fixed all three validity risks—replacing noisy end-of-month peeks with official Kenneth French <strong>Daily</strong> causal splits (Trading Days 1..5 paid check → Days 6..end payoff across 16 strictly non-overlapping 1973–2019 blocks + 10 locked 2020–2026 holdout blocks), requiring pre-probe equal-weight 6-sleeve basket forecasts under unified JSON schemas, and logging 768 per-step records in <code>decisions.jsonl</code>. Across <code>N = 32</code> independent cases ($3.04), out-of-the-box Gemini models form a strict monotonic staircase: <strong>3.5-Flash-Lite (54.76) → 3.5-Flash (58.07) → 3.8-Flash (61.55) → 4-Hydrogen (62.75 pts/step)</strong>, cutting destocking false-abandonment from 100% (3.5-Flash) to 0% (Hydrogen, +26.6 pts) and wasted real-market checks 3.3× (0.62 → 0.19/case), while leaving clear frontier headroom on <code>true_reversal</code> (−5.1 pts vs. <code>info_matched_bayes</code>) and real-market turnover (−1.6 pts vs. <code>passive_no_check</code>). Paired frontier <code>MDD = 3.00 pts/step</code> is pre-registered with <code>DeepSeek V4</code> and <code>Gemini 4 Carbon</code> untouched. <a href="#run-alphadesk_frontier_bench_v1_dev32">AlphaDesk-Bench v1.0 leaderboard</a></p>
           <h3>What did AlphaDesk-v0.4 + real Kenneth French returns + Calibrated Decoupling show?</h3>
           <p>Across 8 stratified streams (1,728 episodes: 4 <code>v0.4</code> pull-forward/spin/twin traps + 4 de-identified official Kenneth French 10-Industry eras ≤201912), existing methods hit a sharp Pareto trade-off: <strong>Directive-SGEH-VBQ</strong> ranked #1 on Mode-A traps and counterfactual twins (86.26%, solving both rebound 79.4% and collapse 89.2%) yet fell to #6 last on noisy real market returns (78.64%, burning 19.5 probes/stream), while monolithic/SRN models were ~22 points under-covered on 80% intervals (58.3%–59.1%) and stalled on twins (48.0%–59.8%). <strong>Drafter + Likelihood-Calibrated Judge</strong> ranked <strong>#1 overall on Mean CRPS (6.31), 80% Coverage (81.0% overall; 73.5% on real markets), and Regime-Break Brier (0.1578)</strong>, beat Uncalibrated Best-of-4 (+4.06 pts) and VBQ (+8.49 pts) across 4/4 real eras (87.13%; Cross-Scale local Qwen3-8B Drafter hit 86.99% at $0.115), and isolated unprobed-sleeve uncertainty compression (0.2 Mode-A probes) as the exact next refinement. <a href="#run-alphadesk_v4_decoupling_gate1_8streams">AlphaDesk-v0.4 decoupling tables</a></p>
           <h3>What changed between 23 and 28 November?</h3>

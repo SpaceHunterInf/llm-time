@@ -11,6 +11,8 @@ from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+import urllib.error
+import urllib.request
 
 from src.core.ledger import CostLedger
 from src.core.pricing import normalize_model_id
@@ -95,8 +97,11 @@ class MeteredLLMClient:
         self.temperature = temperature
         self.max_retries = max_retries
         self._gemini_client: Any = None
+        self._is_deepseek: bool = self.model.lower().startswith("deepseek")
+        self._deepseek_api_key: str = ""
         self._plain_text_fallback: bool = "gemma" in self.model.lower()
         self.observed_model_versions: set[str] = set()
+        self.parse_failure_count: int = 0
         self._tpm_lock = threading.Lock()
         self._tpm_window: deque[tuple[float, int]] = deque()
         # Google Paid Tier 3 caps hosted Gemma-4 at 16,000 input TPM; pace conservatively to 13,200 TPM
@@ -106,12 +111,58 @@ class MeteredLLMClient:
             load_dotenv_into_environ(dotenv_path)
 
         if self.model != "mock":
-            api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-            if not api_key:
-                raise RuntimeError("GEMINI_API_KEY is missing from environment / .env.")
-            from google import genai
+            if self._is_deepseek:
+                self._deepseek_api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+                if not self._deepseek_api_key:
+                    raise RuntimeError("DEEPSEEK_API_KEY is missing from environment / .env.")
+            else:
+                api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+                if not api_key:
+                    raise RuntimeError("GEMINI_API_KEY is missing from environment / .env.")
+                from google import genai
 
-            self._gemini_client = genai.Client(api_key=api_key)
+                self._gemini_client = genai.Client(api_key=api_key)
+
+    def _call_deepseek_json(self, system_prompt: str, user_prompt: str) -> tuple[str, str, int, int, int, int]:
+        """Execute a strictly HTTPS call to `https://api.deepseek.com/chat/completions`."""
+        url = "https://api.deepseek.com/chat/completions"
+        is_reasoner = "reasoner" in self.model.lower()
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "max_tokens": 2048,
+        }
+        if not is_reasoner:
+            payload["temperature"] = self.temperature
+            payload["response_format"] = {"type": "json_object"}
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self._deepseek_api_key}",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            raw_bytes = resp.read(2_000_000)
+        data = json.loads(raw_bytes.decode("utf-8"))
+        m_ver = str(data.get("model") or self.model)
+        choice = (data.get("choices") or [{}])[0]
+        msg = choice.get("message") or {}
+        text = str(msg.get("content") or "")
+        usage = data.get("usage") or {}
+        in_tok = int(usage.get("prompt_tokens", 0) or 0)
+        out_tok = int(usage.get("completion_tokens", 0) or 0)
+        cached_tok = int(usage.get("prompt_cache_hit_tokens", 0) or 0)
+        details = usage.get("completion_tokens_details") or {}
+        think_tok = int(details.get("reasoning_tokens", 0) or 0)
+        # Note: OpenAI/DeepSeek `completion_tokens` already includes `reasoning_tokens`; avoid double-billing!
+        vis_out_tok = max(0, out_tok - think_tok)
+        return text, m_ver, in_tok, vis_out_tok, think_tok, cached_tok
 
     def _pace_input_tpm(self, est_input_tokens: int) -> None:
         if self._input_tpm_cap <= 0:
@@ -165,8 +216,6 @@ class MeteredLLMClient:
                 latency_ms=1,
             )
 
-        from google.genai import types
-
         last_err: Exception | None = None
         eff_retries = max(self.max_retries, 6 if "gemma" in self.model.lower() else 4)
         for attempt in range(eff_retries + 1):
@@ -175,44 +224,58 @@ class MeteredLLMClient:
             reserved = self.ledger.acquire_reservation(reserve_usd=0.008)
             t0 = time.time()
             try:
-                if self._plain_text_fallback:
-                    cfg_kwargs = {
-                        "temperature": self.temperature,
-                        "max_output_tokens": 2048,
-                    }
-                    contents_payload = f"{system_prompt}\n\n{user_prompt}"
+                if self._is_deepseek:
+                    text, m_ver, in_tok, out_tok, think_tok, cached_tok = self._call_deepseek_json(
+                        system_prompt, user_prompt
+                    )
                 else:
-                    cfg_kwargs = {
-                        "system_instruction": system_prompt,
-                        "temperature": self.temperature,
-                        "response_mime_type": "application/json",
-                        "max_output_tokens": 2048,
-                    }
-                    if self.thinking_budget is not None and "flash-lite" not in self.model and "gemma" not in self.model:
-                        cfg_kwargs["thinking_config"] = types.ThinkingConfig(
-                            thinking_budget=self.thinking_budget
-                        )
-                    elif self.thinking_budget is not None and "gemma-4" in self.model:
-                        cfg_kwargs["thinking_config"] = types.ThinkingConfig(
-                            thinking_budget=self.thinking_budget
-                        )
-                    contents_payload = user_prompt
-                config = types.GenerateContentConfig(**cfg_kwargs)
-                resp = self._gemini_client.models.generate_content(
-                    model=self.model,
-                    contents=contents_payload,
-                    config=config,
-                )
+                    from google.genai import types
+
+                    if self._plain_text_fallback:
+                        cfg_kwargs = {
+                            "temperature": self.temperature,
+                            "max_output_tokens": 2048,
+                        }
+                        contents_payload = f"{system_prompt}\n\n{user_prompt}"
+                    else:
+                        cfg_kwargs = {
+                            "system_instruction": system_prompt,
+                            "temperature": self.temperature,
+                            "response_mime_type": "application/json",
+                            "max_output_tokens": 2048,
+                        }
+                        if (
+                            self.thinking_budget is not None
+                            and "flash-lite" not in self.model
+                            and "gemma" not in self.model
+                        ):
+                            cfg_kwargs["thinking_config"] = types.ThinkingConfig(
+                                thinking_budget=self.thinking_budget
+                            )
+                        elif self.thinking_budget is not None and "gemma-4" in self.model:
+                            cfg_kwargs["thinking_config"] = types.ThinkingConfig(
+                                thinking_budget=self.thinking_budget
+                            )
+                        contents_payload = user_prompt
+                    config = types.GenerateContentConfig(**cfg_kwargs)
+                    resp = self._gemini_client.models.generate_content(
+                        model=self.model,
+                        contents=contents_payload,
+                        config=config,
+                    )
+                    m_ver = str(getattr(resp, "model_version", "") or self.model)
+                    usage = getattr(resp, "usage_metadata", None)
+                    in_tok = int(getattr(usage, "prompt_token_count", 0) or 0)
+                    out_tok = int(getattr(usage, "candidates_token_count", 0) or 0)
+                    think_tok = int(getattr(usage, "thoughts_token_count", 0) or 0)
+                    cached_tok = int(getattr(usage, "cached_content_token_count", 0) or 0)
+                    text = getattr(resp, "text", "") or ""
+
                 latency_ms = int((time.time() - t0) * 1000)
-                m_ver = str(getattr(resp, "model_version", "") or self.model)
                 self.observed_model_versions.add(m_ver)
-                usage = getattr(resp, "usage_metadata", None)
-                in_tok = int(getattr(usage, "prompt_token_count", 0) or 0)
-                out_tok = int(getattr(usage, "candidates_token_count", 0) or 0)
-                think_tok = int(getattr(usage, "thoughts_token_count", 0) or 0)
-                cached_tok = int(getattr(usage, "cached_content_token_count", 0) or 0)
-                text = getattr(resp, "text", "") or ""
                 parsed = extract_json_object(text)
+                if parsed is None:
+                    self.parse_failure_count += 1
                 status = "ok" if parsed is not None else ("retry" if attempt < eff_retries else "error")
                 entry = self.ledger.record_call(
                     environment=environment,

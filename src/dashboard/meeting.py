@@ -192,6 +192,32 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
                 ]
             )
 
+    # Dec 1 AlphaDesk-Bench v1.0 Standalone Frontier VOI & Resolution Study (N=32 independent cases)
+    fb_rep = next((r for r in m_reports if r.get("run_id") == "alphadesk_frontier_bench_v1_dev32"), {})
+    fb_rows: list[list[str]] = []
+    fb_ov = fb_rep.get("overall_by_system", {})
+    for sk, slbl in (
+        ("passive_no_check", "Passive no-check (ref)"),
+        ("simple_threshold_rule", "Simple threshold (ref)"),
+        ("info_matched_bayes", "Info-matched Bayes (ref)"),
+        ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite"),
+        ("gemini-3.5-flash", "Gemini 3.5 Flash (3.6)"),
+        ("gemini-3.8-flash", "Gemini 3.8 Flash"),
+        ("gemini-4-hydrogen", "Gemini 4 Hydrogen"),
+    ):
+        if sk in fb_ov:
+            sd = fb_ov[sk]
+            fb_rows.append(
+                [
+                    slbl,
+                    f'{float(sd.get("mean_net_pts", 0.0)):.2f}',
+                    f'{float(sd.get("pct_of_info_bayes", 0.0)):.1f}%',
+                    f'{float(sd.get("unnecessary_probes_per_case", 0.0)):.2f}',
+                    f'{float(sd.get("destock_false_abandon_pct", 0.0)):.0f}%',
+                    f'{float(sd.get("fixed_basket_crps", 0.0)):.2f} ({float(sd.get("fixed_basket_cov80_pct", 0.0)):.0f}%)',
+                ]
+            )
+
     template = Template(Path(__file__).with_name("meeting.html").read_text(encoding="utf-8"))
     return template.substitute(
         reversal_tally=f"{sum(g > 0 for g in gains)}/{len(gains)}" if gains else "—",
@@ -221,7 +247,7 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
         h60_table=_table(
             "Final-window (W4) score in 60-session two-level reviewer runs",
             ("Setting", "Facts only", "Frozen rule", "Editable rule", "VBQ controller"),
-            h60_rows,
+        h60_rows,
         ),
         k8_table=_table(
             "Eight-trial counterfactual rule replay at identical saved states",
@@ -238,5 +264,10 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
             "AlphaDesk-v0.4 traps & official Ken French real returns (8 streams = 1,728 episodes)",
             ("Method", "v0.4 traps DP", "Ken French DP", "Mean CRPS ↓", "80% coverage", "Break Brier ↓"),
             v4_rows,
+        ),
+        fbench_v1_table=_table(
+            "AlphaDesk-Bench v1.0 out-of-the-box model staircase (N = 32 independent cases, thinking = 512)",
+            ("System / Model", "Net pts/step", "% Bayes", "Wasted checks ↓", "Destock panic% ↓", "Basket CRPS (80% cov)"),
+            fb_rows,
         ),
     )

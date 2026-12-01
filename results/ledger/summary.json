@@ -7,19 +7,33 @@
       "thinking_tokens": 0,
       "usd": 0.0
     },
+    "gemini-3.5-flash": {
+      "calls": 222,
+      "input_tokens": 310701,
+      "output_tokens": 46323,
+      "thinking_tokens": 19331,
+      "usd": 0.479229
+    },
+    "gemini-3.5-flash-lite": {
+      "calls": 201,
+      "input_tokens": 284646,
+      "output_tokens": 39111,
+      "thinking_tokens": 0,
+      "usd": 0.183173
+    },
     "gemini-3.8-flash": {
-      "calls": 89806,
-      "input_tokens": 167421943,
-      "output_tokens": 8973584,
-      "thinking_tokens": 6384595,
-      "usd": 182.594706
+      "calls": 90022,
+      "input_tokens": 167725657,
+      "output_tokens": 9022041,
+      "thinking_tokens": 6419565,
+      "usd": 183.135343
     },
     "gemini-4-hydrogen": {
-      "calls": 7795,
-      "input_tokens": 16502032,
-      "output_tokens": 842815,
-      "thinking_tokens": 1634031,
-      "usd": 43.221549
+      "calls": 8012,
+      "input_tokens": 16827798,
+      "output_tokens": 886596,
+      "thinking_tokens": 1767653,
+      "usd": 45.040716
     },
     "gemma-4-26b-a4b-it": {
       "calls": 16,
@@ -29,11 +43,11 @@
       "usd": 0.003647
     },
     "gemma-4-31b-it": {
-      "calls": 713,
-      "input_tokens": 1131192,
-      "output_tokens": 54642,
-      "thinking_tokens": 640276,
-      "usd": 1.357561
+      "calls": 725,
+      "input_tokens": 1147445,
+      "output_tokens": 56271,
+      "thinking_tokens": 659812,
+      "usd": 1.394184
     },
     "mock": {
       "calls": 215,
@@ -44,15 +58,15 @@
     }
   },
   "by_phase": {
-    "dev": 227.177388
+    "dev": 230.236219
   },
   "credit_pool_usd": 70000.0,
   "monitor_contact_masked": "gs***@gmail.com",
-  "remaining_credit_pool_usd": 69772.8226,
-  "total_calls": 99639,
-  "total_input_tokens": 187240927,
-  "total_output_tokens": 10176111,
-  "total_thinking_tokens": 8659489,
-  "total_usd": 227.177388,
-  "updated_at_utc": "2026-11-30T23:06:20.949486+00:00"
+  "remaining_credit_pool_usd": 69769.7638,
+  "total_calls": 100507,
+  "total_input_tokens": 188482007,
+  "total_output_tokens": 10355412,
+  "total_thinking_tokens": 8866948,
+  "total_usd": 230.236219,
+  "updated_at_utc": "2026-12-01T20:50:17.658313+00:00"
 }
