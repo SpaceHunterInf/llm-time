@@ -8,32 +8,32 @@
       "usd": 0.0
     },
     "gemini-3.5-flash": {
-      "calls": 222,
-      "input_tokens": 310701,
-      "output_tokens": 46323,
-      "thinking_tokens": 19331,
-      "usd": 0.479229
+      "calls": 439,
+      "input_tokens": 613085,
+      "output_tokens": 91920,
+      "thinking_tokens": 45525,
+      "usd": 0.975234
     },
     "gemini-3.5-flash-lite": {
-      "calls": 201,
-      "input_tokens": 284646,
-      "output_tokens": 39111,
+      "calls": 397,
+      "input_tokens": 561428,
+      "output_tokens": 77997,
       "thinking_tokens": 0,
-      "usd": 0.183173
+      "usd": 0.363423
     },
     "gemini-3.8-flash": {
-      "calls": 90022,
-      "input_tokens": 167725657,
-      "output_tokens": 9022041,
-      "thinking_tokens": 6419565,
-      "usd": 183.135343
+      "calls": 90401,
+      "input_tokens": 168254925,
+      "output_tokens": 9107974,
+      "thinking_tokens": 6481531,
+      "usd": 184.086924
     },
     "gemini-4-hydrogen": {
-      "calls": 8012,
-      "input_tokens": 16827798,
-      "output_tokens": 886596,
-      "thinking_tokens": 1767653,
-      "usd": 45.040716
+      "calls": 8324,
+      "input_tokens": 17292967,
+      "output_tokens": 949110,
+      "thinking_tokens": 1947791,
+      "usd": 47.558354
     },
     "gemma-4-26b-a4b-it": {
       "calls": 16,
@@ -58,15 +58,15 @@
     }
   },
   "by_phase": {
-    "dev": 230.236219
+    "dev": 234.381702
   },
   "credit_pool_usd": 70000.0,
   "monitor_contact_masked": "gs***@gmail.com",
-  "remaining_credit_pool_usd": 69769.7638,
-  "total_calls": 100507,
-  "total_input_tokens": 188482007,
-  "total_output_tokens": 10355412,
-  "total_thinking_tokens": 8866948,
-  "total_usd": 230.236219,
-  "updated_at_utc": "2026-12-01T20:50:17.658313+00:00"
+  "remaining_credit_pool_usd": 69765.6183,
+  "total_calls": 101611,
+  "total_input_tokens": 190055610,
+  "total_output_tokens": 10588342,
+  "total_thinking_tokens": 9135246,
+  "total_usd": 234.381702,
+  "updated_at_utc": "2026-12-02T21:34:22.362609+00:00"
 }

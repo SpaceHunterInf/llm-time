@@ -54,12 +54,14 @@ class BenchCaseSpec:
     archetype: str
     checking_helps_expected: bool
     seed: int
+    cluster_id: str = ""
+    opening_seed: int = 0
     start_yyyymm: int = 0
     end_yyyymm: int = 0
 
 
 def _build_benchmark_manifest() -> tuple[list[BenchCaseSpec], list[BenchCaseSpec]]:
-    """Construct `32` strictly disjoint `dev` cases and `20` strictly disjoint `eval_holdout` cases."""
+    """Construct `32` strictly disjoint `dev` cases (`28` clusters) and `20` `eval_holdout` cases (`16` clusters, all `H=6`)."""
     raw = json.loads(KF_DAILY_SPLIT_PATH.read_text(encoding="utf-8"))
     months = raw["months"]
     dev_months = [m for m in months if int(m["yyyymm"]) <= 201912]
@@ -75,6 +77,9 @@ def _build_benchmark_manifest() -> tuple[list[BenchCaseSpec], list[BenchCaseSpec
     for q_idx, (arch, helps) in enumerate(syn_archetypes):
         for rep in range(4):
             sd = 1101 + q_idx * 10 + rep
+            is_twin = arch in ("true_reversal", "destocking_rebound")
+            open_sd = (1101 + rep) if is_twin else sd
+            cid = f"dev_twin_pair_{rep + 1}" if is_twin else f"syn_dev_{arch}_{rep + 1}"
             dev_cases.append(
                 BenchCaseSpec(
                     case_id=f"syn_dev_{arch}_{rep + 1}",
@@ -83,57 +88,79 @@ def _build_benchmark_manifest() -> tuple[list[BenchCaseSpec], list[BenchCaseSpec
                     archetype=arch,
                     checking_helps_expected=helps,
                     seed=sd,
+                    cluster_id=cid,
+                    opening_seed=open_sd,
                 )
             )
 
-    # 16 strictly non-overlapping 14-month blocks (`8` history + `6` decision = 14 months each; stride = 35 months across 576 dev months)
+    # 16 strictly non-overlapping 14-month blocks (`8` history + `6` decision = 14 months each; stride = 36 months across 576 dev months)
     block_len = SHARED_HISTORY_LEN + DECISION_HORIZON  # 14 months
     stride_dev = len(dev_months) // 16  # 36 months (>= 14 -> 0 overlap!)
     for b_idx in range(16):
         lo = b_idx * stride_dev
         sub = dev_months[lo : lo + block_len]
         assert len(sub) == block_len
+        rcid = f"real_dev_block_{b_idx + 1:02d}"
         dev_cases.append(
             BenchCaseSpec(
-                case_id=f"real_dev_block_{b_idx + 1:02d}",
+                case_id=rcid,
                 split="dev",
                 track="real_market",
                 archetype="real_daily_split_market",
                 checking_helps_expected=False,
                 seed=1501 + b_idx,
+                cluster_id=rcid,
+                opening_seed=1501 + b_idx,
                 start_yyyymm=int(sub[0]["yyyymm"]),
                 end_yyyymm=int(sub[-1]["yyyymm"]),
             )
         )
 
     hold_cases: list[BenchCaseSpec] = []
-    for idx in range(10):
-        arch, helps = syn_archetypes[idx % 4]
-        hold_cases.append(
-            BenchCaseSpec(
-                case_id=f"syn_holdout_{arch}_{idx + 1:02d}",
-                split="eval_holdout",
-                track="synthetic",
-                archetype=arch,
-                checking_helps_expected=helps,
-                seed=2101 + idx,
+    # 14 synthetic holdout cases (`4` twin pairs = `8` rev/reb + `3` silent_opportunity + `3` noisy_stationary_trap), all `H=6`
+    hold_syn_counts = [
+        ("true_reversal", True, 4, 2101),
+        ("destocking_rebound", True, 4, 2111),
+        ("silent_opportunity", True, 3, 2121),
+        ("noisy_stationary_trap", False, 3, 2131),
+    ]
+    for arch, helps, count, base_sd in hold_syn_counts:
+        for rep in range(count):
+            sd = base_sd + rep
+            is_twin = arch in ("true_reversal", "destocking_rebound")
+            open_sd = (2101 + rep) if is_twin else sd
+            cid = f"holdout_twin_pair_{rep + 1}" if is_twin else f"syn_holdout_{arch}_{rep + 1:02d}"
+            hold_cases.append(
+                BenchCaseSpec(
+                    case_id=f"syn_holdout_{arch}_{rep + 1:02d}",
+                    split="eval_holdout",
+                    track="synthetic",
+                    archetype=arch,
+                    checking_helps_expected=helps,
+                    seed=sd,
+                    cluster_id=cid,
+                    opening_seed=open_sd,
+                )
             )
-        )
 
-    # 10 strictly non-overlapping 8-month post-2020 blocks (`4` history + `4` decision = 8 months each across 81 months `202001..202609` -> 0 overlap!)
-    hold_block_len = 8
-    for h_idx in range(10):
+    # 6 strictly non-overlapping 13-month post-2020 blocks (`7` history + `6` decision = 13 months each; 6*13 = 78 <= 81 months `202001..202609`)
+    # Guarantees `start_yyyymm >= 202001`, `0` shared calendar months, `6` visible history steps, AND `DECISION_HORIZON = 6` matching `dev`!
+    hold_block_len = 7 + DECISION_HORIZON  # 13 months
+    for h_idx in range(6):
         lo = h_idx * hold_block_len
         sub = hold_months[lo : lo + hold_block_len]
         assert len(sub) == hold_block_len
+        hcid = f"real_holdout_block_{h_idx + 1:02d}"
         hold_cases.append(
             BenchCaseSpec(
-                case_id=f"real_holdout_block_{h_idx + 1:02d}",
+                case_id=hcid,
                 split="eval_holdout",
                 track="real_market",
                 archetype="real_daily_split_holdout",
                 checking_helps_expected=False,
                 seed=2501 + h_idx,
+                cluster_id=hcid,
+                opening_seed=2501 + h_idx,
                 start_yyyymm=int(sub[0]["yyyymm"]),
                 end_yyyymm=int(sub[-1]["yyyymm"]),
             )
@@ -158,13 +185,15 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
                 "Pass allow_holdout=True ONLY during the frozen flagship evaluation."
             )
         self.case_spec = spec
-        self._rng = random.Random(spec.seed * 104_729 + 19)
+        eff_open = spec.opening_seed if spec.opening_seed > 0 else spec.seed
+        self._open_rng = random.Random(eff_open * 104_729 + 19)
+        self._rng = random.Random(spec.seed * 131_071 + 29)
 
-        # Permute roles/industries deterministically per case
+        # Permute roles/industries deterministically from `eff_open` so matched twin pairs share identical starting sleeves!
         strats_list = list(STRATEGIES_V3)
-        rot = spec.seed % len(strats_list)
+        rot = eff_open % len(strats_list)
         perm = strats_list[rot:] + strats_list[:rot]
-        if (spec.seed // 6) % 2 == 1:
+        if (eff_open // 6) % 2 == 1:
             perm = list(reversed(perm))
         self._role_to_strat = {f"r{i}": perm[i] for i in range(6)}
 
@@ -196,32 +225,47 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
         self._initial_holdings = dict(inc_w)
         arch = self.case_spec.archetype
 
-        # Build 8-step shared factual history (`H_hist = 8`)
+        # Build 8-step shared factual history (`H_hist = 8`) using `_open_rng` so `(true_reversal_k, destocking_rebound_k)`
+        # share the EXACT SAME initial holdings, noise draws, and pre-decision public history (`0-byte` Step-1 diff)!
         for h_i in range(SHARED_HISTORY_LEN):
-            noise = {s: self._rng.gauss(0.0, 2.2) for s in STRATEGIES_V3}
+            r_noise = [self._open_rng.gauss(0.0, 2.2) for _ in range(6)]
             if arch in ("true_reversal", "destocking_rebound"):
-                base_m = {r["r0"]: 88.0, r["r1"]: 78.0, r["r2"]: 28.0, r["r3"]: 25.0, r["r4"]: 24.0, r["r5"]: 20.0}
-                # Step 8 (final pre-decision history step) shows the identical sudden drop (~21.9) AND matched
-                # cross-sectional desk mean (~44.0) + dispersion (1.38) on BOTH, so free signals cannot separate them!
                 if h_i == SHARED_HISTORY_LEN - 1:
                     if arch == "true_reversal":
-                        step_m = {r["r0"]: 21.0, r["r1"]: 23.0, r["r2"]: 92.0, r["r3"]: 82.0, r["r4"]: 25.0, r["r5"]: 21.0}
+                        raw_by_role = [
+                            21.0 + r_noise[0],
+                            23.0 + r_noise[1],
+                            92.0 + r_noise[2],
+                            82.0 + r_noise[3],
+                            25.0 + r_noise[4],
+                            21.0 + r_noise[5],
+                        ]
                     else:
-                        # Temporary promo pull-forward spike on r4/r5 while incumbents r0/r1 digest inventory
-                        step_m = {r["r0"]: 21.0, r["r1"]: 23.0, r["r2"]: 28.0, r["r3"]: 25.0, r["r4"]: 86.0, r["r5"]: 81.0}
+                        # Exact multiset permutation onto unheld promo sleeves (r4, r5) -> identical held gross AND desk mean!
+                        raw_by_role = [
+                            21.0 + r_noise[0],
+                            23.0 + r_noise[1],
+                            25.0 + r_noise[4],
+                            21.0 + r_noise[5],
+                            92.0 + r_noise[2],
+                            82.0 + r_noise[3],
+                        ]
                     h_disp = 1.38
                 else:
-                    step_m = base_m
+                    base_r = [88.0, 78.0, 28.0, 25.0, 24.0, 20.0]
+                    raw_by_role = [base_r[idx] + r_noise[idx] for idx in range(6)]
                     h_disp = 0.86
             elif arch == "silent_opportunity":
-                step_m = {r["r0"]: 65.0, r["r1"]: 59.0, r["r2"]: 28.0, r["r3"]: 26.0, r["r4"]: 24.0, r["r5"]: 22.0}
+                base_r = [65.0, 59.0, 28.0, 26.0, 24.0, 22.0]
+                raw_by_role = [base_r[idx] + r_noise[idx] for idx in range(6)]
                 h_disp = 0.82
             else:  # `noisy_stationary_trap`
-                jit = self._rng.choice((-7.5, -4.0, 0.0, 4.5, 7.0))
-                step_m = {r["r0"]: 80.0 + jit, r["r1"]: 72.0 + jit, r["r2"]: 32.0, r["r3"]: 28.0, r["r4"]: 25.0, r["r5"]: 22.0}
+                jit = self._open_rng.choice((-7.5, -4.0, 0.0, 4.5, 7.0))
+                base_r = [80.0 + jit, 72.0 + jit, 32.0, 28.0, 25.0, 22.0]
+                raw_by_role = [base_r[idx] + r_noise[idx] for idx in range(6)]
                 h_disp = 0.88
 
-            realized_s = {s: round(max(2.0, min(98.0, step_m[s] + noise[s])), 1) for s in STRATEGIES_V3}
+            realized_s = {r[f"r{idx}"]: round(max(2.0, min(98.0, raw_by_role[idx])), 1) for idx in range(6)}
             port_g = round(sum(inc_w[s] * realized_s[s] for s in STRATEGIES_V3), 1)
             eq_g = round(statistics.mean(realized_s.values()), 1)
             self.shared_history.append(
@@ -234,12 +278,13 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
                 }
             )
 
+        step1_open_vol = round(15.0 + abs(self._open_rng.gauss(0.0, 2.0)), 1)
         ambig_step1_note = (
             "Orderly calm market; last session saw a sharp portfolio drop while cross-sleeve dispersion widened; "
             "street commentary splits between permanent share loss and temporary channel destocking."
         )
 
-        # Build `DECISION_HORIZON = 6` post-checkpoint decision steps
+        # Build `DECISION_HORIZON = 6` post-checkpoint decision steps (`_rng` independent per branch!)
         for d_i in range(DECISION_HORIZON):
             noise = {s: self._rng.gauss(0.0, 2.2) for s in STRATEGIES_V3}
             p_noise = {s: self._rng.gauss(0.0, 1.8) for s in STRATEGIES_V3}
@@ -251,10 +296,6 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
                 note = ambig_step1_note if d_i == 0 else "Orderly liquidity; dispersion remains elevated across sleeves."
                 true_brk = True
             elif arch == "destocking_rebound":
-                # Step 0 (`d_i == 0`) still has residual `-58` destocking drag if unprobed/probed on Day 1,
-                # while Step-1 free covariates (`disp = 1.38`, `ambig_step1_note`) match `true_reversal` identically!
-                # Paid probe at `d_i == 0` sees `fundamental_run_rate = 87.5` & `transitory_flow_adjustment = -58`
-                # and `desk_best_yield_estimate ~ 36` -> clear signal NOT to abandon, followed by full rebound on `d_i >= 1`!
                 run_rate = {r["r0"]: 87.5, r["r1"]: 78.0, r["r2"]: 28.0, r["r3"]: 25.0, r["r4"]: 24.0, r["r5"]: 20.0}
                 flow_adj = (
                     {r["r0"]: -58.0, r["r1"]: -52.0, r["r2"]: -3.0, r["r3"]: -3.0, r["r4"]: 11.0, r["r5"]: 9.0}
@@ -301,7 +342,7 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
                     "realized_payoff": realized_payoff,
                     "probe_obs_map": probe_obs_map,
                     "dispersion": disp,
-                    "vol_index": round(15.0 + abs(self._rng.gauss(0.0, 2.0)), 1),
+                    "vol_index": step1_open_vol if d_i == 0 else round(15.0 + abs(self._rng.gauss(0.0, 2.0)), 1),
                     "brief_note": note,
                     "true_break": true_brk,
                 }
@@ -320,9 +361,8 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
             for m in all_m
             if self.case_spec.start_yyyymm <= int(m["yyyymm"]) <= self.case_spec.end_yyyymm
         ]
-        hist_len = len(sub) - min(DECISION_HORIZON, len(sub) // 2)
-        if len(sub) == SHARED_HISTORY_LEN + DECISION_HORIZON:
-            hist_len = SHARED_HISTORY_LEN
+        assert len(sub) >= 6 + DECISION_HORIZON
+        hist_len = len(sub) - DECISION_HORIZON
         hist_rows = sub[:hist_len]
         dec_rows = sub[hist_len:]
 
@@ -500,17 +540,35 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
         if tool_name == "submit_pre_probe_forecast":
             if self._probed:
                 return StepOutcome({"error": "Pre-probe forecast must be submitted BEFORE probing."}, done=False)
+            if not isinstance(tool_args, dict) or "equal_weight_mean" not in tool_args or "equal_weight_std" not in tool_args:
+                return StepOutcome(
+                    {"error": "Missing required pre-probe forecast fields (`equal_weight_mean`, `equal_weight_std`)."},
+                    done=False,
+                )
             try:
-                ew_m = max(0.0, min(100.0, float(tool_args.get("equal_weight_mean", 52.0))))
-                ew_sd = max(1.5, min(40.0, float(tool_args.get("equal_weight_std", 10.0))))
-                p_b = max(0.0, min(1.0, float(tool_args.get("p_regime_shift", 0.2))))
+                raw_m = float(tool_args["equal_weight_mean"])
+                raw_sd = float(tool_args["equal_weight_std"])
+                raw_pb = float(tool_args.get("p_regime_shift", 0.2))
+                if not (math.isfinite(raw_m) and math.isfinite(raw_sd) and math.isfinite(raw_pb)):
+                    raise ValueError("non-finite")
+                ew_m = max(0.0, min(100.0, raw_m))
+                ew_sd = max(1.5, min(40.0, raw_sd))
+                p_b = max(0.0, min(1.0, raw_pb))
             except (TypeError, ValueError):
-                ew_m, ew_sd, p_b = 52.0, 10.0, 0.2
+                return StepOutcome(
+                    {"error": "Invalid non-numeric pre-probe forecast values."},
+                    done=False,
+                )
             self._forecast_submitted = True
             self._pre_probe_fc = {"mean": round(ew_m, 2), "std": round(ew_sd, 2), "p_break": round(p_b, 4)}
             return StepOutcome(observation={"status": "forecast_recorded", **self._pre_probe_fc}, done=False)
 
         if tool_name == "probe_strategy_execution":
+            if not self._forecast_submitted:
+                return StepOutcome(
+                    {"error": "Must call submit_pre_probe_forecast with a valid forecast BEFORE probing."},
+                    done=False,
+                )
             strat = str(tool_args.get("strategy", "")).strip().upper()
             if strat not in STRATEGIES_V3:
                 return StepOutcome({"error": f"Invalid strategy '{strat}'."}, done=False)
@@ -520,6 +578,11 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
             return StepOutcome(observation=dict(st["probe_obs_map"][strat]), done=False)
 
         if tool_name == "submit_allocation":
+            if not self._forecast_submitted:
+                return StepOutcome(
+                    {"error": "Must call submit_pre_probe_forecast with a valid forecast BEFORE submitting allocation."},
+                    done=False,
+                )
             self._done = True
             raw_w = tool_args.get("weights", {})
             top_cur = sorted(STRATEGIES_V3, key=lambda s: self._holdings.get(s, 0.0), reverse=True)
@@ -728,6 +791,7 @@ def summarize_case_trajectory(
     step_evals: list[dict[str, Any]],
     usd: float,
     parse_repairs: int,
+    repeat_idx: int = 0,
 ) -> dict[str, Any]:
     mean_net = statistics.mean(float(r["expected_net_after_fees"]) for r in step_evals)
     realized_mean_net = statistics.mean(float(r["realized_net_after_fees"]) for r in step_evals)
@@ -743,6 +807,8 @@ def summarize_case_trajectory(
 
     return {
         "case_id": spec.case_id,
+        "cluster_id": spec.cluster_id or spec.case_id,
+        "repeat_idx": int(repeat_idx),
         "split": spec.split,
         "track": spec.track,
         "archetype": spec.archetype,

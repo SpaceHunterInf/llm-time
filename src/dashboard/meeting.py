@@ -192,8 +192,17 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
                 ]
             )
 
-    # Dec 1 AlphaDesk-Bench v1.0 Standalone Frontier VOI & Resolution Study (N=32 independent cases)
-    fb_rep = next((r for r in m_reports if r.get("run_id") == "alphadesk_frontier_bench_v1_dev32"), {})
+    # Dec 2 Blinded AlphaDesk-Bench v1.1 Standalone Frontier VOI & Resolution Study (N=32 cases, 28 clusters)
+    fb_rep = next(
+        (
+            r
+            for r in m_reports
+            if r.get("run_id") in ("alphadesk_frontier_bench_v1_blinded_dev32", "alphadesk_frontier_bench_v1_dev32")
+        ),
+        {},
+    )
+    if any(r.get("run_id") == "alphadesk_frontier_bench_v1_blinded_dev32" for r in m_reports):
+        fb_rep = next(r for r in m_reports if r.get("run_id") == "alphadesk_frontier_bench_v1_blinded_dev32")
     fb_rows: list[list[str]] = []
     fb_ov = fb_rep.get("overall_by_system", {})
     for sk, slbl in (
@@ -210,7 +219,7 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
             fb_rows.append(
                 [
                     slbl,
-                    f'{float(sd.get("mean_net_pts", 0.0)):.2f}',
+                    f'{float(sd.get("mean_net_pts", 0.0)):.2f} ({float(sd.get("gain_vs_passive_pts", 0.0)):+.2f})'.replace("-", "−"),
                     f'{float(sd.get("pct_of_info_bayes", 0.0)):.1f}%',
                     f'{float(sd.get("unnecessary_probes_per_case", 0.0)):.2f}',
                     f'{float(sd.get("destock_false_abandon_pct", 0.0)):.0f}%',
@@ -266,8 +275,8 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
             v4_rows,
         ),
         fbench_v1_table=_table(
-            "AlphaDesk-Bench v1.0 out-of-the-box model staircase (N = 32 independent cases, thinking = 512)",
-            ("System / Model", "Net pts/step", "% Bayes", "Wasted checks ↓", "Destock panic% ↓", "Basket CRPS (80% cov)"),
+            "AlphaDesk-Bench v1.1 blinded staircase (N = 32 cases / 28 clusters, 0-byte twin prefix, thinking = 512)",
+            ("System / Model", "Net (vs. passive)", "% Bayes", "No-shift prb ↓", "Destock panic% ↓", "Basket CRPS (80% cov)"),
             fb_rows,
         ),
     )

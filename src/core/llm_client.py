@@ -88,12 +88,16 @@ class MeteredLLMClient:
         ledger: CostLedger,
         dotenv_path: Path | None = None,
         thinking_budget: int | None = 512,
+        reasoning_effort: str | None = None,
+        max_output_tokens: int = 4096,
         temperature: float = 0.0,
         max_retries: int = 2,
     ) -> None:
         self.model = normalize_model_id(model)
         self.ledger = ledger
         self.thinking_budget = thinking_budget
+        self.reasoning_effort = reasoning_effort
+        self.max_output_tokens = max_output_tokens
         self.temperature = temperature
         self.max_retries = max_retries
         self._gemini_client: Any = None
@@ -102,6 +106,13 @@ class MeteredLLMClient:
         self._plain_text_fallback: bool = "gemma" in self.model.lower()
         self.observed_model_versions: set[str] = set()
         self.parse_failure_count: int = 0
+        self.observed_token_totals: dict[str, int] = {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "thinking_tokens": 0,
+            "cached_tokens": 0,
+        }
         self._tpm_lock = threading.Lock()
         self._tpm_window: deque[tuple[float, int]] = deque()
         # Google Paid Tier 3 caps hosted Gemma-4 at 16,000 input TPM; pace conservatively to 13,200 TPM
@@ -120,22 +131,63 @@ class MeteredLLMClient:
                 if not api_key:
                     raise RuntimeError("GEMINI_API_KEY is missing from environment / .env.")
                 from google import genai
+                from google.genai import types
 
-                self._gemini_client = genai.Client(api_key=api_key)
+                self._gemini_client = genai.Client(
+                    api_key=api_key,
+                    http_options=types.HttpOptions(timeout=75_000),
+                )
+
+    def effective_provider_config(self) -> dict[str, Any]:
+        """Return exact declared & provider-effective inference settings for reproducibility."""
+        if self._is_deepseek:
+            low_m = self.model.lower()
+            thinking_on = ("reasoner" in low_m) or ("v4-pro" in low_m and (self.thinking_budget or 0) > 0) or bool(self.reasoning_effort)
+            eff_effort = self.reasoning_effort or ("high" if thinking_on and "v4-pro" in low_m else None)
+            return {
+                "provider": "deepseek",
+                "requested_model": self.model,
+                "thinking_mode": "enabled" if thinking_on else "disabled",
+                "reasoning_effort": eff_effort,
+                "temperature": None if thinking_on else self.temperature,
+                "max_tokens": max(2048, self.max_output_tokens),
+                "response_format": None if thinking_on else "json_object",
+            }
+        return {
+            "provider": "google-genai" if self.model != "mock" else "mock",
+            "requested_model": self.model,
+            "thinking_budget": None
+            if (self._plain_text_fallback or "flash-lite" in self.model.lower())
+            else self.thinking_budget,
+            "temperature": self.temperature,
+            "max_output_tokens": self.max_output_tokens,
+            "response_mime_type": "text/plain" if self._plain_text_fallback else "application/json",
+        }
 
     def _call_deepseek_json(self, system_prompt: str, user_prompt: str) -> tuple[str, str, int, int, int, int]:
         """Execute a strictly HTTPS call to `https://api.deepseek.com/chat/completions`."""
         url = "https://api.deepseek.com/chat/completions"
-        is_reasoner = "reasoner" in self.model.lower()
+        low_m = self.model.lower()
+        is_v4_pro = "v4-pro" in low_m
+        is_reasoner = "reasoner" in low_m
+        thinking_on = is_reasoner or (is_v4_pro and (self.thinking_budget or 0) > 0) or bool(self.reasoning_effort)
         payload: dict[str, Any] = {
             "model": self.model,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            "max_tokens": 2048,
+            "max_tokens": max(2048, self.max_output_tokens if not thinking_on else max(8192, self.max_output_tokens)),
         }
-        if not is_reasoner:
+        if is_v4_pro:
+            payload["thinking"] = {"type": "enabled" if thinking_on else "disabled"}
+        if thinking_on:
+            if self.reasoning_effort in ("low", "high", "max"):
+                payload["reasoning_effort"] = self.reasoning_effort
+            elif is_v4_pro:
+                payload["reasoning_effort"] = "high"
+            # Note: DeepSeek Thinking Mode ignores/rejects `temperature`; omit cleanly per official docs.
+        else:
             payload["temperature"] = self.temperature
             payload["response_format"] = {"type": "json_object"}
         req = urllib.request.Request(
@@ -147,7 +199,7 @@ class MeteredLLMClient:
             },
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with urllib.request.urlopen(req, timeout=120) as resp:
             raw_bytes = resp.read(2_000_000)
         data = json.loads(raw_bytes.decode("utf-8"))
         m_ver = str(data.get("model") or self.model)
@@ -234,7 +286,7 @@ class MeteredLLMClient:
                     if self._plain_text_fallback:
                         cfg_kwargs = {
                             "temperature": self.temperature,
-                            "max_output_tokens": 2048,
+                            "max_output_tokens": self.max_output_tokens,
                         }
                         contents_payload = f"{system_prompt}\n\n{user_prompt}"
                     else:
@@ -242,7 +294,7 @@ class MeteredLLMClient:
                             "system_instruction": system_prompt,
                             "temperature": self.temperature,
                             "response_mime_type": "application/json",
-                            "max_output_tokens": 2048,
+                            "max_output_tokens": self.max_output_tokens,
                         }
                         if (
                             self.thinking_budget is not None
@@ -272,7 +324,13 @@ class MeteredLLMClient:
                     text = getattr(resp, "text", "") or ""
 
                 latency_ms = int((time.time() - t0) * 1000)
-                self.observed_model_versions.add(m_ver)
+                with self._tpm_lock:
+                    self.observed_model_versions.add(m_ver)
+                    self.observed_token_totals["calls"] += 1
+                    self.observed_token_totals["input_tokens"] += in_tok
+                    self.observed_token_totals["output_tokens"] += out_tok
+                    self.observed_token_totals["thinking_tokens"] += think_tok
+                    self.observed_token_totals["cached_tokens"] += cached_tok
                 parsed = extract_json_object(text)
                 if parsed is None:
                     self.parse_failure_count += 1

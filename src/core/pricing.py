@@ -58,6 +58,15 @@ def get_model_rate(model: str, now_utc: datetime | None = None) -> ModelRate:
             return ModelRate(2.00, 10.00, 0.10, "gemini-4-flagship", rank, True)
         return ModelRate(4.00, 20.00, 0.20, "gemini-4-flagship", rank, True)
 
+    if norm.startswith("deepseek-v4-pro"):
+        # Official DeepSeek-V4-Pro UTC schedule: Peak Mon-Fri 01:00-04:00 & 06:00-10:00 UTC ($1.32/$3.96/$0.044); Off-Peak 50% ($0.66/$1.98/$0.022)
+        utc_ts = ts.astimezone(timezone.utc)
+        is_weekday = utc_ts.weekday() < 5
+        in_peak = is_weekday and ((1 <= utc_ts.hour < 4) or (6 <= utc_ts.hour < 10))
+        if in_peak:
+            return ModelRate(1.32, 3.96, 0.044, "external-eval-flagship", 10, True)
+        return ModelRate(0.66, 1.98, 0.022, "external-eval-flagship", 10, True)
+
     if norm in STATIC_MODEL_RATES:
         return STATIC_MODEL_RATES[norm]
 
