@@ -295,6 +295,15 @@ def collect_dashboard_telemetry(workspace_root: Path) -> dict[str, Any]:
         for d in runs_dir.iterdir():
             if d.is_dir() and d.name.startswith("fbench_blind_"):
                 superseded_shards.add(d.name)
+    if (runs_dir / "alphadesk_frontier_bench_v1_holdout20_flagship").is_dir() and runs_dir.is_dir():
+        for d in runs_dir.iterdir():
+            if d.is_dir() and d.name.startswith("fbench_hold_"):
+                superseded_shards.add(d.name)
+    if (runs_dir / "alphadesk_frontier_bench_v1_dev32_flagship").is_dir() and runs_dir.is_dir():
+        superseded_shards.add("alphadesk_frontier_bench_v1_blinded_dev32")
+        for d in runs_dir.iterdir():
+            if d.is_dir() and (d.name.startswith("fbench_blind_") or d.name.startswith("fbench_devflag_")):
+                superseded_shards.add(d.name)
 
     if runs_dir.is_dir():
         for run_subdir in sorted(runs_dir.iterdir()):

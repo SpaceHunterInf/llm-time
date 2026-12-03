@@ -1344,6 +1344,29 @@ CHRONOLOGICAL_DEBATE_LOG: list[dict[str, str]] = [
             "isolating unprobed-sleeve uncertainty inflation as the exact next fix for Mode-A under-probing (`0.2` probes)."
         ),
     },
+    {
+        "step": "Round 17 · Blinded `AlphaDesk-Bench v1.1` & Frozen Tier-3 `DeepSeek-V4-Pro` vs. `Gemini 4 Carbon` Showdown",
+        "timestamp": "2026-12-03 (19:24 UTC)",
+        "focus": "0-Byte Twin Blinding, Causal `Days 1..5 -> 6..end` Probes, `+8.0` to `+8.8 pt` Flagship Gap & Shared Real-Market Bottleneck",
+        "critique": (
+            "PI & Codex asked whether `AlphaDesk` could serve as a citation-grade standalone frontier benchmark that cleanly separates "
+            "`DeepSeek-V4-Pro` from `Gemini 4 Carbon` while exposing genuine frontier limitations. Codex's 1–2 Dec reviews identified "
+            "three validity requirements (timestamp-causal real probes, pre-probe equal-weight basket forecasts, non-overlapping clusters) "
+            "plus a `spec.case_id` prompt leak in `v1.0`, recommending a blinded `v1.1` replication and fixed `3.00 pts/step` practical threshold "
+            "with `eval_holdout` (`N=20`, `16` clusters, `H=6`, `R=3`) reported separately from `dev` (`N=32`, `28` clusters)."
+        ),
+        "resolution": (
+            "1) Hardened `AlphaDesk-Bench v1.1` (`43/43` pytest intercepting prompts across all 52 cases; `0-byte` Step-1 twin identity): "
+            "blinding doubled `Hydrogen - Flash 3.8` on `dev` from `+1.20` to **`+2.48 pts/step [+0.84, +4.25]`**. "
+            "2) Executed one-shot frozen Tier-3 comparison (`$6.10` total DeepSeek spend, `0` parse repairs across `3,733` calls): on locked "
+            "`eval_holdout`, **`gemini-4-carbon` (`70.67` med / `70.58` low, `105.0%` of Bayes, `1.90-2.24` recov step, `#1` `CRPS 4.20-4.28`, SD `0.45-0.51`)** "
+            "beats **`deepseek-v4-pro` (`62.63` high / `61.85` low, `100%` destock panic, SD `2.49`)** by **`+8.04 [+2.80, +12.39]`** (`med - high`, "
+            "at `5.5x` fewer thinking tokens/call) and **`+8.73 [+3.60, +12.80]`** (`low - low`, lower 95% CI `> 3.00` MDD), replicating on `dev` "
+            "(`+6.41 [+3.07, +9.60]` & `+6.27 [+3.10, +9.35]`). "
+            "3) Simultaneously, on real Kenneth French market blocks (`2020-2026` holdout & `1973-2019` dev), **`passive_no_check` (`56.6` / `54.6`) "
+            "still beats EVERY frontier LLM by `+1.1` to `+3.2 pts/step`**, giving external technical reports both a decisive model separator and an open frontier target."
+        ),
+    },
 ]
 
 LATIN_SQUARE_COUNTERBALANCING: list[dict[str, str]] = [

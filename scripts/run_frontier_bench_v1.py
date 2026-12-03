@@ -600,6 +600,7 @@ def run_frontier_bench_batch(
     *,
     run_id: str,
     models: list[str],
+    system_tag: str = "",
     include_references: bool,
     split: str,
     case_filter: str,
@@ -628,7 +629,8 @@ def run_frontier_bench_batch(
         raise ValueError("No benchmark cases matched filter.")
 
     eff_repeats = max(1, int(repeats))
-    ledger = CostLedger(results_root=results_root, run_id=run_id, phase="dev", max_usd=max_usd)
+    eff_phase = "final_eval" if (allow_tier3_flagship or allow_holdout) else "dev"
+    ledger = CostLedger(results_root=results_root, run_id=run_id, phase=eff_phase, max_usd=max_usd)
     records: list[dict[str, Any]] = []
     decision_logs: list[dict[str, Any]] = []
     sink_lock = threading.Lock()
@@ -657,7 +659,10 @@ def run_frontier_bench_batch(
                     log_every=24,
                 )
 
+    eval_sys_ids: list[str] = []
     for m in models:
+        sys_id = f"{m}:{system_tag}" if system_tag else m
+        eval_sys_ids.append(sys_id)
         client = MeteredLLMClient(
             model=m,
             ledger=ledger,
@@ -674,29 +679,29 @@ def run_frontier_bench_batch(
                     run_llm_on_bench_case,
                     spec=c_spec,
                     client=client,
-                    system_id=m,
+                    system_id=sys_id,
                     allow_holdout=allow_holdout,
                     decision_log_sink=decision_logs,
                     sink_lock=sink_lock,
                     repeat_idx=r_idx,
-                    on_step_done=lambda label=f"{m}:r{r_idx}:{c_spec.case_id}": _tick(label),
+                    on_step_done=lambda label=f"{sys_id}:r{r_idx}:{c_spec.case_id}": _tick(label),
                 )
                 for c_spec, r_idx in jobs
             ]
             for f in as_completed(futs):
                 rec = f.result()
                 records.append(rec)
-        model_versions[m] = sorted(client.observed_model_versions)
-        provider_configs[m] = client.effective_provider_config()
-        token_totals[m] = dict(client.observed_token_totals)
-        m_sub = [r for r in records if r["system_id"] == m]
+        model_versions[sys_id] = sorted(client.observed_model_versions)
+        provider_configs[sys_id] = client.effective_provider_config()
+        token_totals[sys_id] = dict(client.observed_token_totals)
+        m_sub = [r for r in records if r["system_id"] == sys_id]
         print(
-            f"  [DONE {m:24s}] n_runs={len(m_sub)} | MeanNet={statistics.mean(r['mean_net_after_fees'] for r in m_sub):.2f} pts | "
+            f"  [DONE {sys_id:28s}] n_runs={len(m_sub)} | MeanNet={statistics.mean(r['mean_net_after_fees'] for r in m_sub):.2f} pts | "
             f"CRPS={statistics.mean(r['fixed_basket_crps'] for r in m_sub):.2f} | Spend=${sum(r['usd'] for r in m_sub):.4f}",
             flush=True,
         )
 
-    systems_order = (*(REFERENCE_SYSTEMS if include_references else ()), *models)
+    systems_order = (*(REFERENCE_SYSTEMS if include_references else ()), *eval_sys_ids)
     records.sort(
         key=lambda r: (str(r["case_id"]), systems_order.index(str(r["system_id"])), int(r.get("repeat_idx", 0)))
     )
@@ -799,11 +804,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="AlphaDesk-Bench v1.1 Blinded Frontier VOI Runner")
     parser.add_argument("--run-id", default="frontier_bench_blinded_dev")
     parser.add_argument("--models", default="gemini-3.8-flash")
+    parser.add_argument("--system-tag", default="", help="Optional suffix tag for system_id (e.g. low / high)")
     parser.add_argument("--no-references", action="store_true")
     parser.add_argument("--split", choices=("dev", "eval_holdout"), default="dev")
     parser.add_argument("--case-filter", default="", help="Optional comma-separated filter on case_id, track, or archetype")
     parser.add_argument("--thinking-budget", type=int, default=512)
-    parser.add_argument("--reasoning-effort", choices=("low", "high", "max"), default=None)
+    parser.add_argument("--reasoning-effort", choices=("low", "medium", "high", "max"), default=None)
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--max-usd", type=float, default=1.95)
@@ -825,6 +831,7 @@ def main() -> None:
         rep = run_frontier_bench_batch(
             run_id=args.run_id,
             models=models,
+            system_tag=args.system_tag.strip(),
             include_references=not args.no_references,
             split=args.split,
             case_filter=args.case_filter,

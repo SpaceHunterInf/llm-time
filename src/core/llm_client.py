@@ -89,7 +89,7 @@ class MeteredLLMClient:
         dotenv_path: Path | None = None,
         thinking_budget: int | None = 512,
         reasoning_effort: str | None = None,
-        max_output_tokens: int = 4096,
+        max_output_tokens: int = 16384,
         temperature: float = 0.0,
         max_retries: int = 2,
     ) -> None:
@@ -135,7 +135,7 @@ class MeteredLLMClient:
 
                 self._gemini_client = genai.Client(
                     api_key=api_key,
-                    http_options=types.HttpOptions(timeout=75_000),
+                    http_options=types.HttpOptions(timeout=180_000),
                 )
 
     def effective_provider_config(self) -> dict[str, Any]:
@@ -153,11 +153,17 @@ class MeteredLLMClient:
                 "max_tokens": max(2048, self.max_output_tokens),
                 "response_format": None if thinking_on else "json_object",
             }
+        eff_gemini_level = (
+            self.reasoning_effort.upper()
+            if (self.reasoning_effort in ("low", "medium", "high") and not self._plain_text_fallback and "flash-lite" not in self.model.lower())
+            else None
+        )
         return {
             "provider": "google-genai" if self.model != "mock" else "mock",
             "requested_model": self.model,
+            "thinking_level": eff_gemini_level,
             "thinking_budget": None
-            if (self._plain_text_fallback or "flash-lite" in self.model.lower())
+            if (self._plain_text_fallback or "flash-lite" in self.model.lower() or eff_gemini_level is not None)
             else self.thinking_budget,
             "temperature": self.temperature,
             "max_output_tokens": self.max_output_tokens,
@@ -177,7 +183,7 @@ class MeteredLLMClient:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            "max_tokens": max(2048, self.max_output_tokens if not thinking_on else max(8192, self.max_output_tokens)),
+            "max_tokens": max(2048, self.max_output_tokens if not thinking_on else max(32768, self.max_output_tokens)),
         }
         if is_v4_pro:
             payload["thinking"] = {"type": "enabled" if thinking_on else "disabled"}
@@ -199,7 +205,7 @@ class MeteredLLMClient:
             },
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=120) as resp:
+        with urllib.request.urlopen(req, timeout=240) as resp:
             raw_bytes = resp.read(2_000_000)
         data = json.loads(raw_bytes.decode("utf-8"))
         m_ver = str(data.get("model") or self.model)
@@ -297,6 +303,19 @@ class MeteredLLMClient:
                             "max_output_tokens": self.max_output_tokens,
                         }
                         if (
+                            self.reasoning_effort in ("low", "medium", "high")
+                            and "flash-lite" not in self.model.lower()
+                            and "gemma" not in self.model.lower()
+                        ):
+                            lvl_map = {
+                                "low": types.ThinkingLevel.LOW,
+                                "medium": types.ThinkingLevel.MEDIUM,
+                                "high": types.ThinkingLevel.HIGH,
+                            }
+                            cfg_kwargs["thinking_config"] = types.ThinkingConfig(
+                                thinking_level=lvl_map[self.reasoning_effort]
+                            )
+                        elif (
                             self.thinking_budget is not None
                             and "flash-lite" not in self.model
                             and "gemma" not in self.model

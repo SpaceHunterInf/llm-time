@@ -7,6 +7,13 @@
       "thinking_tokens": 0,
       "usd": 0.0
     },
+    "deepseek-v4-pro": {
+      "calls": 854,
+      "input_tokens": 1094952,
+      "output_tokens": 140371,
+      "thinking_tokens": 2760730,
+      "usd": 6.098783
+    },
     "gemini-3.5-flash": {
       "calls": 439,
       "input_tokens": 613085,
@@ -22,18 +29,25 @@
       "usd": 0.363423
     },
     "gemini-3.8-flash": {
-      "calls": 90401,
-      "input_tokens": 168254925,
-      "output_tokens": 9107974,
-      "thinking_tokens": 6481531,
-      "usd": 184.086924
+      "calls": 90815,
+      "input_tokens": 168833154,
+      "output_tokens": 9201253,
+      "thinking_tokens": 6551642,
+      "usd": 185.133316
+    },
+    "gemini-4-carbon": {
+      "calls": 1451,
+      "input_tokens": 1976789,
+      "output_tokens": 323011,
+      "thinking_tokens": 1045096,
+      "usd": 35.269296
     },
     "gemini-4-hydrogen": {
-      "calls": 8324,
-      "input_tokens": 17292967,
-      "output_tokens": 949110,
-      "thinking_tokens": 1947791,
-      "usd": 47.558354
+      "calls": 8727,
+      "input_tokens": 17893560,
+      "output_tokens": 1029505,
+      "thinking_tokens": 2168632,
+      "usd": 50.718505
     },
     "gemma-4-26b-a4b-it": {
       "calls": 16,
@@ -58,15 +72,16 @@
     }
   },
   "by_phase": {
-    "dev": 234.381702
+    "dev": 234.381702,
+    "final_eval": 45.574617
   },
   "credit_pool_usd": 70000.0,
   "monitor_contact_masked": "gs***@gmail.com",
-  "remaining_credit_pool_usd": 69765.6183,
-  "total_calls": 101611,
-  "total_input_tokens": 190055610,
-  "total_output_tokens": 10588342,
-  "total_thinking_tokens": 9135246,
-  "total_usd": 234.381702,
-  "updated_at_utc": "2026-12-02T21:34:22.362609+00:00"
+  "remaining_credit_pool_usd": 69720.0437,
+  "total_calls": 104733,
+  "total_input_tokens": 194306173,
+  "total_output_tokens": 11225398,
+  "total_thinking_tokens": 13232024,
+  "total_usd": 279.956318,
+  "updated_at_utc": "2026-12-03T19:23:56.318462+00:00"
 }

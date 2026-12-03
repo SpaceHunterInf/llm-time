@@ -2380,6 +2380,7 @@ def _render_frontier_bench_v1_card(rep: dict[str, Any]) -> str:
     by_arch = rep.get("by_archetype", {})
     contrasts = rep.get("paired_contrasts", {})
     rep_stats = rep.get("repeatability", {})
+    tok_totals = rep.get("observed_token_totals", {})
     sys_order = list(rep.get("systems_order", overall.keys()))
     passive_base = float(overall.get("passive_no_check", {}).get("mean_net_pts", 55.86))
 
@@ -2388,6 +2389,8 @@ def _render_frontier_bench_v1_card(rep: dict[str, Any]) -> str:
             return '<span class="badge badge-violet">INFO-MATCHED BAYES REF</span>'
         if s_id in ("passive_no_check", "simple_threshold_rule"):
             return '<span class="badge badge-neutral">PUBLISHED REF</span>'
+        if "deepseek" in s_id or "carbon" in s_id:
+            return '<span class="badge badge-amber">TIER-3 FLAGSHIP LLM</span>'
         return '<span class="badge badge-emerald">OUT-OF-BOX LLM</span>'
 
     rows_html = []
@@ -2397,6 +2400,9 @@ def _render_frontier_bench_v1_card(rep: dict[str, Any]) -> str:
             continue
         hl = ' class="row-highlight"' if s_id not in ("passive_no_check", "simple_threshold_rule", "info_matched_bayes") else ""
         gain_pass = float(d.get("gain_vs_passive_pts", float(d.get("mean_net_pts", 0.0)) - passive_base))
+        tk_d = tok_totals.get(s_id, {}) if isinstance(tok_totals, dict) else {}
+        calls_n = int(tk_d.get("calls", 0) or 0)
+        avg_thk = f"{int(round(float(tk_d.get('thinking_tokens', 0)) / calls_n)):,}" if calls_n > 0 else "—"
         rows_html.append(
             f"<tr{hl}>"
             f"<td><strong class=\"mono\">{esc(s_id)}</strong> {_sys_badge(s_id)}</td>"
@@ -2410,6 +2416,7 @@ def _render_frontier_bench_v1_card(rep: dict[str, Any]) -> str:
             f'<td class="num mono">{float(d.get("mean_recovery_step_on_shifts", 0.0)):.2f}</td>'
             f'<td class="num mono"><strong>{float(d.get("fixed_basket_crps", 0.0)):.2f}</strong></td>'
             f'<td class="num mono">{float(d.get("fixed_basket_cov80_pct", 0.0)):.1f}%</td>'
+            f'<td class="num mono">{esc(avg_thk)}</td>'
             f'<td class="num mono">{int(d.get("parse_repairs", 0))}</td>'
             f'<td class="num mono">${float(d.get("total_usd", 0.0)):.4f}</td>'
             f"</tr>"
@@ -2481,7 +2488,7 @@ def _render_frontier_bench_v1_card(rep: dict[str, Any]) -> str:
         f'<thead><tr><th>System / Model</th><th class="num">Net Payoff (pts/step)</th><th class="num">Gain vs. Passive</th>'
         f'<th class="num">% of Info-Bayes</th><th class="num">Gap vs. Bayes</th><th class="num">Shift/Ambig Probed%</th>'
         f'<th class="num">No-Shift Probes/Case</th><th class="num">Destock Panic%</th><th class="num">Shift Recov Step (↓)</th>'
-        f'<th class="num">Basket CRPS (↓)</th><th class="num">80% Cov</th><th class="num">Repairs</th><th class="num">USD</th></tr></thead>'
+        f'<th class="num">Basket CRPS (↓)</th><th class="num">80% Cov</th><th class="num">Think Tok/Call</th><th class="num">Repairs</th><th class="num">USD</th></tr></thead>'
         f'<tbody>{"".join(rows_html)}</tbody></table></div>'
         f'<details class="bento-drawer" open><summary>Event-Family Breakdown &amp; Cluster-Bootstrap 95% Uncertainty Intervals</summary>'
         f'<div class="drawer-content">'
@@ -2502,37 +2509,43 @@ def _render_matrix_reports(
     tail_blocks: list[str] = []
     rendered_matrix_ids: set[str] = set()
 
+    fbench_cards: list[tuple[int, str]] = []
     for mrep in matrix_reports:
         run_id = str(mrep.get("run_id", "matrix_run"))
         rfile = str(mrep.get("report_file", "report.json"))
         by_mode = mrep.get("by_mode_summary")
         if str(mrep.get("experiment_type", "")) == "alphadesk_frontier_bench_v1":
             rendered_matrix_ids.add(run_id)
-            top_blocks.insert(0, _render_frontier_bench_v1_card(mrep))
+            rank_key = (
+                0
+                if run_id == "alphadesk_frontier_bench_v1_holdout20_flagship"
+                else (1 if run_id == "alphadesk_frontier_bench_v1_dev32_flagship" else 2)
+            )
+            fbench_cards.append((rank_key, _render_frontier_bench_v1_card(mrep)))
             continue
         if str(mrep.get("experiment_type", "")) == "alphadesk_v4_calibrated_decoupling":
             rendered_matrix_ids.add(run_id)
-            top_blocks.insert(0, _render_alphadesk_v4_decoupling_card(mrep))
+            top_blocks.append(_render_alphadesk_v4_decoupling_card(mrep))
             continue
         if str(mrep.get("experiment_type", "")) == "qwen8b_keep_or_apply_gate":
             rendered_matrix_ids.add(run_id)
-            top_blocks.insert(0, _render_qwen8b_keep_or_apply_card(mrep))
+            top_blocks.append(_render_qwen8b_keep_or_apply_card(mrep))
             continue
         if str(mrep.get("experiment_type", "")) == "repeated_rule_replay_stage1":
             rendered_matrix_ids.add(run_id)
-            top_blocks.insert(0, _render_repeated_replay_stage1_card(mrep))
+            top_blocks.append(_render_repeated_replay_stage1_card(mrep))
             continue
         if str(mrep.get("experiment_type", "")) == "meta_reviewer_h60":
             rendered_matrix_ids.add(run_id)
-            top_blocks.insert(0, _render_meta_reviewer_h60_card(mrep))
+            top_blocks.append(_render_meta_reviewer_h60_card(mrep))
             continue
         if str(mrep.get("experiment_type", "")) == "cross_model_autonomy_fork_v3":
             rendered_matrix_ids.add(run_id)
-            top_blocks.insert(0, _render_autonomy_fork_card(mrep))
+            top_blocks.append(_render_autonomy_fork_card(mrep))
             continue
         if str(mrep.get("experiment_type", "")) == "alphadesk_v3_multishift_stateful":
             rendered_matrix_ids.add(run_id)
-            top_blocks.insert(0, _render_alphadesk_v3_card(mrep))
+            top_blocks.append(_render_alphadesk_v3_card(mrep))
             continue
         if isinstance(by_mode, dict) and by_mode and "periodic_probe" in next(iter(by_mode.values()), {}):
             rendered_matrix_ids.add(run_id)
@@ -2610,6 +2623,9 @@ def _render_matrix_reports(
                 f'<div class="drawer-content"><pre class="term-pre">{esc(pretty_snippet)}</pre></div></details>'
                 f"</article>"
             )
+
+    if fbench_cards:
+        top_blocks = [card for _, card in sorted(fbench_cards, key=lambda x: x[0])] + top_blocks
 
     known_skip_ids = {
         "iter1c_score_anchor_n4",
@@ -3212,7 +3228,7 @@ def _render_section_06_debates_roadmap(telemetry: dict[str, Any]) -> str:
   <div class="bento-grid">
     <!-- CHRONOLOGICAL DEBATE TIMELINE (12 COLS) -->
     <article class="bento-card bento-12">
-      <div class="card-eyebrow">ADVERSARIAL CO-LEAD REVIEW LOG · ROUNDS 1 THROUGH 16</div>
+      <div class="card-eyebrow">ADVERSARIAL CO-LEAD REVIEW LOG · ROUNDS 1 THROUGH 17</div>
       <h3 class="card-title">How Peer Audits Shaped Our Experimental Identification</h3>
       <div class="debate-timeline">
         {"".join(debate_cards)}
@@ -3405,10 +3421,12 @@ def render_dashboard_html(
       <p class="brief-kicker">Supporting material</p><h2 id="notebook-title">Research notebook</h2>
       <p class="brief-deck">Follow a decision from the task prompt through the agent’s actions to its score, or inspect how the methods changed across runs. Gemini’s dashboard from 21 November is also available in its original layout. <a href="roadmap_dashboard.html">Open the original roadmap</a></p>
       <nav class="notebook-toc" aria-label="Research notebook contents"><ul>{chapter_links}</ul></nav>
-      <details class="notebook-chapter" id="meeting-evidence"><summary>Meeting questions and evidence (updated 2 December)</summary>
+      <details class="notebook-chapter" id="meeting-evidence"><summary>Meeting questions and evidence (updated 3 December)</summary>
         <div class="notebook-body score-guide meeting-qa">
+          <h3>How did DeepSeek-V4-Pro and Gemini 4 Carbon compare on the frozen AlphaDesk-Bench v1.1 holdout?</h3>
+          <p>On the locked <code>eval_holdout</code> split (N = 20 cases / 16 independent clusters, H = 6 decisions/case, 2,230 calls with <strong>0 parse repairs</strong>; $6.10 total DeepSeek wallet spend across all calls), <strong>Gemini 4 Carbon</strong> (<strong>70.67 pts/step</strong> at <code>MEDIUM</code>, <strong>70.58</strong> at <code>LOW</code>; 105.0% of <code>info_matched_bayes</code>, #1 fixed-basket CRPS 4.20–4.28, within-case repeatability SD 0.45–0.51) decisively beat <strong>DeepSeek-V4-Pro</strong> (<strong>62.63</strong> at <code>high</code>, <strong>61.85</strong> at <code>low</code>; 92.6%–93.6% of Bayes, CRPS 5.40–5.54, SD 2.49) by <strong>+8.04 pts/step [+2.80, +12.39]</strong> (<code>med − high</code>, using 5.5× fewer thinking tokens/call: 1,147 vs. 6,261) and <strong>+8.73 pts/step [+3.60, +12.80]</strong> (<code>low − low</code>, lower 95% bound strictly &gt; 3.00 pt fixed MDD), replicating on blinded <code>dev</code> (<strong>+6.41 [+3.07, +9.60]</strong> &amp; <strong>+6.27 [+3.10, +9.35]</strong>). Two mechanisms explain the separation: (1) on <code>destocking_rebound</code> (+21.0 to +22.8 pts), DeepSeek panics 100% on depressed early yield while Carbon reads structural run-rate vs. transitory flow; (2) on <code>true_reversal</code> (+12.9 to +15.9 pts), Carbon buys a Step-2 probe to fill both 0.55+0.45 cap slots (recovery step 1.90 vs. 5.57–6.33). Simultaneously, on real Kenneth French daily-split blocks (2020–2026 holdout &amp; 1973–2019 dev), <strong><code>passive_no_check</code> (56.6 / 54.6) still beats every frontier LLM by 1.1–3.2 pts/step</strong> due to monthly turnover and negative-VOI checks. <a href="#run-alphadesk_frontier_bench_v1_holdout20_flagship">Primary holdout leaderboard</a> · <a href="#run-alphadesk_frontier_bench_v1_dev32_flagship">Supporting dev ladder</a></p>
           <h3>What happened when we stripped case labels in the blinded AlphaDesk-Bench v1.1 replication?</h3>
-          <p>Codex’s 2 December review caught that the v1.0 runner included <code>spec.case_id</code> in the first prompt. Stripping all case/track labels across all 52 cases, matching Step-1 <code>(true_reversal_k, destocking_rebound_k)</code> twin histories to <strong>0-byte prompt identity</strong> (28 independent clusters), and rerunning all four Gemini tiers ($2.94 + $0.43 R=3 repeatability) <strong>doubled</strong> <code>Hydrogen − Flash 3.8</code> from +1.20 to <strong>+2.48 pts/step [+0.84, +4.25]</strong> (+6.08 [+2.05, +10.73] on reversal/rebound; +1.28 [+0.07, +2.67] outside reversal/rebound; +1.35 on the 16 historical blocks). Without the case label, <code>Flash 3.8</code>’s destocking panic doubled (25% → 50%) while <code>4-Hydrogen</code> stayed at 0% (72.3 pts/step, matching <code>info_matched_bayes</code>). Across R = 3 repeated calls at T = 0.0, <code>Flash 3.8</code> had 2.91 pts/step within-case SD (87.5% probe agreement), motivating R = 3 repeats on the primary 20-case (H = 6) <code>eval_holdout</code> flagship run (<code>deepseek-v4-pro</code> vs. <code>gemini-4-carbon</code>, fixed <code>MDD = 3.00 pts/step</code>, Tier-3 untouched). <a href="#run-alphadesk_frontier_bench_v1_blinded_dev32">Blinded v1.1 leaderboard</a></p>
+          <p>Codex’s 2 December review caught that the v1.0 runner included <code>spec.case_id</code> in the first prompt. Stripping all case/track labels across all 52 cases, matching Step-1 <code>(true_reversal_k, destocking_rebound_k)</code> twin histories to <strong>0-byte prompt identity</strong> (28 independent clusters), and rerunning all four Gemini tiers ($2.94 + $0.43 R=3 repeatability) <strong>doubled</strong> <code>Hydrogen − Flash 3.8</code> from +1.20 to <strong>+2.48 pts/step [+0.84, +4.25]</strong> (+6.08 [+2.05, +10.73] on reversal/rebound; +1.28 [+0.07, +2.67] outside reversal/rebound; +1.35 on the 16 historical blocks). Without the case label, <code>Flash 3.8</code>’s destocking panic doubled (25% → 50%) while <code>4-Hydrogen</code> stayed at 0% (72.3 pts/step, matching <code>info_matched_bayes</code>). Across R = 3 repeated calls at T = 0.0, <code>Flash 3.8</code> had 2.91 pts/step within-case SD (87.5% probe agreement), motivating R = 3 repeats on the primary 20-case (H = 6) <code>eval_holdout</code> flagship run. <a href="#run-alphadesk_frontier_bench_v1_dev32_flagship">Blinded dev 7-model ladder</a></p>
           <h3>What did AlphaDesk-v0.4 + real Kenneth French returns + Calibrated Decoupling show?</h3>
           <p>Across 8 stratified streams (1,728 episodes: 4 <code>v0.4</code> pull-forward/spin/twin traps + 4 de-identified official Kenneth French 10-Industry eras ≤201912), existing methods hit a sharp Pareto trade-off: <strong>Directive-SGEH-VBQ</strong> ranked #1 on Mode-A traps and counterfactual twins (86.26%, solving both rebound 79.4% and collapse 89.2%) yet fell to #6 last on noisy real market returns (78.64%, burning 19.5 probes/stream), while monolithic/SRN models were ~22 points under-covered on 80% intervals (58.3%–59.1%) and stalled on twins (48.0%–59.8%). <strong>Drafter + Likelihood-Calibrated Judge</strong> ranked <strong>#1 overall on Mean CRPS (6.31), 80% Coverage (81.0% overall; 73.5% on real markets), and Regime-Break Brier (0.1578)</strong>, beat Uncalibrated Best-of-4 (+4.06 pts) and VBQ (+8.49 pts) across 4/4 real eras (87.13%; Cross-Scale local Qwen3-8B Drafter hit 86.99% at $0.115), and isolated unprobed-sleeve uncertainty compression (0.2 Mode-A probes) as the exact next refinement. <a href="#run-alphadesk_v4_decoupling_gate1_8streams">AlphaDesk-v0.4 decoupling tables</a></p>
           <h3>What changed between 23 and 28 November?</h3>

@@ -192,17 +192,58 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
                 ]
             )
 
-    # Dec 2 Blinded AlphaDesk-Bench v1.1 Standalone Frontier VOI & Resolution Study (N=32 cases, 28 clusters)
+    # Dec 2-3 Blinded AlphaDesk-Bench v1.1 Standalone Frontier VOI & Flagship Comparison
+    fb_hold_rep = next(
+        (r for r in m_reports if r.get("run_id") == "alphadesk_frontier_bench_v1_holdout20_flagship"),
+        {},
+    )
+    fb_hold_rows: list[list[str]] = []
+    fb_hold_ov = fb_hold_rep.get("overall_by_system", {})
+    fb_hold_tok = fb_hold_rep.get("observed_token_totals", {})
+    for sk, slbl in (
+        ("passive_no_check", "Passive no-check (ref)"),
+        ("simple_threshold_rule", "Simple threshold (ref)"),
+        ("info_matched_bayes", "Info-matched Bayes (ref)"),
+        ("deepseek-v4-pro:low", "DeepSeek-V4-Pro (low, R=3)"),
+        ("deepseek-v4-pro:high", "DeepSeek-V4-Pro (high, R=1)"),
+        ("gemini-3.8-flash", "Gemini 3.8 Flash (R=3)"),
+        ("gemini-4-hydrogen", "Gemini 4 Hydrogen (R=3)"),
+        ("gemini-4-carbon:low", "Gemini 4 Carbon (low, R=3)"),
+        ("gemini-4-carbon:medium", "Gemini 4 Carbon (med, R=3)"),
+    ):
+        if sk in fb_hold_ov:
+            sd = fb_hold_ov[sk]
+            tk_d = fb_hold_tok.get(sk, {}) if isinstance(fb_hold_tok, dict) else {}
+            calls_n = int(tk_d.get("calls", 0) or 0)
+            avg_thk = f"{int(round(float(tk_d.get('thinking_tokens', 0)) / calls_n)):,}" if calls_n > 0 else "—"
+            fb_hold_rows.append(
+                [
+                    slbl,
+                    f'{float(sd.get("mean_net_pts", 0.0)):.2f} ({float(sd.get("gain_vs_passive_pts", 0.0)):+.2f})'.replace("-", "−"),
+                    f'{float(sd.get("pct_of_info_bayes", 0.0)):.1f}%',
+                    f'{float(sd.get("destock_false_abandon_pct", 0.0)):.0f}%',
+                    f'{float(sd.get("mean_recovery_step_on_shifts", 0.0)):.2f}',
+                    f'{float(sd.get("fixed_basket_crps", 0.0)):.2f} ({float(sd.get("fixed_basket_cov80_pct", 0.0)):.0f}%)',
+                    avg_thk,
+                ]
+            )
+
     fb_rep = next(
         (
             r
             for r in m_reports
-            if r.get("run_id") in ("alphadesk_frontier_bench_v1_blinded_dev32", "alphadesk_frontier_bench_v1_dev32")
+            if r.get("run_id")
+            in (
+                "alphadesk_frontier_bench_v1_dev32_flagship",
+                "alphadesk_frontier_bench_v1_blinded_dev32",
+                "alphadesk_frontier_bench_v1_dev32",
+            )
         ),
         {},
     )
-    if any(r.get("run_id") == "alphadesk_frontier_bench_v1_blinded_dev32" for r in m_reports):
-        fb_rep = next(r for r in m_reports if r.get("run_id") == "alphadesk_frontier_bench_v1_blinded_dev32")
+    for pref_id in ("alphadesk_frontier_bench_v1_dev32_flagship",):
+        if any(r.get("run_id") == pref_id for r in m_reports):
+            fb_rep = next(r for r in m_reports if r.get("run_id") == pref_id)
     fb_rows: list[list[str]] = []
     fb_ov = fb_rep.get("overall_by_system", {})
     for sk, slbl in (
@@ -210,9 +251,12 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
         ("simple_threshold_rule", "Simple threshold (ref)"),
         ("info_matched_bayes", "Info-matched Bayes (ref)"),
         ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite"),
+        ("deepseek-v4-pro:low", "DeepSeek-V4-Pro (low)"),
         ("gemini-3.5-flash", "Gemini 3.5 Flash (3.6)"),
         ("gemini-3.8-flash", "Gemini 3.8 Flash"),
         ("gemini-4-hydrogen", "Gemini 4 Hydrogen"),
+        ("gemini-4-carbon:low", "Gemini 4 Carbon (low)"),
+        ("gemini-4-carbon:medium", "Gemini 4 Carbon (medium)"),
     ):
         if sk in fb_ov:
             sd = fb_ov[sk]
@@ -274,8 +318,13 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
             ("Method", "v0.4 traps DP", "Ken French DP", "Mean CRPS ↓", "80% coverage", "Break Brier ↓"),
             v4_rows,
         ),
+        fbench_holdout_table=_table(
+            "Primary locked eval_holdout (N = 20 cases / 16 clusters, H = 6, 0 parse repairs)",
+            ("System / Model", "Net (vs. passive)", "% Bayes", "Destock panic% ↓", "Recov step ↓", "Basket CRPS (cov)", "Think tok/call"),
+            fb_hold_rows,
+        ),
         fbench_v1_table=_table(
-            "AlphaDesk-Bench v1.1 blinded staircase (N = 32 cases / 28 clusters, 0-byte twin prefix, thinking = 512)",
+            "Supporting blinded dev ladder (N = 32 cases / 28 clusters, H = 6, R = 1, 0 parse repairs)",
             ("System / Model", "Net (vs. passive)", "% Bayes", "No-shift prb ↓", "Destock panic% ↓", "Basket CRPS (80% cov)"),
             fb_rows,
         ),

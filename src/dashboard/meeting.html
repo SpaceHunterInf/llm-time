@@ -1,18 +1,18 @@
 <section class="brief-slide brief-cover" id="brief" data-slide="The question" aria-labelledby="brief-title">
   <div class="cover-copy">
-    <p class="brief-kicker"><span class="kicker-rule"></span>Research Observatory <span aria-hidden="true">/</span> Updated 2 December 2026</p>
+    <p class="brief-kicker"><span class="kicker-rule"></span>Research Observatory <span aria-hidden="true">/</span> Updated 3 December 2026</p>
     <h1 id="brief-title">Can an agent separate transitory noise from structural regime shifts?</h1>
-    <p class="cover-lead">From causal memory surgery and 60-session self-editing reviewers to blinded AlphaDesk-Bench v1.1 VOI traps, daily-split Kenneth French market blocks, and likelihood-calibrated decoupling.</p>
-    <p class="brief-body">Across $$234.38 of $$70,000 spent, our <strong>blinded AlphaDesk-Bench v1.1</strong> replication (zero case labels, 0-byte Step-1 twin histories, causal Days 1..5 → Days 6..end market probes) doubled the <code>Hydrogen − Flash 3.8</code> separation to <strong>+2.48 pts/step [+0.84, +4.25]</strong> ahead of our frozen <code>DeepSeek-V4-Pro</code> vs. <code>Gemini 4 Carbon</code> evaluation.</p>
-    <a class="brief-link reading-only" href="#experiment">Walk through the evidence <span aria-hidden="true">↓</span></a>
+    <p class="cover-lead">From causal memory surgery and 60-session self-editing reviewers to blinded AlphaDesk-Bench v1.1 VOI traps, daily-split Kenneth French market blocks, and our frozen Tier-3 <code>DeepSeek-V4-Pro</code> vs. <code>Gemini 4 Carbon</code> showdown.</p>
+    <p class="brief-body">Across $$279.96 total spend ($$6.10 total DeepSeek wallet), <strong>Gemini 4 Carbon</strong> beats <strong>DeepSeek-V4-Pro</strong> on locked <code>eval_holdout</code> by <strong>+8.04 to +8.82 pts/step</strong> (clearing our fixed <code>3.00 pt</code> practical threshold across both splits), while <em>every</em> frontier LLM still trails <code>passive_no_check</code> by 1.1–3.2 pts/step on real market blocks.</p>
+    <a class="brief-link reading-only" href="#flagship-holdout">Jump to the DeepSeek vs. Carbon result <span aria-hidden="true">↓</span></a>
   </div>
   <figure class="probe-figure">
-    <figcaption><span class="figure-kicker">Eight-trial counterfactual replay</span><strong>Self-written rules cut both ways</strong></figcaption>
-    <p>Swapping only the hidden reviewer rule on identical saved history (strategy names stripped, 8 trials/arm):</p>
-    <div class="probe-reading"><div><span>Seed 704 falsification upgrade</span><strong>+27.4 pts</strong></div><span class="yield-track" aria-hidden="true"><i></i></span></div>
-    <div class="probe-reading probe-stable"><div><span>Seed 711 rule-erasure regression</span><strong>−20.0 pts</strong></div><span class="yield-track" aria-hidden="true"><i></i></span></div>
-    <div class="probe-scale" aria-hidden="true"><span>−25</span><span>4-session net DP Δ</span><span>+35</span></div>
-    <p class="figure-source">Gemini 3.8 Flash · K = 8 trials · constant version header<br>Permutation p = 0.0068 (+27.4) and p = 0.0078 (−20.0).</p>
+    <figcaption><span class="figure-kicker">Frozen Tier-3 holdout (N = 20 cases / 16 clusters)</span><strong>Carbon vs. DeepSeek-V4-Pro</strong></figcaption>
+    <p>Blinded 0-byte Step-1 twin histories, causal Days 1..5 → Days 6..end market probes, 0 parse repairs:</p>
+    <div class="probe-reading"><div><span>Gemini 4 Carbon (med / low, R=3)</span><strong>70.7 / 70.6</strong></div><span class="yield-track" aria-hidden="true"><i></i></span></div>
+    <div class="probe-reading probe-stable"><div><span>DeepSeek-V4-Pro (high / low)</span><strong>62.6 / 61.9</strong></div><span class="yield-track" aria-hidden="true"><i></i></span></div>
+    <div class="probe-scale" aria-hidden="true"><span>56.9 Passive</span><span>Net pts/step (67.9 Bayes)</span><span>+8.0 to +8.8 Δ</span></div>
+    <p class="figure-source">Carbon:low − DS:low = +8.73 [+3.60, +12.80] · Carbon:med − DS:high = +8.04 [+2.80, +12.39]<br>Real post-2020 market blocks: Passive 56.6 still beats all frontier LLMs (53.4–55.5).</p>
   </figure>
 </section>
 
@@ -86,15 +86,26 @@
   <p class="brief-note"><strong>Candid Mode-A catch.</strong> On unobserved sleeves, LLM-drafted point guesses clustered near ~50–55, suppressing Mode-A probes (0.2 probes → 60.9% DP). Adding an unprobed-staleness uncertainty bonus unifies both tracks next.</p>
 </section>
 
-<section class="brief-slide" id="frontier-bench-v1" data-slide="Blinded AlphaDesk-Bench v1.1" aria-labelledby="fbench-title">
-  <p class="brief-kicker">2 Dec · Blinded frontier VOI replication (N = 32 cases / 28 clusters)</p>
-  <h2 id="fbench-title">Blinding case labels doubled<br>the Hydrogen − Flash 3.8 gap.</h2>
-  <p class="brief-deck">Following the 2 Dec audit, we stripped all case/track labels from prompts (verified across all 52 cases), matched Step-1 twin histories to 0-byte identity, enforced standalone pre-probe basket forecasts, and ran a 4-model blinded replication plus R = 3 repeatability.</p>
+<section class="brief-slide" id="flagship-holdout" data-slide="DeepSeek V4 Pro vs. Gemini 4 Carbon" aria-labelledby="flagship-title">
+  <p class="brief-kicker">3 Dec · Frozen Tier-3 flagship comparison · Primary locked eval_holdout (N = 20 / 16 clusters)</p>
+  <h2 id="flagship-title">Gemini 4 Carbon beats DeepSeek-V4-Pro by +8.0 to +8.8 pts/step — yet passive beats all LLMs on real markets.</h2>
+  <p class="brief-deck">Zero post-hoc edits; 2,230 holdout calls with 0 parse repairs ($$6.10 total DeepSeek wallet spend). Carbon clears our pre-registered <code>3.00 pts/step</code> practical threshold by 2.7×–2.9× even while <code>deepseek-v4-pro:high</code> emits 5.5×–32.5× more thinking tokens per call (6,261 vs. 1,147 / 192).</p>
   <div class="results-layout">
-    <div class="brief-stat"><strong>+2.48 <small>pts</small></strong><span>blinded Hydrogen − Flash 3.8 ([+0.84, +4.25], doubled from +1.20 unblinded) &amp; +6.64 [+2.50, +10.64] over Flash-Lite.</span></div>
-    <div><div class="brief-table-wrap">$fbench_v1_table</div><p class="figure-note">Removing case labels doubled Flash 3.8 destocking panic (25% → 50%) while Hydrogen stayed at 0% (+6.08 [+2.05, +10.73] on rev/reb; +1.28 [+0.07, +2.67] outside rev/reb). Blinded spend: $$2.94 + $$0.43 repeatability.</p></div>
+    <div class="brief-stat"><strong>+8.73 <small>pts</small></strong><span><code>Carbon:low − DS:low</code> ([+3.60, +12.80], lower CI &gt; 3.00 MDD) &amp; <strong>+8.04</strong> [+2.80, +12.39] <code>Carbon:med − DS:high</code>.</span></div>
+    <div><div class="brief-table-wrap">$fbench_holdout_table</div><p class="figure-note">Two clean separators + one shared frontier bottleneck: (1) <code>destocking_rebound</code> (+21.0 to +22.8 pts: DeepSeek panics 100% on depressed early yield; Carbon reads fundamental run-rate); (2) <code>true_reversal</code> (+12.9 to +15.9 pts: Carbon buys a Step-2 probe to fill both 0.55+0.45 cap slots, recov step 1.90 vs. 5.57–6.33); (3) <code>real_daily_split_holdout</code> (2020–2026): <code>passive_no_check</code> (56.6) beats every LLM (53.4–55.5).</p></div>
   </div>
-  <p class="brief-note"><strong>Repeatability &amp; holdout power.</strong> Across R = 3 repeated calls at T = 0.0, Flash 3.8 within-case SD was 2.91 pts/step (87.5% probe agreement), motivating R = 3 repeats per case on the primary 20-case (H = 6) post-2020 holdout run.</p>
+  <p class="brief-note"><strong>Why both labs can cite this benchmark.</strong> It cleanly separates frontier reasoning &amp; multi-step VOI exploration (+8.0 to +8.8 pts overall; 0.45 vs. 2.49 within-case SD) while exposing a shared, unsolved over-trading drag (−1.1 to −3.2 pts/step) on real historical equity time series.</p>
+</section>
+
+<section class="brief-slide" id="frontier-bench-v1" data-slide="Supporting 7-model dev ladder" aria-labelledby="fbench-title">
+  <p class="brief-kicker">2–3 Dec · Supporting blinded dev table (N = 32 cases / 28 clusters, H = 6)</p>
+  <h2 id="fbench-title">Full 7-LLM blinded staircase replicates<br>both the Carbon lead and real-market drag.</h2>
+  <p class="brief-deck">Reported separately per our 2 Dec pre-registration: stripping case labels doubled <code>Hydrogen − Flash 3.8</code> (+1.20 → +2.48 [+0.84, +4.25]), and adding untouched <code>DeepSeek-V4-Pro</code> and <code>Gemini 4 Carbon</code> yields a 7-tier capability ladder.</p>
+  <div class="results-layout">
+    <div class="brief-stat"><strong>+6.41 <small>pts</small></strong><span><code>Carbon:med − DS:low</code> on dev ([+3.07, +9.60]; <code>Carbon:low − DS:low</code> = +6.27 [+3.10, +9.35] — both lower CIs &gt; 3.00 MDD).</span></div>
+    <div><div class="brief-table-wrap">$fbench_v1_table</div><p class="figure-note">Dev event-family gaps mirror holdout: <code>Carbon − DS</code> = +21.8 to +23.1 pts on <code>destocking_rebound</code> and +8.1 to +9.0 pts on <code>true_reversal</code>, while <code>passive_no_check</code> (54.6) again beats every LLM (52.5–54.3; Flash-Lite 55.0 at 0.06 prb) on the 16 pre-2020 market blocks.</p></div>
+  </div>
+  <p class="brief-note"><strong>Blinding + repeatability validated.</strong> Removing <code>spec.case_id</code> exposed genuine diagnostic reasoning differences without prompt shortcuts, and Carbon cut within-case call SD 5× relative to DeepSeek (0.45–0.51 vs. 2.49 pts/step).</p>
 </section>
 
 <section class="brief-slide" id="banking" data-slide="External benchmarks &amp; ICML bar" aria-labelledby="banking-title">
@@ -109,13 +120,13 @@
 </section>
 
 <section class="brief-slide" id="next-study" data-slide="Next queued steps" aria-labelledby="next-title">
-  <p class="brief-kicker">2 December status · blinded v1.1 verified · stopped at Tier-3 GO</p>
-  <h2 id="next-title">Ready for the frozen DeepSeek-V4-Pro vs. Gemini 4 Carbon comparison</h2>
+  <p class="brief-kicker">3 December status · Frozen Tier-3 flagship comparison complete · Awaiting next PI GO</p>
+  <h2 id="next-title">Benchmark milestone complete: clear frontier model separation + shared real-market bottleneck</h2>
   <ol class="next-steps">
-    <li><div><h3>1. Primary frozen <code>eval_holdout</code> (N = 20, H = 6, R = 3 repeats) flagship comparison (Gate 3).</h3><p>Run pinned <code>deepseek-v4-pro</code> (<code>thinking=enabled, reasoning_effort=high</code>) vs. <code>gemini-4-carbon</code> on the 20 locked post-2020/fresh holdout cases (16 clusters, R = 3 repeats/case) as the primary table against our fixed <code>3.00 pts/step</code> threshold (<code>~$$8–$$12</code> total).</p></div></li>
-    <li><div><h3>2. Separate blinded <code>dev</code> (N = 32) supporting table &amp; reasoning-effort check.</h3><p>Report the 32-case blinded development staircase separately alongside observed input/visible/thinking token usage and exact provider model versions.</p></div></li>
-    <li><div><h3>3. Unprobed-staleness uncertainty bonus &amp; external venue package.</h3><p>After locking the standalone frontier model leaderboard, revisit <code>σ_unprobed(s) ∝ √Δt_s</code> in the Calibrated Judge as a separate harness-design ablation alongside ICML Jan 2027 packaging.</p></div></li>
+    <li><div><h3>1. Package standalone <code>AlphaDesk-Bench v1.1</code> release &amp; paper tables ($$0.00).</h3><p>Freeze the 52 blinded cases (20 primary post-2020/fresh holdout + 32 dev), public verifier, 3 non-LLM references (<code>passive_no_check</code>, <code>simple_threshold_rule</code>, <code>info_matched_bayes</code>), and <code>decisions.jsonl</code> reproducer bundle for ICML Jan 2027.</p></div></li>
+    <li><div><h3>2. Target the shared real-market over-trading bottleneck (awaiting GO).</h3><p>Test whether likelihood-calibrated decoupling with unprobed-staleness uncertainty (<code>σ_unprobed(s) ∝ √Δt_s</code>) allows frontier models to match or beat <code>passive_no_check</code> (56.6 holdout / 54.6 dev) on real Kenneth French blocks without sacrificing synthetic VOI gains.</p></div></li>
+    <li><div><h3>3. Coordinate cross-domain &amp; Act 3 open-weight sections with collaborators.</h3><p>Align our AlphaDesk frontier benchmark + failure-mode core with collaborators’ non-finance settings and optional Act 3 <code>8B/27B</code> joint rule-proposal + gatekeeper training.</p></div></li>
   </ol>
-  <p class="brief-note"><strong>Budget &amp; status.</strong> All runs stopped cleanly (<code>DeepSeek-V4-Pro</code>, <code>Gemini 4 Carbon</code>, and <code>eval_holdout</code> untouched). Cumulative spend: <strong>$$234.38 / $$70,000.00 (99.67% remaining)</strong>.</p>
+  <p class="brief-note"><strong>Budget &amp; status.</strong> All runs stopped cleanly at the next <code>GO</code> gate. Total DeepSeek wallet spend: <strong>$$6.10</strong>; cumulative project spend: <strong>$$279.96 ($$69,720.04 / $$70,000.00 Gemini pool remaining, 99.61%)</strong>.</p>
   <a class="brief-link reading-only" href="#meeting-evidence">Executive Q&amp;A and full run notebook <span aria-hidden="true">↓</span></a>
 </section>
