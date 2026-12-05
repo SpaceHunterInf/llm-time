@@ -2389,6 +2389,10 @@ def _render_frontier_bench_v1_card(rep: dict[str, Any]) -> str:
             return '<span class="badge badge-violet">INFO-MATCHED BAYES REF</span>'
         if s_id in ("passive_no_check", "simple_threshold_rule"):
             return '<span class="badge badge-neutral">PUBLISHED REF</span>'
+        if ":epistemic_voi" in s_id:
+            return '<span class="badge badge-amber">EXPERT-RULE BASELINE</span>'
+        if ":factual_ledger" in s_id:
+            return '<span class="badge badge-accent">PUBLIC LEDGER ONLY</span>'
         if "deepseek" in s_id or "carbon" in s_id:
             return '<span class="badge badge-amber">TIER-3 FLAGSHIP LLM</span>'
         return '<span class="badge badge-emerald">OUT-OF-BOX LLM</span>'
@@ -2431,7 +2435,7 @@ def _render_frontier_bench_v1_card(rep: dict[str, Any]) -> str:
             if isinstance(ad, dict):
                 sub_lbl = (
                     f"prb={float(ad.get('unnecessary_probes_per_case', 0.0)):.1f}"
-                    if ("trap" in arch_k or "real" in arch_k)
+                    if ("trap" in arch_k or "real" in arch_k or "control" in arch_k)
                     else f"chk={float(ad.get('helpful_check_rate_pct', 0.0)):.0f}%"
                 )
                 cells_h.append(
@@ -2459,6 +2463,14 @@ def _render_frontier_bench_v1_card(rep: dict[str, Any]) -> str:
                 f"<li><strong>Repeatability ({esc(s_id)}, {int(rs.get('n_cases_repeated', 0))} cases):</strong> "
                 f"within-case SD = <code>{float(rs.get('mean_within_case_sd_pts', 0.0)):.3f} pts/step</code>, "
                 f"probe agreement = <code>{float(rs.get('probe_decision_agreement_pct', 0.0)):.1f}%</code></li>"
+            )
+    for s_id in sys_order:
+        od = overall.get(s_id, {})
+        if isinstance(od, dict) and od.get("overturn_revision_pct") is not None:
+            con_items.append(
+                f"<li><strong>Post-Overturn Adaptation ({esc(s_id)}):</strong> "
+                f"overturn revision = <code>{float(od['overturn_revision_pct']):.1f}%</code>, "
+                f"post-overturn net = <code>{float(od['post_overturn_net_pts']):.2f} pts/step</code></li>"
             )
 
     blind_badge = (
@@ -2516,12 +2528,13 @@ def _render_matrix_reports(
         by_mode = mrep.get("by_mode_summary")
         if str(mrep.get("experiment_type", "")) == "alphadesk_frontier_bench_v1":
             rendered_matrix_ids.add(run_id)
-            rank_key = (
-                0
-                if run_id == "alphadesk_frontier_bench_v1_holdout20_flagship"
-                else (1 if run_id == "alphadesk_frontier_bench_v1_dev32_flagship" else 2)
-            )
-            fbench_cards.append((rank_key, _render_frontier_bench_v1_card(mrep)))
+            order_map = {
+                "alphadesk_frontier_bench_v1_holdout20_flagship": 0,
+                "alphadesk_frontier_bench_v1_dev32_flagship": 1,
+                "alphadesk_overturn20_3arm_flash38": 2,
+                "alphadesk_frontier_bench_v1_dev32_3arm_unbundled": 3,
+            }
+            fbench_cards.append((order_map.get(run_id, 4), _render_frontier_bench_v1_card(mrep)))
             continue
         if str(mrep.get("experiment_type", "")) == "alphadesk_v4_calibrated_decoupling":
             rendered_matrix_ids.add(run_id)
@@ -3228,7 +3241,7 @@ def _render_section_06_debates_roadmap(telemetry: dict[str, Any]) -> str:
   <div class="bento-grid">
     <!-- CHRONOLOGICAL DEBATE TIMELINE (12 COLS) -->
     <article class="bento-card bento-12">
-      <div class="card-eyebrow">ADVERSARIAL CO-LEAD REVIEW LOG · ROUNDS 1 THROUGH 17</div>
+      <div class="card-eyebrow">ADVERSARIAL CO-LEAD REVIEW LOG · ROUNDS 1 THROUGH 18</div>
       <h3 class="card-title">How Peer Audits Shaped Our Experimental Identification</h3>
       <div class="debate-timeline">
         {"".join(debate_cards)}
@@ -3421,8 +3434,10 @@ def render_dashboard_html(
       <p class="brief-kicker">Supporting material</p><h2 id="notebook-title">Research notebook</h2>
       <p class="brief-deck">Follow a decision from the task prompt through the agent’s actions to its score, or inspect how the methods changed across runs. Gemini’s dashboard from 21 November is also available in its original layout. <a href="roadmap_dashboard.html">Open the original roadmap</a></p>
       <nav class="notebook-toc" aria-label="Research notebook contents"><ul>{chapter_links}</ul></nav>
-      <details class="notebook-chapter" id="meeting-evidence"><summary>Meeting questions and evidence (updated 3 December)</summary>
+      <details class="notebook-chapter" id="meeting-evidence"><summary>Meeting questions and evidence (updated 5 December)</summary>
         <div class="notebook-body score-guide meeting-qa">
+          <h3>What did the 5 December 3-arm harness unbundling and post-diagnostic overturn test establish?</h3>
+          <p>Following Codex’s 5 December design review of <code>epistemic_voi</code> (+5.24 pts/step on <code>dev32</code>), we ran two controlled checks ($1.72 total on <code>gemini-3.8-flash</code>, 0 parse repairs): (1) On <code>dev32</code>, pure chronological <code>factual_ledger</code> (carrying exact public measurements forward with <strong>zero</strong> thresholds, labels, or allocation advice) scored <strong>60.76</strong> vs. <strong>61.43</strong> for stateless <code>raw</code> (−0.67 [−2.60, +1.28]) and <strong>66.67</strong> for <code>epistemic_voi</code> (+5.91 [+2.19, +9.60]), proving 100% of the <code>dev32</code> lift came from hand-written expert rules. (2) On 20 fresh <code>6!</code>-shuffled <code>dev_overturn</code> cases—where an identical Step-1 temporary-dip diagnostic (<code>run_rate &gt; 83, flow_adj &lt; −55</code>) either clears or fails/collapses on Steps 2–3—unmodified <code>epistemic_voi</code> hit <strong>0.0% (0/10) overturn revision</strong> (<strong>48.88</strong> overall vs. <strong>61.32</strong> <code>raw</code>, <strong>−12.44 [−16.09, −6.50]</strong>; <strong>−25.73 [−30.51, −23.02]</strong> on the 10 overturned cases), tracing a monotonic stale-evidence dose-response curve on post-overturn net payoff across <code>raw</code> (<strong>60.72</strong>) → <code>factual_ledger</code> (<strong>48.87</strong>) → <code>epistemic_voi</code> (<strong>19.90</strong>). <a href="#run-alphadesk_overturn20_3arm_flash38">Overturn 3-arm table</a> · <a href="#run-alphadesk_frontier_bench_v1_dev32_3arm_unbundled">Dev32 unbundled table</a></p>
           <h3>How did DeepSeek-V4-Pro and Gemini 4 Carbon compare on the frozen AlphaDesk-Bench v1.1 holdout?</h3>
           <p>On the locked <code>eval_holdout</code> split (N = 20 cases / 16 independent clusters, H = 6 decisions/case, 2,230 calls with <strong>0 parse repairs</strong>; $6.10 total DeepSeek wallet spend across all calls), <strong>Gemini 4 Carbon</strong> (<strong>70.67 pts/step</strong> at <code>MEDIUM</code>, <strong>70.58</strong> at <code>LOW</code>; 105.0% of <code>info_matched_bayes</code>, #1 fixed-basket CRPS 4.20–4.28, within-case repeatability SD 0.45–0.51) decisively beat <strong>DeepSeek-V4-Pro</strong> (<strong>62.63</strong> at <code>high</code>, <strong>61.85</strong> at <code>low</code>; 92.6%–93.6% of Bayes, CRPS 5.40–5.54, SD 2.49) by <strong>+8.04 pts/step [+2.80, +12.39]</strong> (<code>med − high</code>, using 5.5× fewer thinking tokens/call: 1,147 vs. 6,261) and <strong>+8.73 pts/step [+3.60, +12.80]</strong> (<code>low − low</code>, lower 95% bound strictly &gt; 3.00 pt fixed MDD), replicating on blinded <code>dev</code> (<strong>+6.41 [+3.07, +9.60]</strong> &amp; <strong>+6.27 [+3.10, +9.35]</strong>). Two mechanisms explain the separation: (1) on <code>destocking_rebound</code> (+21.0 to +22.8 pts), DeepSeek panics 100% on depressed early yield while Carbon reads structural run-rate vs. transitory flow; (2) on <code>true_reversal</code> (+12.9 to +15.9 pts), Carbon buys a Step-2 probe to fill both 0.55+0.45 cap slots (recovery step 1.90 vs. 5.57–6.33). Simultaneously, on real Kenneth French daily-split blocks (2020–2026 holdout &amp; 1973–2019 dev), <strong><code>passive_no_check</code> (56.6 / 54.6) still beats every frontier LLM by 1.1–3.2 pts/step</strong> due to monthly turnover and negative-VOI checks. <a href="#run-alphadesk_frontier_bench_v1_holdout20_flagship">Primary holdout leaderboard</a> · <a href="#run-alphadesk_frontier_bench_v1_dev32_flagship">Supporting dev ladder</a></p>
           <h3>What happened when we stripped case labels in the blinded AlphaDesk-Bench v1.1 replication?</h3>

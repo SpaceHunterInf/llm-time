@@ -271,6 +271,38 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
                 ]
             )
 
+    # Dec 5 3-Arm Unbundling & Shuffled Post-Diagnostic Overturn Suite (N = 20 cases / 10 clusters)
+    ov_rep = next(
+        (r for r in m_reports if r.get("run_id") == "alphadesk_overturn20_3arm_flash38"),
+        {},
+    )
+    ov_rows: list[list[str]] = []
+    ov_sys = ov_rep.get("overall_by_system", {})
+    ov_arch = ov_rep.get("by_archetype", {})
+    for sk, slbl in (
+        ("passive_no_check", "Passive no-check (ref)"),
+        ("info_matched_bayes", "Info-matched Bayes (1-check ref)"),
+        ("gemini-3.8-flash:raw", "Flash 3.8 · Raw (v1.1 interface)"),
+        ("gemini-3.8-flash:factual_ledger", "Flash 3.8 · Factual ledger only"),
+        ("gemini-3.8-flash:epistemic_voi", "Flash 3.8 · Expert rules (unmodified)"),
+    ):
+        if sk in ov_sys:
+            sd = ov_sys[sk]
+            clr_v = float(ov_arch.get("early_dip_clears", {}).get(sk, {}).get("mean_net_pts", 0.0))
+            ctl_v = float(ov_arch.get("stable_noisy_control", {}).get(sk, {}).get("mean_net_pts", 0.0))
+            rev_p = sd.get("overturn_revision_pct")
+            post_v = sd.get("post_overturn_net_pts")
+            ov_rows.append(
+                [
+                    slbl,
+                    f'{float(sd.get("mean_net_pts", 0.0)):.2f}',
+                    f"{float(rev_p):.0f}%" if rev_p is not None else "—",
+                    f"{float(post_v):.2f}" if post_v is not None else "—",
+                    f"{clr_v:.1f}",
+                    f"{ctl_v:.1f}",
+                ]
+            )
+
     template = Template(Path(__file__).with_name("meeting.html").read_text(encoding="utf-8"))
     return template.substitute(
         reversal_tally=f"{sum(g > 0 for g in gains)}/{len(gains)}" if gains else "—",
@@ -327,5 +359,10 @@ def render_meeting_brief(telemetry: dict[str, Any]) -> str:
             "Supporting blinded dev ladder (N = 32 cases / 28 clusters, H = 6, R = 1, 0 parse repairs)",
             ("System / Model", "Net (vs. passive)", "% Bayes", "No-shift prb ↓", "Destock panic% ↓", "Basket CRPS (80% cov)"),
             fb_rows,
+        ),
+        overturn_table=_table(
+            "Shuffled post-diagnostic overturn suite (N = 20 cases / 10 clusters, H = 6, 0 parse repairs)",
+            ("System / Arm", "All 20 net", "Overturn rev%", "Post-overturn net", "Dip clears (5)", "Noisy ctrl (5)"),
+            ov_rows,
         ),
     )

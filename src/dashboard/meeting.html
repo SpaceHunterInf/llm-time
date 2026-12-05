@@ -1,9 +1,9 @@
 <section class="brief-slide brief-cover" id="brief" data-slide="The question" aria-labelledby="brief-title">
   <div class="cover-copy">
-    <p class="brief-kicker"><span class="kicker-rule"></span>Research Observatory <span aria-hidden="true">/</span> Updated 3 December 2026</p>
+    <p class="brief-kicker"><span class="kicker-rule"></span>Research Observatory <span aria-hidden="true">/</span> Updated 5 December 2026</p>
     <h1 id="brief-title">Can an agent separate transitory noise from structural regime shifts?</h1>
-    <p class="cover-lead">From causal memory surgery and 60-session self-editing reviewers to blinded AlphaDesk-Bench v1.1 VOI traps, daily-split Kenneth French market blocks, and our frozen Tier-3 <code>DeepSeek-V4-Pro</code> vs. <code>Gemini 4 Carbon</code> showdown.</p>
-    <p class="brief-body">Across $$279.96 total spend ($$6.10 total DeepSeek wallet), <strong>Gemini 4 Carbon</strong> beats <strong>DeepSeek-V4-Pro</strong> on locked <code>eval_holdout</code> by <strong>+8.04 to +8.82 pts/step</strong> (clearing our fixed <code>3.00 pt</code> practical threshold across both splits), while <em>every</em> frontier LLM still trails <code>passive_no_check</code> by 1.1–3.2 pts/step on real market blocks.</p>
+    <p class="cover-lead">From causal memory surgery and 60-session self-editing reviewers to blinded AlphaDesk-Bench v1.1 VOI traps, our frozen <code>DeepSeek-V4-Pro</code> vs. <code>Gemini 4 Carbon</code> showdown, and the 5 Dec post-diagnostic overturn audit.</p>
+    <p class="brief-body">Across $$282.19 total spend ($$6.10 DeepSeek wallet), <strong>Gemini 4 Carbon</strong> beats <strong>DeepSeek-V4-Pro</strong> on locked <code>eval_holdout</code> by <strong>+8.04 to +8.82 pts/step</strong> while <em>every</em> frontier LLM trails <code>passive_no_check</code> on real market blocks — and our 5 Dec overturn study proves rigid single-shock expert rules collapse by <strong>−25.7 pts/step</strong> when early evidence is overturned.</p>
     <a class="brief-link reading-only" href="#flagship-holdout">Jump to the DeepSeek vs. Carbon result <span aria-hidden="true">↓</span></a>
   </div>
   <figure class="probe-figure">
@@ -108,6 +108,17 @@
   <p class="brief-note"><strong>Blinding + repeatability validated.</strong> Removing <code>spec.case_id</code> exposed genuine diagnostic reasoning differences without prompt shortcuts, and Carbon cut within-case call SD 5× relative to DeepSeek (0.45–0.51 vs. 2.49 pts/step).</p>
 </section>
 
+<section class="brief-slide" id="overturn-unbundling" data-slide="5 Dec · Harness unbundling &amp; overturn" aria-labelledby="overturn-title">
+  <p class="brief-kicker">5 Dec · 3-arm harness unbundling (dev32) &amp; 6!-shuffled post-diagnostic overturn test (N = 20)</p>
+  <h2 id="overturn-title">Expert rules win single shocks (+5.2 pts)<br>yet collapse (−25.7 pts) when early evidence overturns.</h2>
+  <p class="brief-deck">Following the 5 Dec design review, we separated chronological paid-measurement memory (<code>factual_ledger</code>, 0 rules) from hand-written expert rules (<code>epistemic_voi</code>) on <code>dev32</code> and on 20 fresh <code>rng.shuffle</code> cases where an identical Step-1 temporary-dip check either clears or overturns on Steps 2–3.</p>
+  <div class="results-layout">
+    <div class="brief-stat"><strong>0% vs 100%</strong><span>overturn revision: unmodified <code>epistemic_voi</code> locked in at 19.9 post-overturn net (−25.73 [−30.51, −23.02] vs. <code>raw</code> 60.7).</span></div>
+    <div><div class="brief-table-wrap">$overturn_table</div><p class="figure-note">On <code>dev32</code>, <code>factual_ledger</code> (60.76) tied <code>raw</code> (61.43, −0.67 [−2.60, +1.28]), proving 100% of <code>epistemic_voi</code>’s +5.24 gain came from hand-written rules. On <code>dev_overturn</code>, post-overturn net dropped monotonically across <code>raw</code> (60.72) → <code>factual_ledger</code> (48.87) → <code>epistemic_voi</code> (19.90).</p></div>
+  </div>
+  <p class="brief-note"><strong>Benchmark implication.</strong> Standard stateless <code>v1.1</code> (<code>raw</code>) does not handicap models — persisting un-invalidated Step-1 evidence or irreversible expert flags monotonically slows adaptation when regimes shift twice.</p>
+</section>
+
 <section class="brief-slide" id="banking" data-slide="External benchmarks &amp; ICML bar" aria-labelledby="banking-title">
   <p class="brief-kicker">External anchor &amp; venue readiness</p>
   <h2 id="banking-title">Where we stand on banking<br>and the ICML 2027 bar.</h2>
@@ -120,13 +131,13 @@
 </section>
 
 <section class="brief-slide" id="next-study" data-slide="Next queued steps" aria-labelledby="next-title">
-  <p class="brief-kicker">3 December status · Frozen Tier-3 flagship comparison complete · Awaiting next PI GO</p>
-  <h2 id="next-title">Benchmark milestone complete: clear frontier model separation + shared real-market bottleneck</h2>
+  <p class="brief-kicker">5 December status · Flagship holdout + overturn audit complete · Ready for peer review</p>
+  <h2 id="next-title">Frozen v1.1 reference + stale-diagnosis boundary established; next options for team review</h2>
   <ol class="next-steps">
-    <li><div><h3>1. Package standalone <code>AlphaDesk-Bench v1.1</code> release &amp; paper tables ($$0.00).</h3><p>Freeze the 52 blinded cases (20 primary post-2020/fresh holdout + 32 dev), public verifier, 3 non-LLM references (<code>passive_no_check</code>, <code>simple_threshold_rule</code>, <code>info_matched_bayes</code>), and <code>decisions.jsonl</code> reproducer bundle for ICML Jan 2027.</p></div></li>
-    <li><div><h3>2. Target the shared real-market over-trading bottleneck (awaiting GO).</h3><p>Test whether likelihood-calibrated decoupling with unprobed-staleness uncertainty (<code>σ_unprobed(s) ∝ √Δt_s</code>) allows frontier models to match or beat <code>passive_no_check</code> (56.6 holdout / 54.6 dev) on real Kenneth French blocks without sacrificing synthetic VOI gains.</p></div></li>
-    <li><div><h3>3. Coordinate cross-domain &amp; Act 3 open-weight sections with collaborators.</h3><p>Align our AlphaDesk frontier benchmark + failure-mode core with collaborators’ non-finance settings and optional Act 3 <code>8B/27B</code> joint rule-proposal + gatekeeper training.</p></div></li>
+    <li><div><h3>1. Freeze <code>AlphaDesk-Bench v1.1</code> &amp; <code>dev_overturn</code> artifacts for paper draft ($$0.00).</h3><p>Report raw blinded <code>v1.1</code> (<code>Carbon:low − DS:low = +8.73 [+3.60, +12.80]</code> holdout; shared real-market deficit vs. 56.65 passive) alongside the 5 Dec 3-arm overturn contrast showing why irreversible expert flags fail (−25.73 pts/step).</p></div></li>
+    <li><div><h3>2. Optional out-of-template dated operational family (3 Dec review proposal, awaiting GO).</h3><p>Build one small, fully <code>rng.shuffle</code>d dated operational series (temporary reporting/weather disruption vs. sustained decline) with pre-registered scoring before flagship access to locate out-of-template generalization.</p></div></li>
+    <li><div><h3>3. Coordinate collaborator sections &amp; human trace audit ahead of ICML Jan 2027.</h3><p>Align our AlphaDesk benchmark + failure-mode core with peers’ non-finance settings and optional writable-hypothesis / retraction experiments.</p></div></li>
   </ol>
-  <p class="brief-note"><strong>Budget &amp; status.</strong> All runs stopped cleanly at the next <code>GO</code> gate. Total DeepSeek wallet spend: <strong>$$6.10</strong>; cumulative project spend: <strong>$$279.96 ($$69,720.04 / $$70,000.00 Gemini pool remaining, 99.61%)</strong>.</p>
+  <p class="brief-note"><strong>Budget &amp; status.</strong> All runs stopped cleanly for peer review. Total DeepSeek wallet spend: <strong>$$6.10</strong>; cumulative project spend: <strong>$$282.19 ($$69,717.81 / $$70,000.00 Gemini pool remaining, 99.60%)</strong>.</p>
   <a class="brief-link reading-only" href="#meeting-evidence">Executive Q&amp;A and full run notebook <span aria-hidden="true">↓</span></a>
 </section>

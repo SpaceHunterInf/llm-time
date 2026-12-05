@@ -150,7 +150,7 @@ class MeteredLLMClient:
                 "thinking_mode": "enabled" if thinking_on else "disabled",
                 "reasoning_effort": eff_effort,
                 "temperature": None if thinking_on else self.temperature,
-                "max_tokens": max(2048, self.max_output_tokens),
+                "max_tokens": max(2048, self.max_output_tokens if not thinking_on else max(32768, self.max_output_tokens)),
                 "response_format": None if thinking_on else "json_object",
             }
         eff_gemini_level = (

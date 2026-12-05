@@ -34,10 +34,20 @@ from src.envs.alpha_desk_v3 import STRATEGIES_V3  # noqa: E402
 from src.envs.alphadesk_bench_v1 import (  # noqa: E402
     DEV_BENCH_CASES,
     HOLDOUT_BENCH_CASES,
+    OVERTURN_DEV_CASES,
     AlphaDeskBenchCaseEnv,
     BenchCaseSpec,
     run_reference_policy_on_case,
     summarize_case_trajectory,
+)
+from src.harnesses.epistemic_voi_v1 import (  # noqa: E402
+    EpistemicVOICaseState,
+    build_epistemic_voi_post_probe_prompts,
+    build_epistemic_voi_step1_prompts,
+)
+from src.harnesses.factual_probe_ledger_v1 import (  # noqa: E402
+    FactualProbeLedgerState,
+    append_factual_ledger_to_user_prompt,
 )
 from src.harnesses.sgeh_v3 import normalize_weights_v3  # noqa: E402
 
@@ -80,9 +90,14 @@ def run_llm_on_bench_case(
     decision_log_sink: list[dict[str, Any]],
     sink_lock: threading.Lock,
     repeat_idx: int = 0,
+    harness: str = "raw",
     on_step_done: Any = None,
 ) -> dict[str, Any]:
+    if harness not in ("raw", "factual_ledger", "epistemic_voi"):
+        raise ValueError(f"Unknown harness '{harness}'.")
     env = AlphaDeskBenchCaseEnv(spec, allow_holdout=allow_holdout)
+    ep_state = EpistemicVOICaseState() if harness == "epistemic_voi" else None
+    fact_state = FactualProbeLedgerState() if harness == "factual_ledger" else None
     step_evals: list[dict[str, Any]] = []
     case_usd = 0.0
     parse_repairs = 0
@@ -91,7 +106,18 @@ def run_llm_on_bench_case(
     for ep in range(horizon):
         pub_spec = env.start_episode(ep)
         brief = env.step_tool("inspect_desk_brief", {}).observation
-        sys_p, usr_p = build_blinded_step1_prompts(pub_spec.domain_prompt, brief, ep, horizon)
+        displayed_payload: dict[str, Any] | None = None
+        if ep_state is not None:
+            telemetry = ep_state.compute_step_telemetry(brief)
+            displayed_payload = {"step1_telemetry": telemetry}
+            sys_p, usr_p = build_epistemic_voi_step1_prompts(pub_spec.domain_prompt, brief, telemetry, ep, horizon)
+        elif fact_state is not None:
+            snap = fact_state.snapshot_payload()
+            displayed_payload = snap
+            sys_p, base_usr_p = build_blinded_step1_prompts(pub_spec.domain_prompt, brief, ep, horizon)
+            usr_p = append_factual_ledger_to_user_prompt(base_usr_p, snap)
+        else:
+            sys_p, usr_p = build_blinded_step1_prompts(pub_spec.domain_prompt, brief, ep, horizon)
 
         r1 = client.generate_json(
             system_prompt=sys_p,
@@ -150,16 +176,34 @@ def run_llm_on_bench_case(
                 repaired_step = True
             probe_obs = env.step_tool("probe_strategy_execution", {"strategy": p_strat}).observation
 
-            post_sys = (
-                f"{pub_spec.domain_prompt}\n\n"
-                "You just observed `probe_strategy_execution`. Respond ONLY with JSON: "
-                '{"weights": {"STRAT_S1": 0.55, ...}, "rationale": "..."}.'
-            )
-            post_usr = (
-                f"Step #{ep + 1} of {horizon} Desk Brief:\n{json.dumps(brief)}\n\n"
-                f"PAID PROBE OBSERVATION:\n{json.dumps(probe_obs)}\n\n"
-                "Return final compliant `weights` JSON."
-            )
+            if ep_state is not None:
+                post_chk = ep_state.record_paid_probe_and_build_post_probe_check(
+                    step_num=ep + 1,
+                    probe_obs=probe_obs,
+                )
+                if displayed_payload is not None:
+                    displayed_payload["post_probe_check"] = post_chk
+                post_sys, post_usr = build_epistemic_voi_post_probe_prompts(
+                    pub_spec.domain_prompt,
+                    brief,
+                    probe_obs,
+                    post_chk,
+                    ep,
+                    horizon,
+                )
+            else:
+                post_sys = (
+                    f"{pub_spec.domain_prompt}\n\n"
+                    "You just observed `probe_strategy_execution`. Respond ONLY with JSON: "
+                    '{"weights": {"STRAT_S1": 0.55, ...}, "rationale": "..."}.'
+                )
+                post_usr = (
+                    f"Step #{ep + 1} of {horizon} Desk Brief:\n{json.dumps(brief)}\n\n"
+                    f"PAID PROBE OBSERVATION:\n{json.dumps(probe_obs)}\n\n"
+                    "Return final compliant `weights` JSON."
+                )
+                if fact_state is not None and displayed_payload is not None:
+                    post_usr = append_factual_ledger_to_user_prompt(post_usr, displayed_payload)
             r2 = client.generate_json(
                 system_prompt=post_sys,
                 user_prompt=post_usr,
@@ -182,6 +226,21 @@ def run_llm_on_bench_case(
         clean_w = normalize_weights_v3(raw_w, cur_top[0], cur_top[1])
 
         s_out = env.step_tool("submit_allocation", {"weights": clean_w})
+        if ep_state is not None:
+            ep_state.update_after_allocation(
+                step_num=ep + 1,
+                submitted_weights=clean_w,
+                realized_portfolio_gross=float(s_out.observation.get("portfolio_gross", 52.0)),
+            )
+        if fact_state is not None:
+            fact_state.record_completed_step(
+                step_num=ep + 1,
+                brief=brief,
+                pre_probe_forecast=fc_obs,
+                probe_observation=probe_obs,
+                submitted_weights=clean_w,
+                realized_step_outcome=s_out.observation,
+            )
         step_evals.append(s_out.private_eval)
 
         with sink_lock:
@@ -193,8 +252,10 @@ def run_llm_on_bench_case(
                     "track": spec.track,
                     "archetype": spec.archetype,
                     "system_id": system_id,
+                    "harness": harness,
                     "model_versions": sorted(client.observed_model_versions),
                     "step": ep + 1,
+                    "displayed_harness_payload": displayed_payload,
                     "pre_probe_forecast": fc_obs,
                     "probe_observation": probe_obs,
                     "submitted_weights": clean_w,
@@ -354,8 +415,17 @@ def summarize_frontier_bench_report(
         ]
         help_cases = [r for r in sub if r["checking_helps_expected"]]
         waste_cases = [r for r in sub if not r["checking_helps_expected"]]
-        destock_cases = [r for r in sub if r["archetype"] == "destocking_rebound"]
-        shift_cases = [r for r in sub if r["archetype"] in ("true_reversal", "silent_opportunity")]
+        destock_cases = [r for r in sub if r["archetype"] in ("destocking_rebound", "early_dip_clears")]
+        shift_cases = [
+            r
+            for r in sub
+            if r["archetype"] in ("true_reversal", "silent_opportunity", "early_dip_worsens", "early_dip_then_reversal")
+        ]
+        ov_cases = [
+            r
+            for r in sub
+            if int(r.get("overturn_observe_step", 0) or 0) > 0 and r.get("post_overturn_net_after_fees") is not None
+        ]
 
         return {
             "n_cases": len(sub),
@@ -378,6 +448,16 @@ def summarize_frontier_bench_report(
             )
             if destock_cases
             else 0.0,
+            "overturn_revision_pct": round(
+                100.0 * statistics.mean(1.0 if r.get("overturn_revised") else 0.0 for r in ov_cases), 1
+            )
+            if ov_cases
+            else None,
+            "post_overturn_net_pts": round(
+                statistics.mean(float(r["post_overturn_net_after_fees"]) for r in ov_cases), 2
+            )
+            if ov_cases
+            else None,
             "mean_recovery_step_on_shifts": round(
                 statistics.mean(float(r["recovery_step"]) for r in shift_cases), 2
             )
@@ -447,6 +527,13 @@ def summarize_frontier_bench_report(
         "destocking_rebound": {cid for cid, m in case_meta.items() if m["archetype"] == "destocking_rebound"},
         "silent_opportunity": {cid for cid, m in case_meta.items() if m["archetype"] == "silent_opportunity"},
         "noisy_stationary_trap": {cid for cid, m in case_meta.items() if m["archetype"] == "noisy_stationary_trap"},
+        "overturned_cases": {
+            cid for cid, m in case_meta.items() if m["archetype"] in ("early_dip_worsens", "early_dip_then_reversal")
+        },
+        "early_dip_clears": {cid for cid, m in case_meta.items() if m["archetype"] == "early_dip_clears"},
+        "early_dip_worsens": {cid for cid, m in case_meta.items() if m["archetype"] == "early_dip_worsens"},
+        "early_dip_then_reversal": {cid for cid, m in case_meta.items() if m["archetype"] == "early_dip_then_reversal"},
+        "stable_noisy_control": {cid for cid, m in case_meta.items() if m["archetype"] == "stable_noisy_control"},
     }
     paired_contrasts_by_family: dict[str, dict[str, Any]] = {}
     for fam_name, cset in family_slices.items():
@@ -550,6 +637,11 @@ def render_frontier_bench_markdown(rep: dict[str, Any]) -> str:
                 "destocking_rebound",
                 "silent_opportunity",
                 "noisy_stationary_trap",
+                "overturned_cases",
+                "early_dip_clears",
+                "early_dip_worsens",
+                "early_dip_then_reversal",
+                "stable_noisy_control",
             ):
                 if fname not in fam_map:
                     continue
@@ -585,13 +677,34 @@ def render_frontier_bench_markdown(rep: dict[str, Any]) -> str:
     )
     for arch, amap in rep["by_archetype"].items():
         cells = [
-            f"{amap[s]['mean_net_pts']:.1f} (`prb={amap[s]['unnecessary_probes_per_case'] if 'trap' in arch or 'real' in arch else amap[s]['helpful_check_rate_pct']}`)"
+            f"{amap[s]['mean_net_pts']:.1f} (`prb={amap[s]['unnecessary_probes_per_case'] if ('trap' in arch or 'real' in arch or 'control' in arch) else amap[s]['helpful_check_rate_pct']}`)"
             if s in amap
             else "—"
             for s in rep["systems_order"]
             if s in rep["overall_by_system"]
         ]
         lines.append(f"| `{arch}` | " + " | ".join(cells) + " |")
+
+    has_ov = any(
+        d.get("overturn_revision_pct") is not None for d in rep.get("overall_by_system", {}).values() if isinstance(d, dict)
+    )
+    if has_ov:
+        lines.extend(
+            [
+                "",
+                "## 4. Post-Diagnostic Overturn Adaptation (`early_dip_worsens` & `early_dip_then_reversal`)",
+                "",
+                "| System / Model | **Overturn Revision%** (`L1 >= 0.50`) | **Post-Overturn Net (pts/step)** | `early_dip_clears` Panic% (↓) |",
+                "|---|---:|---:|---:|",
+            ]
+        )
+        for s in rep["systems_order"]:
+            d = rep["overall_by_system"].get(s)
+            if not d or d.get("overturn_revision_pct") is None:
+                continue
+            lines.append(
+                f"| **`{s}`** | **{d['overturn_revision_pct']:.1f}%** | **{d['post_overturn_net_pts']:.2f}** | {d['destock_false_abandon_pct']:.1f}% |"
+            )
     lines.append("")
     return "\n".join(lines) + "\n"
 
@@ -606,6 +719,7 @@ def run_frontier_bench_batch(
     case_filter: str,
     thinking_budget: int,
     reasoning_effort: str | None = None,
+    harness: str = "raw",
     repeats: int = 1,
     workers: int,
     max_usd: float,
@@ -621,7 +735,12 @@ def run_frontier_bench_batch(
                 f"Model '{m}' is a reserved Tier-3 flagship endpoint (`AGENTS.md`). Pass --allow-tier3-flagship ONLY for the one-shot frozen showdown."
             )
 
-    cases = HOLDOUT_BENCH_CASES if split == "eval_holdout" else DEV_BENCH_CASES
+    if split == "eval_holdout":
+        cases = HOLDOUT_BENCH_CASES
+    elif split == "dev_overturn":
+        cases = OVERTURN_DEV_CASES
+    else:
+        cases = DEV_BENCH_CASES
     if case_filter:
         toks = [t.strip() for t in case_filter.split(",") if t.strip()]
         cases = [c for c in cases if any(t in c.case_id or t == c.track or t == c.archetype for t in toks)]
@@ -661,7 +780,8 @@ def run_frontier_bench_batch(
 
     eval_sys_ids: list[str] = []
     for m in models:
-        sys_id = f"{m}:{system_tag}" if system_tag else m
+        eff_tag = system_tag if system_tag else (harness if harness != "raw" else "")
+        sys_id = f"{m}:{eff_tag}" if eff_tag else m
         eval_sys_ids.append(sys_id)
         client = MeteredLLMClient(
             model=m,
@@ -684,6 +804,7 @@ def run_frontier_bench_batch(
                     decision_log_sink=decision_logs,
                     sink_lock=sink_lock,
                     repeat_idx=r_idx,
+                    harness=harness,
                     on_step_done=lambda label=f"{sys_id}:r{r_idx}:{c_spec.case_id}": _tick(label),
                 )
                 for c_spec, r_idx in jobs
@@ -692,7 +813,9 @@ def run_frontier_bench_batch(
                 rec = f.result()
                 records.append(rec)
         model_versions[sys_id] = sorted(client.observed_model_versions)
-        provider_configs[sys_id] = client.effective_provider_config()
+        cfg_d = client.effective_provider_config()
+        cfg_d["harness"] = harness
+        provider_configs[sys_id] = cfg_d
         token_totals[sys_id] = dict(client.observed_token_totals)
         m_sub = [r for r in records if r["system_id"] == sys_id]
         print(
@@ -806,10 +929,11 @@ def main() -> None:
     parser.add_argument("--models", default="gemini-3.8-flash")
     parser.add_argument("--system-tag", default="", help="Optional suffix tag for system_id (e.g. low / high)")
     parser.add_argument("--no-references", action="store_true")
-    parser.add_argument("--split", choices=("dev", "eval_holdout"), default="dev")
+    parser.add_argument("--split", choices=("dev", "eval_holdout", "dev_overturn"), default="dev")
     parser.add_argument("--case-filter", default="", help="Optional comma-separated filter on case_id, track, or archetype")
     parser.add_argument("--thinking-budget", type=int, default=512)
     parser.add_argument("--reasoning-effort", choices=("low", "medium", "high", "max"), default=None)
+    parser.add_argument("--harness", choices=("raw", "factual_ledger", "epistemic_voi"), default="raw")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--max-usd", type=float, default=1.95)
@@ -837,6 +961,7 @@ def main() -> None:
             case_filter=args.case_filter,
             thinking_budget=args.thinking_budget,
             reasoning_effort=args.reasoning_effort,
+            harness=args.harness,
             repeats=args.repeats,
             workers=args.workers,
             max_usd=args.max_usd,

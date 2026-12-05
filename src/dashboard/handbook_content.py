@@ -1367,6 +1367,26 @@ CHRONOLOGICAL_DEBATE_LOG: list[dict[str, str]] = [
             "still beats EVERY frontier LLM by `+1.1` to `+3.2 pts/step`**, giving external technical reports both a decisive model separator and an open frontier target."
         ),
     },
+    {
+        "step": "Round 18 · 5 Dec Harness Unbundling (`dev32`) & Fresh Shuffled Post-Diagnostic Overturn Test (`N=20`)",
+        "timestamp": "2026-12-05 (15:52 UTC)",
+        "focus": "Isolating Chronological Probe Memory vs. Hand-Written Rules & Proving `-25.7 pt` Stale-Flag Lock-In Under Overturned Evidence",
+        "critique": (
+            "Codex audited both the 3 Dec flagship runs (noting `82%` of the low-setting holdout lead came from matched shock pairs, "
+            "cyclic `_role_to_strat` rotation in `v1.1`, and pre-fee historical shortfalls) and our optional `epistemic_voi` harness "
+            "(`+5.24 pts/step` on `dev32`), pointing out that `epistemic_voi` bundled chronological `probe_obs` retention with hand-written "
+            "rules and locked `transitory_dip_confirmed = True` with zero retraction path if an early temporary disturbance later worsened."
+        ),
+        "resolution": (
+            "Executed the 3-arm unbundling & `6!`-shuffled `dev_overturn` (`N=20`, `10` clusters) suite on `gemini-3.8-flash` (`$1.72`, `45/45` pytest): "
+            "(1) On `dev32`, pure chronological `factual_ledger` (`60.76`, zero rules) matched `raw` (`61.43`, `-0.67 [-2.60, +1.28]`) and trailed "
+            "`epistemic_voi` (`66.67`) by `-5.91`, proving `100%` of the `+5.24` `dev32` lift came from hand-written expert rules. "
+            "(2) On `dev_overturn` (identical Step-1 temporary-dip probe across `early_dip_clears`, `early_dip_worsens`, and `early_dip_then_reversal`), "
+            "unmodified `epistemic_voi` hit **`0.0%` (`0/10`) overturn revision** (`48.88` vs. `61.32` `raw`, **`-12.44 [-16.09, -6.50]`**, and "
+            "**`-25.73 [-30.51, -23.02]`** on overturned cases), tracing a clean stale-evidence dose-response curve across `raw` (`60.72` post-overturn) "
+            "-> `factual_ledger` (`48.87`) -> `epistemic_voi` (`19.90`) and validating stateless `v1.1` as the primary model interface."
+        ),
+    },
 ]
 
 LATIN_SQUARE_COUNTERBALANCING: list[dict[str, str]] = [

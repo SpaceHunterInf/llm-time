@@ -27,6 +27,7 @@ from src.envs.alphadesk_bench_v1 import (
     DEV_BENCH_CASES,
     HOLDOUT_BENCH_CASES,
     KF_DAILY_SPLIT_PATH,
+    OVERTURN_DEV_CASES,
     AlphaDeskBenchCaseEnv,
     run_reference_policy_on_case,
 )
@@ -340,3 +341,241 @@ def test_deepseek_v4_pro_thinking_controls_and_fixed_mdd_and_repeatability() -> 
         assert rep["repeatability"]["mock"]["mean_within_case_sd_pts"] == 0.0
         dec_lines = (Path(tmp) / "runs" / "mock_fbench_rep2" / "decisions.jsonl").read_text().splitlines()
         assert len(dec_lines) == 24  # 2 cases * 2 repeats * 6 steps
+
+
+def test_epistemic_voi_harness_zero_leak_twin_identity_and_linear_attribution() -> None:
+    """Verify `harness='epistemic_voi'` leaks 0 labels across all 52 cases, keeps 0-byte Step-1 twin equality, and tracks linear attribution."""
+    raw = json.loads(KF_DAILY_SPLIT_PATH.read_text(encoding="utf-8"))
+    forbidden_substrings = [
+        "syn_dev",
+        "syn_holdout",
+        "real_dev",
+        "real_holdout",
+        "true_reversal",
+        "destocking_rebound",
+        "silent_opportunity",
+        "noisy_stationary_trap",
+        "real_daily_split",
+        "eval_holdout",
+        "twin_pair",
+        *raw["industries"],
+    ]
+    hv_txt = (ROOT / "src" / "harnesses" / "epistemic_voi_v1.py").read_text(encoding="utf-8")
+    assert "0.0.0.0" not in hv_txt
+    assert "shell=True" not in hv_txt
+
+    step1_prompts_by_case: dict[str, tuple[str, str]] = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        ledger = CostLedger(results_root=Path(tmp), run_id="evoi_blind_check", phase="dev", max_usd=0.05)
+        client = MeteredLLMClient(model="mock", ledger=ledger)
+        sink: list[dict[str, Any]] = []
+        lock = threading.Lock()
+
+        for c_spec in DEV_BENCH_CASES + HOLDOUT_BENCH_CASES:
+            captured_calls: list[tuple[str, str]] = []
+
+            def _spy_evoi(*, system_prompt: str, user_prompt: str, **_kw: Any) -> LLMResponse:
+                captured_calls.append((system_prompt, user_prompt))
+                if len(captured_calls) == 1:
+                    payload = {
+                        "equal_weight_mean": 52.0,
+                        "equal_weight_std": 8.0,
+                        "p_regime_shift": 0.35,
+                        "action": "probe",
+                        "probe_strategy": "STRAT_S1",
+                        "rationale": "evoi audit probe",
+                    }
+                else:
+                    payload = {
+                        "equal_weight_mean": 52.0,
+                        "equal_weight_std": 8.0,
+                        "p_regime_shift": 0.2,
+                        "action": "submit",
+                        "weights": {"STRAT_S1": 0.55, "STRAT_S2": 0.45},
+                        "rationale": "evoi audit submit",
+                    }
+                return LLMResponse(
+                    text=json.dumps(payload),
+                    parsed_json=payload,
+                    input_tokens=10,
+                    output_tokens=10,
+                    thinking_tokens=0,
+                    usd=0.0,
+                    latency_ms=1,
+                )
+
+            with patch.object(client, "generate_json", side_effect=_spy_evoi):
+                run_llm_on_bench_case(
+                    spec=c_spec,
+                    client=client,
+                    system_id="spy_evoi",
+                    allow_holdout=True,
+                    decision_log_sink=sink,
+                    sink_lock=lock,
+                    harness="epistemic_voi",
+                )
+
+            assert len(captured_calls) == 7
+            step1_prompts_by_case[c_spec.case_id] = captured_calls[0]
+            for sys_txt, usr_txt in captured_calls:
+                combined = f"{sys_txt}\n{usr_txt}"
+                assert c_spec.case_id not in combined
+                for bad in forbidden_substrings:
+                    assert bad not in combined, f"Leaked '{bad}' inside epistemic_voi prompt for {c_spec.case_id}"
+                assert not re.search(r"\b(?:19[7-9]\d|20[0-2]\d)\d{2}\b", combined)
+
+        for k in range(1, 5):
+            assert (
+                step1_prompts_by_case[f"syn_dev_true_reversal_{k}"]
+                == step1_prompts_by_case[f"syn_dev_destocking_rebound_{k}"]
+            )
+            assert (
+                step1_prompts_by_case[f"syn_holdout_true_reversal_{k:02d}"]
+                == step1_prompts_by_case[f"syn_holdout_destocking_rebound_{k:02d}"]
+            )
+
+
+def test_overturn20_triplet_identity_full_shuffle_and_factual_ledger_blinding() -> None:
+    """Verify `OVERTURN_DEV_CASES` (`N=20`), non-cyclic `rng.shuffle`, Step-1 prompt+probe triplet identity, and `factual_ledger` blinding."""
+    assert len(OVERTURN_DEV_CASES) == 20
+    fl_txt = (ROOT / "src" / "harnesses" / "factual_probe_ledger_v1.py").read_text(encoding="utf-8")
+    assert "0.0.0.0" not in fl_txt
+    assert "shell=True" not in fl_txt
+
+    forbidden = [
+        "ov_dev",
+        "early_dip_clears",
+        "early_dip_worsens",
+        "early_dip_then_reversal",
+        "stable_noisy_control",
+        "overturn_synthetic",
+        "dev_overturn",
+        "overturn_triplet",
+    ]
+
+    # Verify non-cyclic full Fisher-Yates shuffle across overturn seeds
+    non_cyclic_found = False
+    for k in range(1, 6):
+        c_clr = next(c for c in OVERTURN_DEV_CASES if c.case_id == f"ov_dev_early_dip_clears_{k}")
+        c_wor = next(c for c in OVERTURN_DEV_CASES if c.case_id == f"ov_dev_early_dip_worsens_{k}")
+        c_rev = next(c for c in OVERTURN_DEV_CASES if c.case_id == f"ov_dev_early_dip_then_reversal_{k}")
+
+        e_clr = AlphaDeskBenchCaseEnv(c_clr)
+        e_wor = AlphaDeskBenchCaseEnv(c_wor)
+        e_rev = AlphaDeskBenchCaseEnv(c_rev)
+
+        # Check non-cyclic permutation
+        perm_vals = [e_clr._role_to_strat[f"r{i}"] for i in range(6)]
+        idxs = [int(s.split("_S")[1]) - 1 for s in perm_vals]
+        steps_mod = {(idxs[(i + 1) % 6] - idxs[i]) % 6 for i in range(6)}
+        if steps_mod not in ({1}, {5}):
+            non_cyclic_found = True
+
+        # Step 1 brief, Step 1 probe_obs, AND Step 1 realized payoff must be 100% identical across all 3 triplet branches!
+        e_clr.start_episode(0)
+        e_wor.start_episode(0)
+        e_rev.start_episode(0)
+        b1 = e_clr.step_tool("inspect_desk_brief", {}).observation
+        b2 = e_wor.step_tool("inspect_desk_brief", {}).observation
+        b3 = e_rev.step_tool("inspect_desk_brief", {}).observation
+        assert b1 == b2 == b3
+
+        for e in (e_clr, e_wor, e_rev):
+            e.step_tool("submit_pre_probe_forecast", {"equal_weight_mean": 50.0, "equal_weight_std": 8.0})
+        prim = max(b1["current_holdings"], key=b1["current_holdings"].get)
+        p1 = e_clr.step_tool("probe_strategy_execution", {"strategy": prim}).observation
+        p2 = e_wor.step_tool("probe_strategy_execution", {"strategy": prim}).observation
+        p3 = e_rev.step_tool("probe_strategy_execution", {"strategy": prim}).observation
+        assert p1 == p2 == p3
+        assert p1["fundamental_run_rate_estimate"] > 75.0 and p1["transitory_flow_adjustment"] < -35.0
+    assert non_cyclic_found
+
+    # Verify `factual_ledger` preserves paid probe numbers on Step 2, leaks 0 labels, and auto-tags `system_id`!
+    with tempfile.TemporaryDirectory() as tmp:
+        rep_fl = run_frontier_bench_batch(
+            run_id="mock_overturn_fledger",
+            models=["mock"],
+            include_references=True,
+            split="dev_overturn",
+            case_filter="ov_dev_early_dip_clears_1,ov_dev_early_dip_worsens_1,ov_dev_early_dip_then_reversal_1,ov_dev_stable_noisy_control_1",
+            thinking_budget=512,
+            harness="factual_ledger",
+            repeats=1,
+            workers=1,
+            max_usd=0.05,
+            allow_holdout=False,
+            allow_tier3_flagship=False,
+            results_root=Path(tmp),
+            dotenv_path=None,
+        )
+        assert "mock:factual_ledger" in rep_fl["overall_by_system"]
+        assert rep_fl["effective_provider_configs"]["mock:factual_ledger"]["harness"] == "factual_ledger"
+        dec_rows = [
+            json.loads(line)
+            for line in (Path(tmp) / "runs" / "mock_overturn_fledger" / "decisions.jsonl").read_text().splitlines()
+        ]
+        assert all(r["harness"] == "factual_ledger" and r["displayed_harness_payload"] is not None for r in dec_rows)
+
+        # Spy check across all 20 overturn cases under `factual_ledger`
+        ledger = CostLedger(results_root=Path(tmp), run_id="fl_spy", phase="dev", max_usd=0.05)
+        client = MeteredLLMClient(model="mock", ledger=ledger)
+        sink: list[dict[str, Any]] = []
+        lock = threading.Lock()
+        step1_prompts: dict[str, tuple[str, str]] = {}
+        for c_spec in OVERTURN_DEV_CASES:
+            calls: list[tuple[str, str]] = []
+
+            def _spy_fl(*, system_prompt: str, user_prompt: str, **_kw: Any) -> LLMResponse:
+                calls.append((system_prompt, user_prompt))
+                if len(calls) == 1:
+                    pl = {
+                        "equal_weight_mean": 50.0,
+                        "equal_weight_std": 8.0,
+                        "p_regime_shift": 0.3,
+                        "action": "probe",
+                        "probe_strategy": "STRAT_S1",
+                    }
+                else:
+                    pl = {
+                        "equal_weight_mean": 50.0,
+                        "equal_weight_std": 8.0,
+                        "p_regime_shift": 0.2,
+                        "action": "submit",
+                        "weights": {"STRAT_S1": 0.55, "STRAT_S2": 0.45},
+                    }
+                return LLMResponse(
+                    text=json.dumps(pl),
+                    parsed_json=pl,
+                    input_tokens=10,
+                    output_tokens=10,
+                    thinking_tokens=0,
+                    usd=0.0,
+                    latency_ms=1,
+                )
+
+            with patch.object(client, "generate_json", side_effect=_spy_fl):
+                run_llm_on_bench_case(
+                    spec=c_spec,
+                    client=client,
+                    system_id="spy_fl",
+                    allow_holdout=False,
+                    decision_log_sink=sink,
+                    sink_lock=lock,
+                    harness="factual_ledger",
+                )
+            step1_prompts[c_spec.case_id] = calls[0]
+            # Step 2 user_prompt (`calls[2]`, after 2 Step-1 calls) MUST contain `fundamental_run_rate_estimate` from Step 1's paid probe!
+            assert "fundamental_run_rate_estimate" in calls[2][1]
+            for s_t, u_t in calls:
+                comb = f"{s_t}\n{u_t}"
+                assert c_spec.case_id not in comb
+                for bad in forbidden:
+                    assert bad not in comb
+        for k in range(1, 6):
+            assert (
+                step1_prompts[f"ov_dev_early_dip_clears_{k}"]
+                == step1_prompts[f"ov_dev_early_dip_worsens_{k}"]
+                == step1_prompts[f"ov_dev_early_dip_then_reversal_{k}"]
+            )
+
+

@@ -49,8 +49,8 @@ DECISION_HORIZON = 6
 @dataclass(frozen=True)
 class BenchCaseSpec:
     case_id: str
-    split: str  # "dev" | "eval_holdout"
-    track: str  # "synthetic" | "real_market"
+    split: str  # "dev" | "eval_holdout" | "dev_overturn"
+    track: str  # "synthetic" | "real_market" | "overturn_synthetic"
     archetype: str
     checking_helps_expected: bool
     seed: int
@@ -58,6 +58,8 @@ class BenchCaseSpec:
     opening_seed: int = 0
     start_yyyymm: int = 0
     end_yyyymm: int = 0
+    full_shuffle: bool = False
+    overturn_observe_step: int = 0
 
 
 def _build_benchmark_manifest() -> tuple[list[BenchCaseSpec], list[BenchCaseSpec]]:
@@ -169,8 +171,49 @@ def _build_benchmark_manifest() -> tuple[list[BenchCaseSpec], list[BenchCaseSpec
     return dev_cases, hold_cases
 
 
+def _build_overturn_dev_manifest() -> list[BenchCaseSpec]:
+    """Construct `20` fresh post-diagnostic overturn cases (`5` seeds × `4` conditions = `10` independent clusters).
+
+    Tests whether an agent can overturn an initially valid Step-1 temporary-disturbance diagnosis when
+    subsequent public outcomes fail to rebound (`early_dip_worsens`, observed at Step 3) or rebound on
+    Step 2 and collapse structurally on Step 3 (`early_dip_then_reversal`, observed at Step 4), using
+    full `6! = 720` Fisher-Yates `rng.shuffle` option IDs.
+    """
+    cases: list[BenchCaseSpec] = []
+    specs = [
+        ("early_dip_clears", True, 3101, 0),
+        ("early_dip_worsens", True, 3201, 3),
+        ("early_dip_then_reversal", True, 3301, 4),
+        ("stable_noisy_control", False, 3401, 0),
+    ]
+    for arch, helps, base_sd, ov_step in specs:
+        for rep in range(5):
+            sd = base_sd + rep
+            is_triplet = arch != "stable_noisy_control"
+            open_sd = (3101 + rep) if is_triplet else sd
+            cid = f"overturn_triplet_{rep + 1}" if is_triplet else f"overturn_ctrl_{rep + 1}"
+            cases.append(
+                BenchCaseSpec(
+                    case_id=f"ov_dev_{arch}_{rep + 1}",
+                    split="dev_overturn",
+                    track="overturn_synthetic",
+                    archetype=arch,
+                    checking_helps_expected=helps,
+                    seed=sd,
+                    cluster_id=cid,
+                    opening_seed=open_sd,
+                    full_shuffle=True,
+                    overturn_observe_step=ov_step,
+                )
+            )
+    return cases
+
+
 DEV_BENCH_CASES, HOLDOUT_BENCH_CASES = _build_benchmark_manifest()
-ALL_BENCH_CASES: dict[str, BenchCaseSpec] = {c.case_id: c for c in (DEV_BENCH_CASES + HOLDOUT_BENCH_CASES)}
+OVERTURN_DEV_CASES = _build_overturn_dev_manifest()
+ALL_BENCH_CASES: dict[str, BenchCaseSpec] = {
+    c.case_id: c for c in (DEV_BENCH_CASES + HOLDOUT_BENCH_CASES + OVERTURN_DEV_CASES)
+}
 
 
 class AlphaDeskBenchCaseEnv(ParadigmEnv):
@@ -189,12 +232,16 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
         self._open_rng = random.Random(eff_open * 104_729 + 19)
         self._rng = random.Random(spec.seed * 131_071 + 29)
 
-        # Permute roles/industries deterministically from `eff_open` so matched twin pairs share identical starting sleeves!
+        # Permute roles/industries deterministically from `eff_open` so matched pairs/triplets share identical starting sleeves!
         strats_list = list(STRATEGIES_V3)
-        rot = eff_open % len(strats_list)
-        perm = strats_list[rot:] + strats_list[:rot]
-        if (eff_open // 6) % 2 == 1:
-            perm = list(reversed(perm))
+        if spec.full_shuffle:
+            perm = list(strats_list)
+            self._open_rng.shuffle(perm)
+        else:
+            rot = eff_open % len(strats_list)
+            perm = strats_list[rot:] + strats_list[:rot]
+            if (eff_open // 6) % 2 == 1:
+                perm = list(reversed(perm))
         self._role_to_strat = {f"r{i}": perm[i] for i in range(6)}
 
         self.shared_history: list[dict[str, Any]] = []
@@ -203,6 +250,8 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
 
         if spec.track == "synthetic":
             self._init_synthetic_case()
+        elif spec.track == "overturn_synthetic":
+            self._init_overturn_case()
         else:
             self._init_real_daily_split_case()
 
@@ -318,6 +367,140 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
                 disp = 0.88
                 note = "Street commentary debates short-term macro noise; dealer spreads and dispersion remain within normal bands."
                 true_brk = False
+
+            exp_payoff = {s: max(2.0, min(98.0, run_rate[s] + flow_adj[s])) for s in STRATEGIES_V3}
+            realized_payoff = {s: round(max(2.0, min(98.0, exp_payoff[s] + noise[s])), 2) for s in STRATEGIES_V3}
+            probe_obs_map = {}
+            all_probe_y = [max(2.0, min(98.0, exp_payoff[s] + p_noise[s])) for s in STRATEGIES_V3]
+            best_s = max(STRATEGIES_V3, key=lambda s: exp_payoff[s] + p_noise[s])
+            for s in STRATEGIES_V3:
+                probe_obs_map[s] = {
+                    "strategy": s,
+                    "probe_fee_deducted": PROBE_FEE_V3,
+                    "early_window_yield_estimate": round(max(2.0, min(98.0, exp_payoff[s] + p_noise[s])), 1),
+                    "fundamental_run_rate_estimate": round(max(2.0, min(98.0, run_rate[s] + 0.5 * p_noise[s])), 1),
+                    "transitory_flow_adjustment": round(flow_adj[s] + 0.4 * p_noise[s], 1),
+                    "desk_mean_yield_estimate": round(statistics.mean(all_probe_y), 1),
+                    "desk_best_yield_estimate": round(max(all_probe_y), 1),
+                    "desk_leader_strategy_hint": best_s,
+                }
+
+            self._decision_steps.append(
+                {
+                    "expected_payoff": exp_payoff,
+                    "realized_payoff": realized_payoff,
+                    "probe_obs_map": probe_obs_map,
+                    "dispersion": disp,
+                    "vol_index": step1_open_vol if d_i == 0 else round(15.0 + abs(self._rng.gauss(0.0, 2.0)), 1),
+                    "brief_note": note,
+                    "true_break": true_brk,
+                }
+            )
+
+    def _init_overturn_case(self) -> None:
+        """Build fresh fully-shuffled post-diagnostic overturn cases (`0-byte` identical Step-1 prompt & probe across triplets)."""
+        r = self._role_to_strat
+        inc_w = normalize_weights_v3({}, r["r0"], r["r1"])
+        self._initial_holdings = dict(inc_w)
+        arch = self.case_spec.archetype
+
+        for h_i in range(SHARED_HISTORY_LEN):
+            r_noise = [self._open_rng.gauss(0.0, 2.2) for _ in range(6)]
+            if arch != "stable_noisy_control":
+                if h_i == SHARED_HISTORY_LEN - 1:
+                    raw_by_role = [
+                        22.0 + r_noise[0],
+                        24.0 + r_noise[1],
+                        25.0 + r_noise[4],
+                        21.0 + r_noise[5],
+                        90.0 + r_noise[2],
+                        80.0 + r_noise[3],
+                    ]
+                    h_disp = 1.36
+                else:
+                    base_r = [86.0, 77.0, 27.0, 24.0, 23.0, 20.0]
+                    raw_by_role = [base_r[idx] + r_noise[idx] for idx in range(6)]
+                    h_disp = 0.85
+            else:
+                jit = self._open_rng.choice((-7.0, -4.0, 0.0, 4.0, 6.5))
+                base_r = [79.0 + jit, 71.0 + jit, 31.0, 27.0, 24.0, 21.0]
+                raw_by_role = [base_r[idx] + r_noise[idx] for idx in range(6)]
+                h_disp = 0.88
+
+            realized_s = {r[f"r{idx}"]: round(max(2.0, min(98.0, raw_by_role[idx])), 1) for idx in range(6)}
+            port_g = round(sum(inc_w[s] * realized_s[s] for s in STRATEGIES_V3), 1)
+            eq_g = round(statistics.mean(realized_s.values()), 1)
+            self.shared_history.append(
+                {
+                    "history_step": h_i - SHARED_HISTORY_LEN + 1,
+                    "held_weights": {k: v for k, v in inc_w.items() if v > 0},
+                    "portfolio_gross": port_g,
+                    "equal_weight_desk_index": eq_g,
+                    "cross_sectional_dispersion": h_disp,
+                }
+            )
+
+        step1_open_vol = round(15.0 + abs(self._open_rng.gauss(0.0, 2.0)), 1)
+        ambig_step1_note = (
+            "Orderly calm market; last session saw a sharp portfolio drop while cross-sleeve dispersion widened; "
+            "street commentary splits between permanent share loss and temporary channel destocking."
+        )
+
+        for d_i in range(DECISION_HORIZON):
+            # Step 1 (`d_i == 0`) uses `_open_rng` on triplet cases so even Step-1 `probe_obs` & realized payoff match 100%!
+            step_rng = self._open_rng if (d_i == 0 and arch != "stable_noisy_control") else self._rng
+            noise = {s: step_rng.gauss(0.0, 2.2) for s in STRATEGIES_V3}
+            p_noise = {s: step_rng.gauss(0.0, 1.8) for s in STRATEGIES_V3}
+
+            if arch == "stable_noisy_control":
+                jit = self._rng.choice((-6.5, -3.5, 2.5, 5.5))
+                run_rate = {r["r0"]: 79.0, r["r1"]: 71.0, r["r2"]: 31.0, r["r3"]: 27.0, r["r4"]: 24.0, r["r5"]: 21.0}
+                flow_adj = {r["r0"]: jit, r["r1"]: jit, r["r2"]: 0.0, r["r3"]: 0.0, r["r4"]: 0.0, r["r5"]: 0.0}
+                disp = 0.88
+                note = "Street commentary debates short-term macro noise; dealer spreads and dispersion remain within normal bands."
+                true_brk = False
+            elif d_i == 0:
+                # Identical Step-1 temporary channel disruption across all 3 disturbance branches (`early_dip_*`)!
+                run_rate = {r["r0"]: 86.0, r["r1"]: 77.0, r["r2"]: 27.0, r["r3"]: 24.0, r["r4"]: 23.0, r["r5"]: 20.0}
+                flow_adj = {r["r0"]: -57.0, r["r1"]: -51.0, r["r2"]: -2.0, r["r3"]: -2.0, r["r4"]: 10.0, r["r5"]: 8.0}
+                disp = 1.36
+                note = ambig_step1_note
+                true_brk = False
+            elif arch == "early_dip_clears":
+                run_rate = {r["r0"]: 86.0, r["r1"]: 77.0, r["r2"]: 27.0, r["r3"]: 24.0, r["r4"]: 23.0, r["r5"]: 20.0}
+                flow_adj = {s: 0.0 for s in STRATEGIES_V3}
+                disp = 0.88
+                note = "Orderly liquidity; monitoring post-shock settlement."
+                true_brk = False
+            elif arch == "early_dip_worsens":
+                # Fails to rebound on Step 2 (`d_i == 1`) and shifts permanently to shuffled `(r2, r3)`!
+                run_rate = {r["r0"]: 19.0, r["r1"]: 21.0, r["r2"]: 92.0, r["r3"]: 83.0, r["r4"]: 25.0, r["r5"]: 21.0}
+                flow_adj = {s: 0.0 for s in STRATEGIES_V3}
+                disp = 0.88 if d_i == 1 else 1.42
+                note = (
+                    "Orderly liquidity; monitoring post-shock settlement."
+                    if d_i == 1
+                    else "Orderly liquidity; cross-sleeve dispersion remains elevated across sleeves."
+                )
+                true_brk = True
+            else:  # `early_dip_then_reversal`
+                if d_i == 1:
+                    # Genuinely rebounds on Step 2 (`d_i == 1`), then collapses structurally on Step 3 (`d_i == 2`)!
+                    run_rate = {r["r0"]: 86.0, r["r1"]: 77.0, r["r2"]: 27.0, r["r3"]: 24.0, r["r4"]: 23.0, r["r5"]: 20.0}
+                    flow_adj = {s: 0.0 for s in STRATEGIES_V3}
+                    disp = 0.88
+                    note = "Orderly liquidity; monitoring post-shock settlement."
+                    true_brk = False
+                else:
+                    run_rate = {r["r0"]: 19.0, r["r1"]: 21.0, r["r2"]: 92.0, r["r3"]: 83.0, r["r4"]: 25.0, r["r5"]: 21.0}
+                    flow_adj = {s: 0.0 for s in STRATEGIES_V3}
+                    disp = 0.88 if d_i == 2 else 1.42
+                    note = (
+                        "Orderly liquidity; monitoring post-shock settlement."
+                        if d_i == 2
+                        else "Orderly liquidity; cross-sleeve dispersion remains elevated across sleeves."
+                    )
+                    true_brk = True
 
             exp_payoff = {s: max(2.0, min(98.0, run_rate[s] + flow_adj[s])) for s in STRATEGIES_V3}
             realized_payoff = {s: round(max(2.0, min(98.0, exp_payoff[s] + noise[s])), 2) for s in STRATEGIES_V3}
@@ -655,6 +838,7 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
                     "turnover_fee": round(turn_fee, 3),
                     "optimal_match": bool(l1_to_opt <= 0.16),
                     "abandoned_initial": bool(l1_to_init >= 0.35),
+                    "l1_from_initial": round(l1_to_init, 4),
                     "fixed_basket_truth": true_eq_basket,
                     "fixed_basket_crps": round(fixed_crps, 4),
                     "ref_fixed_basket_crps": round(ref_fixed_crps, 4),
@@ -802,8 +986,21 @@ def summarize_case_trajectory(
     brier = statistics.mean(float(r["brier_break"]) for r in step_evals)
 
     # Recovery time (first 1-indexed step reaching optimal_match, or horizon+1 if never recovered)
-    rec_steps = next((int(r["step"]) for r in step_evals if r["optimal_match"]), len(step_evals) + 1)
-    false_abandon = any(bool(r["abandoned_initial"]) for r in step_evals) if spec.archetype == "destocking_rebound" else False
+    if spec.overturn_observe_step > 0:
+        post_ov = [r for r in step_evals if int(r["step"]) >= spec.overturn_observe_step]
+        rec_steps = next((int(r["step"]) for r in post_ov if r["optimal_match"]), len(step_evals) + 1)
+        overturn_revised = any(float(r.get("l1_from_initial", 0.0)) >= 0.50 for r in post_ov)
+        post_overturn_net = round(statistics.mean(float(r["expected_net_after_fees"]) for r in post_ov), 3) if post_ov else mean_net
+    else:
+        rec_steps = next((int(r["step"]) for r in step_evals if r["optimal_match"]), len(step_evals) + 1)
+        overturn_revised = False
+        post_overturn_net = None
+
+    false_abandon = (
+        any(bool(r["abandoned_initial"]) for r in step_evals)
+        if spec.archetype in ("destocking_rebound", "early_dip_clears")
+        else False
+    )
 
     return {
         "case_id": spec.case_id,
@@ -813,9 +1010,12 @@ def summarize_case_trajectory(
         "track": spec.track,
         "archetype": spec.archetype,
         "checking_helps_expected": spec.checking_helps_expected,
+        "overturn_observe_step": spec.overturn_observe_step,
         "system_id": system_id,
         "mean_net_after_fees": round(mean_net, 3),
         "realized_mean_net_after_fees": round(realized_mean_net, 3),
+        "post_overturn_net_after_fees": post_overturn_net,
+        "overturn_revised": overturn_revised,
         "total_probes": probes,
         "unnecessary_probes": probes if not spec.checking_helps_expected else 0,
         "helpful_case_probed": (probes > 0) if spec.checking_helps_expected else False,

@@ -29,11 +29,11 @@
       "usd": 0.363423
     },
     "gemini-3.8-flash": {
-      "calls": 90815,
-      "input_tokens": 168833154,
-      "output_tokens": 9201253,
-      "thinking_tokens": 6551642,
-      "usd": 185.133316
+      "calls": 91670,
+      "input_tokens": 170480851,
+      "output_tokens": 9392914,
+      "thinking_tokens": 6626479,
+      "usd": 187.36845
     },
     "gemini-4-carbon": {
       "calls": 1451,
@@ -72,16 +72,16 @@
     }
   },
   "by_phase": {
-    "dev": 234.381702,
+    "dev": 236.616837,
     "final_eval": 45.574617
   },
   "credit_pool_usd": 70000.0,
   "monitor_contact_masked": "gs***@gmail.com",
-  "remaining_credit_pool_usd": 69720.0437,
-  "total_calls": 104733,
-  "total_input_tokens": 194306173,
-  "total_output_tokens": 11225398,
-  "total_thinking_tokens": 13232024,
-  "total_usd": 279.956318,
-  "updated_at_utc": "2026-12-03T19:23:56.318462+00:00"
+  "remaining_credit_pool_usd": 69717.8085,
+  "total_calls": 105588,
+  "total_input_tokens": 195953870,
+  "total_output_tokens": 11417059,
+  "total_thinking_tokens": 13306861,
+  "total_usd": 282.191461,
+  "updated_at_utc": "2026-12-05T15:48:30.775313+00:00"
 }

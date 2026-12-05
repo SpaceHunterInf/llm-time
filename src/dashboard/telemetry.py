@@ -304,6 +304,16 @@ def collect_dashboard_telemetry(workspace_root: Path) -> dict[str, Any]:
         for d in runs_dir.iterdir():
             if d.is_dir() and (d.name.startswith("fbench_blind_") or d.name.startswith("fbench_devflag_")):
                 superseded_shards.add(d.name)
+    if (runs_dir / "alphadesk_frontier_bench_v1_dev32_evoi_vs_ladder").is_dir() and runs_dir.is_dir():
+        superseded_shards.add("fbench_dev32_evoi_flash38")
+    if (runs_dir / "alphadesk_frontier_bench_v1_dev32_3arm_unbundled").is_dir() and runs_dir.is_dir():
+        superseded_shards.add("alphadesk_frontier_bench_v1_dev32_evoi_vs_ladder")
+        superseded_shards.add("fbench_dev32_evoi_flash38")
+        superseded_shards.add("fbench_dev32_fledger_flash38")
+    if (runs_dir / "alphadesk_overturn20_3arm_flash38").is_dir() and runs_dir.is_dir():
+        for d in runs_dir.iterdir():
+            if d.is_dir() and d.name.startswith("fbench_ov20_"):
+                superseded_shards.add(d.name)
 
     if runs_dir.is_dir():
         for run_subdir in sorted(runs_dir.iterdir()):
