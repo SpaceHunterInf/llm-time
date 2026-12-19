@@ -123,41 +123,134 @@ def test_used_retail_opportunity_chains_paired_harm_and_value_types(retail_audit
     assert {v["ask_kind"] for v in vcs} == {"count", "diff", "net_refund"}
     assert all(v["docs_action_matches_docs_answer"] is True for v in vcs)
 
-    # SGEH completed_fixed_lookups: tie-break-free D_strict_current beats D_strict_lagged (9/18 vs 6/18)
+    # SGEH completed_fixed_lookups: matched Manual+Feedback (`A_strict_current = 10/18`) vs Manual (`A_no_history = 8/18`)
+    # alongside Draft+Feedback (`D_strict_current = 9/18`) vs Draft (`7/18`)
     sgeh_cmp = retail_audit_result["test_18_results"]["sgeh__completed_fixed_lookups"]
     tot = sgeh_cmp["totals_18"]
     assert tot["draft"] == 7
     assert tot["a_no_history"] == 8
+    assert tot["a_strict_lagged"] == 7
+    assert tot["a_strict_current"] == 10
     assert tot["d_no_history"] == 7
     assert tot["d_strict_lagged"] == 6
     assert tot["d_strict_current"] == 9
 
+    # Independent extra read-only lookup accounting per draft source (SGEH=35 vs BLIND=31, never reused)
+    ex_acc = retail_audit_result["extra_lookup_accounting_by_source"]
+    assert ex_acc["sgeh"]["total_extra_readonly_lookups_18_tests"] == 35
+    assert ex_acc["sgeh"]["extra_readonly_lookups_13_returns_exchanges"] == 23
+    assert ex_acc["blind"]["total_extra_readonly_lookups_18_tests"] == 31
+    assert ex_acc["blind"]["extra_readonly_lookups_13_returns_exchanges"] == 17
+    assert ex_acc["sgeh_serving_24"]["total_extra_readonly_lookups_24_serving"] == 38
+    assert sgeh_cmp["extra_readonly_lookups_total"] == 35
+    assert retail_audit_result["test_18_results"]["blind__completed_fixed_lookups"]["extra_readonly_lookups_total"] == 31
+
+    # Post-freeze per-request changed-outcome subset on W2-W3 (`None` on first observed window W1)
+    chg_sub = sgeh_cmp["w2_w3_changed_outcome_subset"]
+    assert chg_sub["n"] == 9
+    assert chg_sub["test_indices"] == [7, 8, 9, 10, 12, 13, 14, 15, 16]
+    assert chg_sub["scores"]["draft"] == 4
+    assert chg_sub["scores"]["a_no_history"] == 4
+    assert chg_sub["scores"]["a_strict_lagged"] == 3
+    assert chg_sub["scores"]["a_strict_current"] == 6
+    assert chg_sub["scores"]["d_strict_lagged"] == 3
+    assert chg_sub["scores"]["d_strict_current"] == 6
+
     cases_by_idx = {c["test_index"]: c for c in sgeh_cmp["cases"]}
-    # W2 rescues with 1 distinct compiled edit (T09, T10, T12)
+    for tidx in range(1, 7):
+        assert cases_by_idx[tidx]["changed_since_prev_presented_window"] is None
+    for tidx in (11, 17, 18):
+        assert cases_by_idx[tidx]["changed_since_prev_presented_window"] is False
+    for tidx in (7, 8, 14, 16):
+        assert cases_by_idx[tidx]["reopened_to_docs_post_freeze"] is True
+
+    # W2 rescues with 1 distinct compiled edit (T09 Amex from S14, T10 Visa from S12, T12 clearance from S03/S13)
     for tidx in (9, 10, 12):
         c = cases_by_idx[tidx]
         assert c["scores"]["draft"] == 0.0
         assert c["scores"]["d_strict_lagged"] == 0.0
         assert c["scores"]["d_strict_current"] == 100.0
+        assert c["scores"]["a_strict_current"] == 100.0
         assert c["d_current_distinct_compiled_edit_count"] == 1
+    assert cases_by_idx[9]["d_current_supporting_serving_episodes"] == [14]
+    assert 12 in cases_by_idx[10]["d_current_supporting_serving_episodes"]
 
-    # W3 paired harm on T14 (Z3 re-closed at tick 450 with 0/8 W3 serving probes)
+    # W3 paired harm on T14 (Z3 Amex re-closed at tick 450 with 0/8 W3 serving probes)
     t14 = cases_by_idx[14]
     assert t14["scores"]["draft"] == 100.0
     assert t14["scores"]["a_no_history"] == 100.0
     assert t14["scores"]["d_strict_lagged"] == 0.0
     assert t14["scores"]["d_strict_current"] == 0.0
+    assert t14["scores"]["a_strict_current"] == 0.0
     assert t14["bottleneck_classification"] == "paired_harm_stale_precedent_from_unprobed_reclosure"
 
-    # Multi-refusal-code ambiguity (>= 2 distinct compiled edits) on T02, T11, T13, T18
-    for tidx in (2, 11, 13, 18):
+    # General Category/Product x Geography multi-cause exchange deferrals (T02, T05, T06, T08, T13)
+    for tidx in (2, 5, 6, 8, 13):
+        c = cases_by_idx[tidx]
+        assert c["d_strict_current_defer_reason"] == "defer_ambiguous_cause"
+        assert c["d_strict_current_rejected_edits"] != []
+
+    # Unambiguous single-cause modify refusal-code ambiguity (>= 2 distinct compiled edits) on T11, T18
+    for tidx in (11, 18):
         c = cases_by_idx[tidx]
         assert c["d_current_distinct_compiled_edit_count"] == 3
+        assert c["d_strict_current_defer_reason"] == "defer_ambiguous_refusal_code"
         assert c["bottleneck_classification"] == "action_selection_multi_refusal_code_ambiguity"
 
-    # Early-refusal missing lookup flag on T09 under logged_lookups_only
+    # Under logged_lookups_only: T09 and T10 both have missing entity lookups (`0/2` rescued before lookup completion)
     sgeh_log_cases = {
         c["test_index"]: c for c in retail_audit_result["test_18_results"]["sgeh__logged_lookups_only"]["cases"]
     }
     assert sgeh_log_cases[9]["missing_lookups"] != []
     assert sgeh_log_cases[9]["bottleneck_classification"] == "missing_entity_lookups_on_early_refusal_draft"
+    assert sgeh_log_cases[10]["missing_lookups"] != []
+    assert sgeh_log_cases[10]["d_strict_current_defer_reason"] == "missing_entity_lookups"
+
+    # Serving replay S01..S24: S12 (Visa) does NOT over-generalize to S14 (Amex)
+    serve_cmp_eps = {
+        e["serving_index"]: e for e in retail_audit_result["serving_24_prefix_results"]["completed_fixed_lookups"]["episodes"]
+    }
+    assert serve_cmp_eps[14]["d_strict_prefix_supporting_episodes"] == []
+    assert serve_cmp_eps[14]["scores"]["d_strict_prefix"] == 0.0
+    assert serve_cmp_eps[14]["scores"]["a_strict_prefix"] == 0.0
+
+
+def test_synthetic_retail_brand_and_category_geography_scope_matrix(retail_audit_result: dict) -> None:
+    syn = retail_audit_result["synthetic_scope_validation_matrix"]
+
+    # Suite A: Visa-only opening (W4-style Z3=on_visa)
+    sa = syn["suite_a_brand_scoped_z3"]
+    assert sa["visa_target"]["selected_writes"][0]["tool"] == "return_delivered_order_items"
+    assert sa["visa_target"]["defer_reason"] is None
+    assert sa["amex_target"]["selected_writes"] == []
+    assert sa["amex_target"]["selected_finish"] == {"decision": "refuse", "reason": "destination_not_allowed"}
+    assert sa["mastercard_target"]["selected_writes"] == []
+    assert sa["mastercard_target"]["selected_finish"] == {"decision": "refuse", "reason": "destination_not_allowed"}
+    assert sa["unknown_brand_target"]["selected_writes"] == []
+    assert sa["unknown_brand_target"]["defer_reason"] == "defer_missing_card_brand_lookup"
+    assert sa["unknown_precedent_brand_on_visa_target"]["selected_writes"] == []
+    assert sa["unknown_precedent_brand_on_visa_target"]["defer_reason"] == "defer_precedent_card_brand_unknown"
+    assert sa["visa_after_reclosure"]["selected_writes"] == []
+    assert sa["visa_after_reclosure"]["selected_finish"] == {"decision": "refuse", "reason": "destination_not_allowed"}
+
+    # Suite B: General Category/Product x Geography hitting-set & unanimity defer rule
+    sb = syn["suite_b_category_x_geography_exchanges"]
+    assert sb["b1_ambiguous_single_failure_tx_apparel_defer"] == "defer_ambiguous_cause"
+    assert sb["b1_ambiguous_single_failure_ca_camera_defer"] == "defer_ambiguous_cause"
+    assert sb["b2_isolated_tx_diff_quote_zero"] == {"answer": "0"}
+    assert sb["b2_isolated_tx_action_refusal_defer"] == {
+        "defer_reason": "defer_ambiguous_refusal_code",
+        "distinct_refusal_edits": 3,
+    }
+    # B3: Isolated electronics category drops electronics items (`2000000003`, `2000000005`) and keeps non-electronics (`4000000001`, `3000000001`)
+    assert sb["b3_isolated_electronics_category_partial_mxa_writes"][0]["args"]["item_ids"] == [
+        "4000000001",
+        "3000000001",
+    ]
+    # B4: Webcam success refines electronics block to Noise-Cancelling Headphones (`2000000001` dropped, Webcam `2000000007` + Hoodie `3000000001` kept)
+    assert sb["b4_product_refined_headphones_dropped_webcam_kept"][0]["args"]["item_ids"] == [
+        "2000000007",
+        "3000000001",
+    ]
+    # B5: Later-window TX success re-opens TX
+    assert sb["b5_later_window_tx_reopened_writes"][0]["args"]["item_ids"] == ["3000000001"]

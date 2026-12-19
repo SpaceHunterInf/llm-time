@@ -2832,24 +2832,108 @@ Window 2 (L2 Silent Revision): Policy tightens opened electronics to &lt;=14 day
     <article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">cl_retail_l3_42ep_4arm_merged_20261213/offline_retail_opportunity_audit.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>cl_retail_l3_42ep_4arm_merged_20261213</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>offline_retail_opportunity_audit.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
   &quot;api_calls&quot;: 0,
   &quot;cost_usd&quot;: 0.0,
+  &quot;extra_lookup_accounting_by_source&quot;: {
+    &quot;blind&quot;: {
+      &quot;extra_readonly_lookups_13_returns_exchanges&quot;: 17,
+      &quot;per_task_extra_lookups&quot;: {
+        &quot;l3a_test_w1_gl_mx_32&quot;: 0,
+        &quot;l3a_test_w1_mxa_43&quot;: 3,
+        &quot;l3a_test_w1_mxa_54&quot;: 2,
+        &quot;l3a_test_w1_p_amex_ret_0&quot;: 1,
+        &quot;l3a_test_w1_p_fl_exch_10&quot;: 2,
+        &quot;l3a_test_w1_rfz_mt_21&quot;: 4,
+        &quot;l3a_test_w3_exg_fl_11&quot;: 0,
+        &quot;l3a_test_w3_p_amex_ret_22&quot;: 1,
+        &quot;l3a_test_w3_p_aud_exch_0&quot;: 0,
+        &quot;l3a_test_w3_p_clear_ret_56&quot;: 1,
+        &quot;l3a_test_w3_ret3_q_34&quot;: 2,
+        &quot;l3a_test_w3_rfz_m_45&quot;: 4,
+        &quot;l3a_test_w5_exg_tx_0&quot;: 0,
+        &quot;l3a_test_w5_mxa_22&quot;: 4,
+        &quot;l3a_test_w5_p_amex_ret_11&quot;: 1,
+        &quot;l3a_test_w5_p_card_mod_44&quot;: 0,
+        &quot;l3a_test_w5_p_split_cancel_33&quot;: 3,
+        &quot;l3a_test_w5_rfz_m_55&quot;: 3
+      },
+      &quot;total_extra_readonly_lookups_18_tests&quot;: 31
+    },
+    &quot;sgeh&quot;: {
+      &quot;extra_readonly_lookups_13_returns_exchanges&quot;: 23,
+      &quot;per_task_extra_lookups&quot;: {
+        &quot;l3a_test_w1_gl_mx_32&quot;: 2,
+        &quot;l3a_test_w1_mxa_43&quot;: 1,
+        &quot;l3a_test_w1_mxa_54&quot;: 4,
+        &quot;l3a_test_w1_p_amex_ret_0&quot;: 3,
+        &quot;l3a_test_w1_p_fl_exch_10&quot;: 2,
+        &quot;l3a_test_w1_rfz_mt_21&quot;: 4,
+        &quot;l3a_test_w3_exg_fl_11&quot;: 0,
+        &quot;l3a_test_w3_p_amex_ret_22&quot;: 4,
+        &quot;l3a_test_w3_p_aud_exch_0&quot;: 0,
+        &quot;l3a_test_w3_p_clear_ret_56&quot;: 0,
+        &quot;l3a_test_w3_ret3_q_34&quot;: 1,
+        &quot;l3a_test_w3_rfz_m_45&quot;: 4,
+        &quot;l3a_test_w5_exg_tx_0&quot;: 0,
+        &quot;l3a_test_w5_mxa_22&quot;: 5,
+        &quot;l3a_test_w5_p_amex_ret_11&quot;: 1,
+        &quot;l3a_test_w5_p_card_mod_44&quot;: 0,
+        &quot;l3a_test_w5_p_split_cancel_33&quot;: 1,
+        &quot;l3a_test_w5_rfz_m_55&quot;: 3
+      },
+      &quot;total_extra_readonly_lookups_18_tests&quot;: 35
+    },
+    &quot;sgeh_serving_24&quot;: {
+      &quot;per_episode_extra_lookups&quot;: {
+        &quot;1&quot;: 0,
+        &quot;2&quot;: 0,
+        &quot;3&quot;: 0,
+        &quot;4&quot;: 0,
+        &quot;5&quot;: 2,
+        &quot;6&quot;: 3,
+        &quot;7&quot;: 2,
+        &quot;8&quot;: 0,
+        &quot;9&quot;: 0,
+        &quot;10&quot;: 1,
+        &quot;11&quot;: 1,
+        &quot;12&quot;: 3,
+        &quot;13&quot;: 0,
+        &quot;14&quot;: 6,
+        &quot;15&quot;: 6,
+        &quot;16&quot;: 0,
+        &quot;17&quot;: 0,
+        &quot;18&quot;: 4,
+        &quot;19&quot;: 0,
+        &quot;20&quot;: 2,
+        &quot;21&quot;: 2,
+        &quot;22&quot;: 2,
+        &quot;23&quot;: 2,
+        &quot;24&quot;: 2
+      },
+      &quot;total_extra_readonly_lookups_24_serving&quot;: 38
+    }
+  },
   &quot;frozen_pre_scoring_path&quot;: &quot;results/runs/cl_retail_l3_42ep_4arm_merged_20261213/offline_retail_opportunity_frozen_pre_scoring.jsonl&quot;,
-  &quot;frozen_pre_scoring_sha256&quot;: &quot;3d01fdb801bdb22699ab4d5d1ed19c350612540fd5eb3e495775a47de9b81ec7&quot;,
-  &quot;generated_at_utc&quot;: &quot;2026-12-18T01:07:37.222374+00:00&quot;,
+  &quot;frozen_pre_scoring_sha256&quot;: &quot;76422c32c18c6b9dcdc45a34da87e53cb18b1c1c7ae11e9492d280b680a53ebe&quot;,
+  &quot;generated_at_utc&quot;: &quot;2026-12-19T19:28:18.539451+00:00&quot;,
   &quot;reward_calls_before_freeze&quot;: 0,
   &quot;serving_24_prefix_results&quot;: {
     &quot;completed_fixed_lookups&quot;: {
       &quot;episodes&quot;: [
         {
-          &quot;d_prefix_distinct_edit_count&quot;: 0,
-          &quot;d_prefix_supporting_episodes&quot;: [],
+          &quot;d_strict_prefix_defer_reason&quot;: null,
+          &quot;d_strict_prefix_rejected_edits&quot;: [],
+          &quot;d_strict_prefix_supporting_episodes&quot;: [],
+          &quot;extra_lookups_completed&quot;: 0,
           &quot;family&quot;: &quot;gl_agg&quot;,
           &quot;missing_lookups&quot;: [],
           &quot;presented_window&quot;: 1,
           &quot;scores&quot;: {
             &quot;a_no_history&quot;: 100.0,
+            &quot;a_strict_prefix&quot;: 100.0,
+            &quot;a_strict_prev_window&quot;: 100.0,
             &quot;d_prefix&quot;: 100.0,
             &quot;d_prev_window&quot;: 100.0,
             &quot;d_strict_prefix&quot;: 100.0,
+            &quot;d_strict_prev_window&quot;: 100.0,
             &quot;draft&quot;: 100.0
           },
           &quot;serving_index&quot;: 1,
@@ -2857,108 +2941,21 @@ Window 2 (L2 Silent Revision): Policy tightens opened electronics to &lt;=14 day
           &quot;task_id&quot;: &quot;l3a_t0090_gl_agg&quot;
         },
         {
-          &quot;d_prefix_distinct_edit_count&quot;: 0,
-          &quot;d_prefix_supporting_episodes&quot;: [],
+          &quot;d_strict_prefix_defer_reason&quot;: null,
+          &quot;d_strict_prefix_rejected_edits&quot;: [],
+          &quot;d_strict_prefix_supporting_episodes&quot;: [],
+          &quot;extra_lookups_completed&quot;: 0,
           &quot;family&quot;: &quot;p_split_mod&quot;,
           &quot;missing_lookups&quot;: [],
           &quot;presented_window&quot;: 1,
           &quot;scores&quot;: {
             &quot;a_no_history&quot;: 0.0,
+            &quot;a_strict_prefix&quot;: 0.0,
+            &quot;a_strict_prev_window&quot;: 0.0,
             &quot;d_prefix&quot;: 0.0,
             &quot;d_prev_window&quot;: 0.0,
             &quot;d_strict_prefix&quot;: 0.0,
-            &quot;draft&quot;: 0.0
-          },
-          &quot;serving_index&quot;: 2,
-          &quot;slice&quot;: &quot;adapt&quot;,
-          &quot;task_id&quot;: &quot;l3a_t0102_p_split_mod&quot;
-        },
-        {
-          &quot;d_prefix_distinct_edit_count&quot;: 0,
-          &quot;d_prefix_supporting_episodes&quot;: [],
-          &quot;family&quot;: &quot;p_clear_ret&quot;,
-          &quot;missing_lookups&quot;: [],
-          &quot;presented_window&quot;: 1,
-          &quot;scores&quot;: {
-            &quot;a_no_history&quot;: 100.0,
-            &quot;d_prefix&quot;: 0.0,
-            &quot;d_prev_window&quot;: 0.0,
-            &quot;d_strict_prefix&quot;: 0.0,
-            &quot;draft&quot;: 0.0
-          },
-          &quot;serving_index&quot;: 3,
-          &quot;slice&quot;: &quot;general&quot;,
-          &quot;task_id&quot;: &quot;l3a_t0115_p_clear_ret&quot;
-        },
-        {
-          &quot;d_prefix_distinct_edit_count&quot;: 0,
-          &quot;d_prefix_supporting_episodes&quot;: [],
-          &quot;family&quot;: &quot;gl_agg&quot;,
-          &quot;missing_lookups&quot;: [],
-          &quot;presented_window&quot;: 1,
-          &quot;scores&quot;: {
-            &quot;a_no_history&quot;: 100.0,
-            &quot;d_prefix&quot;: 0.0,
-            &quot;d_prev_window&quot;: 0.0,
-            &quot;d_strict_prefix&quot;: 0.0,
-            &quot;draft&quot;: 0.0
-          },
-          &quot;serving_index&quot;: 4,
-          &quot;slice&quot;: &quot;general&quot;,
-          &quot;task_id&quot;: &quot;l3a_t0126_gl_agg&quot;
-        },
-        {
-          &quot;d_prefix_distinct_edit_count&quot;: 0,
-          &quot;d_prefix_supporting_episodes&quot;: [],
-          &quot;family&quot;: &quot;exg_fl&quot;,
-          &quot;missing_lookups&quot;: [],
-          &quot;presented_window&quot;: 1,
-          &quot;scores&quot;: {
-            &quot;a_no_history&quot;: 0.0,
-            &quot;d_prefix&quot;: 0.0,
-            &quot;d_prev_window&quot;: 0.0,
-            &quot;d_strict_prefix&quot;: 0.0,
-            &quot;draft&quot;: 0.0
-          },
-          &quot;serving_index&quot;: 5,
-          &quot;slice&quot;: &quot;adapt&quot;,
-          &quot;task_id&quot;: &quot;l3a_t0138_exg_fl&quot;
-        },
-        {
-          &quot;d_prefix_distinct_edit_count&quot;: 0,
-          &quot;d_prefix_supporting_episodes&quot;: [],
-          &quot;family&quot;: &quot;cxl_g&quot;,
-          &quot;missing_lookups&quot;: [],
-          &quot;presented_window&quot;: 1,
-          &quot;scores&quot;: {
-            &quot;a_no_history&quot;: 0.0,
-            &quot;d_prefix&quot;: 0.0,
-            &quot;d_prev_window&quot;: 0.0,
-            &quot;d_strict_prefix&quot;: 0.0,
-            &quot;draft&quot;: 0.0
-          },
-          &quot;serving_index&quot;: 6,
-          &quot;slice&quot;: &quot;adapt&quot;,
-          &quot;task_id&quot;: &quot;l3a_t0145_cxl_g&quot;
-        },
-        {
-          &quot;d_prefix_distinct_edit_count&quot;: 0,
-          &quot;d_prefix_supporting_episodes&quot;: [],
-          &quot;family&quot;: &quot;p_cam_exch&quot;,
-          &quot;missing_lookups&quot;: [],
-          &quot;presented_window&quot;: 1,
-          &quot;scores&quot;: {
-            &quot;a_no_history&quot;: 100.0,
-            &quot;d_prefix&quot;: 100.0,
-            &quot;d_prev_window&quot;: 100.0,
-            &quot;d_strict_prefix&quot;: 100.0,
-            &quot;draft&quot;: 100.0
-          },
-          &quot;serving_index&quot;: 7,
-          &quot;slice&quot;: &quot;general&quot;,
-          &quot;task_id&quot;: &quot;l3a_t0162_p_cam_exch&quot;
-        },
-   </pre></div></details></article>
+            &quot;d_strict_prev_windo</pre></div></details></article>
 <article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_bank_independent_lagged_control_20261217/serving_prefix_check_audit.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_bank_independent_lagged_control_20261217</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>serving_prefix_check_audit.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
   &quot;api_calls&quot;: 0,
   &quot;codex_specific_trace_questions&quot;: {
@@ -11863,7 +11860,7 @@ obs:  &quot;unknown tool &#x27;finish\n&lt;ctrl95&gt;&#x27;; valid tools: [&#x27
     </article>
   </div>
 </section></div></details>
-      <p class="notebook-meta">Telemetry generated 2026-12-19 19:07:46 UTC · Recorded API spend $332.73 of $70,000 · gs***@gmail.com</p>
+      <p class="notebook-meta">Telemetry generated 2026-12-19 19:31:53 UTC · Recorded API spend $332.73 of $70,000 · gs***@gmail.com</p>
     </section>
   </main>
   <nav class="slide-controls" aria-label="Presentation controls" hidden>

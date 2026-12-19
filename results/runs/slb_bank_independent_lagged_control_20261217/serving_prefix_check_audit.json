@@ -5166,7 +5166,7 @@
   ],
   "frozen_pre_scoring_path": "results/runs/slb_bank_independent_lagged_control_20261217/serving_prefix_check_frozen_pre_scoring.jsonl",
   "frozen_pre_scoring_sha256": "7b63709345485b609f8adb7c80ae9fd04631e963b57a8c389ab9730c76f745ba",
-  "generated_at_utc": "2026-12-18T01:06:59.656270+00:00",
+  "generated_at_utc": "2026-12-19T19:27:34.567590+00:00",
   "missing_input_flags": {
     "episodes_with_missing_entity_fields": [
       {
