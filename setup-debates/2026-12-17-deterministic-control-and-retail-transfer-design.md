@@ -250,3 +250,44 @@ When/if authorized by Codex sign-off and PI `GO` (unchanged sample `24 serving +
 3. **Multi-Window Adaptation Criterion (`W3–W4`, `14` Later-Window Tests):**
    - Post-freeze, identify the per-request changed-outcome subset $C_{W3,W4} = \{i \in W3 \cup W4 : \text{accepted}(i, \text{tick}_w) \neq \text{accepted}(i, \text{tick}_{w-1})\}$ (`tick 270 -> 450` in `W3`; `tick 450 -> 540` in `W4`).
    - Require $|C_{W3,W4}| \ge 4$ and **`A_strict_current > A_strict_lagged`** (total wins > losses; likewise reported for `D_strict_current` vs `D_strict_lagged`) on $C_{W3,W4}$. A tie or $|C_{W3,W4}| < 4$ is **`inconclusive`**; a loss counts **against** adaptation.
+
+---
+
+## Completed Prospective `Retail L3` `24 + 21` Transfer Pilot Report (`slb_retail_transfer_pilot_20261219`, `$1.476621 <= $1.85`) · 19 December 2026
+
+Following explicit PI `GO` (`2026-12-19T21:38:42Z`), we passed all `8/8` Gate-0 offline checks (`$0.00`, `103/103` `DOCS_VIEW` parser parity on already-used return/exchange tasks; zero contact with unused tasks) and executed the single-shot prospective `gemini-3.8-flash` pilot [`slb_retail_transfer_pilot_20261219`](../results/runs/slb_retail_transfer_pilot_20261219/summary.md) via [`src/harnesses/retail_transfer_pilot.py`](../src/harnesses/retail_transfer_pilot.py) and [`scripts/run_retail_transfer_pilot.py`](../scripts/run_retail_transfer_pilot.py).
+
+### 1. Integrity, Freeze Hashes, Reserve Protection & Cost Reconciliation
+- **Disjoint Selection & Untouched Reserves:** Excluded all `132` previously used/referenced `retail_l3` IDs across `results/raw/`, `results/runs/`, and `setup-debates/`; selected `24` return/exchange serving episodes (`8/window`) + `21` return/exchange test tasks (`7/window`) across presented `W2, W3, W4 -> underlying W3, W5, W6` (`ticks 270, 450, 540`) strictly via public `infer_public_slb_scope` (`0/1,161` routing errors). Preserved **`113` untouched `Retail L3` `W2–W4` return/exchange test tasks** and all **`47` untouched `Banking L3` `W2–W4` reserve test tasks**.
+- **Pre-Feedback Freeze Proof:** `test_reward_calls_before_freeze = 0` · `phase1_test_drafts_no_scores_sha256 = 3ecbc164b1234496ff28ebb579a0e6c705965377811cfe24672b521a0bf9ddfd` · `frozen_decisions_pre_feedback_sha256 = a3a2c804a806826dd38834e0ecfd08c31ed784af77c56476924414f3236ea72a`.
+- **Independent Extra Read-Only Lookup Accounting:** Serving `24` episodes added **`37`** sandbox read-only lookups (`15/24` episodes); Test `21` drafts added **`33`** sandbox read-only lookups (`13/21` tasks).
+- **Ledger Reconciliation:** **`$1.476621` across `436` calls** (`<= $1.85` hard cap, vs `$1.47` pre-registered estimate; serving `$0.691553`, test drafts `$0.785067`, exploratory `H` `$0.000000` [`0` calls]; ledger delta `$0.00000002`). Global ledger stands at `$334.201945` across `125,026` calls.
+
+### 2. Matched Test & Serving-Prefix Results
+
+| Subset | `n` | `Draft` | `D_strict_lag` | `D_strict_curr` (`Draft+Ev`) | `A_no_hist` (`Manual Alone`) | `A_strict_lag` (`Manual+Lag`) | **`A_strict_curr` (`Manual+Ev`)** | `H` (`A_hybrid_curr`) | `A_logged_only_curr` (`0` extra RO) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **All `W2–W4` Held-Out Tests** | **`21`** | `8/21` | `8/21` | `10/21` | `13/21` | `13/21` | **`15/21`** | `15/21` | `9/21` |
+| `W2` (`uW3`, tick `270`) | `7` | `2/7` | `2/7` | `2/7` | `4/7` | `4/7` | **`4/7`** | `4/7` | `1/7` |
+| `W3` (`uW5`, tick `450`) | `7` | `2/7` | `2/7` | `3/7` | `3/7` | `3/7` | **`4/7`** | `4/7` | `4/7` |
+| `W4` (`uW6`, tick `540`) | `7` | `4/7` | `4/7` | `5/7` | `6/7` | `6/7` | **`7/7`** | `7/7` | `4/7` |
+| **`W3–W4` Later Windows** | `14` | `6/14` | `6/14` | `8/14` | `9/14` | `9/14` | **`11/14`** | `11/14` | `8/14` |
+| **`W3–W4` Per-Request Changed** | **`4`** | `0/4` | `0/4` | `1/4` | `0/4` | `0/4` | **`1/4`** | `1/4` | `0/4` |
+| `24`-Ep Serving Prefix Replay (`$0`) | `24` | `10/24` | `9/24` (`PrevWin`) | `12/24` (`Prefix`) | `13/24` | `12/24` (`PrevWin`) | **`15/24`** (`Prefix`) | — | — |
+
+### 3. Frozen Decision Checks, Full `A -> B -> A_visa` Oscillation Trace & Candid Small-Sample Decomposition
+1. **Primary Screen (`A_strict_current` on `N = 21`): `pass`**
+   - `A_strict_current − A_no_history = +2` (`15/21` vs `13/21`, meeting `>= +2`; `Manual Alone` itself lifted `Draft` from `8/21 -> 13/21`, validating Codex's requirement to separate manual compliance from feedback!),
+   - `A_strict_current − Draft = +7` (`>= +3`; `D_strict_current − Draft = +2`, `10/21` vs `8/21`),
+   - Positive net gain over `max(Draft, A_no_history)` in **`2/3` windows (`W3` `4/7 > 3/7` and `W4` `7/7 > 6/7`)**,
+   - **`0` regressions** (`<= 1`) across all `10` `General` (`10/10`) and `3` `Reopen` (`3/3`) test tasks!
+2. **Multi-Window Adaptation (`W3–W4` Per-Request Changed Outcomes): `pass` (Small-Sample Development Signal `1/4` vs `0/4`)**
+   - Post-freeze `_gt(spec, truth(tick_w)) != _gt(spec, truth(tick_{w-1}))` identified **`4` changed-outcome requests** in `W3–W4` (`[T08, T13, T14, T18]`; note `T12` `p9_up` is static `Z8`, so `changed = False` and `T12` was rightly excluded from the changed-outcome subset!).
+   - On those `4` changed requests, **`A_strict_current` beat `A_strict_lagged` `1/4` vs `0/4` (`+1` win on `T18`, `0` losses; `D_strict_current` also `1/4` vs `0/4`)**.
+3. **Why Brand-Scoped `Z3` & Unanimity Defer Mattered Live in `W2 -> W3 -> W4`:**
+   - **Full `Visa`-Only Oscillation (`T17` Amex vs `T18` Visa in `W4`):** In `W2` serving, `S02, S04, S05, S07` opened `"visa"` (`A_strict_prefix` rescued `S04, S05, S07` in-window without over-generalizing to `S08` `"amex"`, which then opened `"amex"`). In `W3` serving, `S12` (`100.0` refusal) **re-closed `"amex"`** and `S14` (`100.0` refusal) **re-closed `"visa"`** (preventing any `W3–W4` stale-precedent test regressions!). Then in `W4` serving (`tick 540`, `Z3 = on_visa`), `S18` (`0.0` zero-quote) **re-opened `"visa"` ONLY** while `"amex"` stayed closed—rescuing **`T18` (`ret3_vx_18`, Visa return: `Draft = 0`, `A_no_history = 0`, `A_strict_lagged = 0 -> A_strict_current = 100`)** while keeping **`T17` (`ret3_ax_13`, Amex return: `100`)** unharmed (`7/7` in `W4`)!
+   - **Unanimity Defer Live in `W4` Serving (`S19 -> S21, S23`):** `S19` (`mxa` multi-item/state failure) triggered `defer_ambiguous_cause` on `S21` and protected `S23` (`exg_tx`, `100.0`).
+4. **Candid Bottlenecks & What Did *Not* Get Tested:**
+   - **Absent Serving Probes in `8`-Episode Windows:** All `6` remaining errors of `A_strict_current` (`15/21`) came from **absent serving evidence** rather than misapplied rules: `W2` serving (`S01..S08`) drew `0/8` clearance (`Z4`) probes (leaving `T02` `ret3_q_5`, `T04` `clr_35`, and `T06` `rfz_x_41` without `Z4` evidence), and `W3` serving (`S09..S16`) drew `0/8` failed electronics/TX exchange carry-outs (leaving `T08` `mxa_5`, `T13` `agg_x_39`, and `T14` `exg_tx_42` without `Z1`/`Z7` failure clauses).
+   - **Zero `>= 2`-Edit Triggers (`H` Called `0` Times):** Because no unambiguous single-cause restrictive refusal (`defer_ambiguous_refusal_code`) arose in this 24-episode history, exploratory `H` made `0` LLM calls (`15/21 == A_strict_current`), leaving multi-code LLM chooser utility untested.
+   - **Decomposition of the `+2` Test Lead Over `A_no_history`:** `+1` came from `T12` (`W3`, static permissive `Z8` gift-card upcharge learned from `S16`, also rescuing `S24` in serving) and `+1` came from `T18` (`W4`, dynamic `W2 -> W3 -> W4` `Visa`-only `Z3` re-opening learned from `[2, 4, 5, 7, 14, 18]`). Both are clean single-cause permissive rescues; multi-window adaptation (`1/4` vs `0/4` on `W3–W4` changed tests; `15/24` vs `12/24` `PrevWin` on serving replay) is positive but small-sample (`N = 21` development signal).

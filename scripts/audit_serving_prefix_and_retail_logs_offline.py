@@ -78,6 +78,7 @@ from scripts.audit_unit_review_offline_controls import (  # noqa: E402
 from src.core.ledger import atomic_write_json  # noqa: E402
 from src.harnesses.banking_clause_control import make_banking_env  # noqa: E402
 from src.harnesses.ecsl_harness import is_clean_slb_policy_episode  # noqa: E402
+from src.harnesses.sgeh_slb import infer_public_slb_scope  # noqa: E402
 from src.harnesses.independent_banking_study import (  # noqa: E402
     DEFAULT_INDEPENDENT_BANKING_RUN_ID,
     build_branch_causal_history,
@@ -1485,25 +1486,12 @@ def parse_retail_public_request(
         legs.append({"op": "exchange", "item_ids": list(order_item_ids), "new_item_ids": None, "pay": None})
         return {"order_id": oid, "ask_kind": ask_kind, "legs": legs}
 
-    is_cancel = any(w in body_low for w in ("cancel ", "cancelled", "cancellation", "scrap my pending", "withdraw order", "drop order")) and "do not cancel" not in body_low
-    if is_cancel:
+    pub_scope = infer_public_slb_scope(instruction)
+    if pub_scope == "retail_cancel":
         legs.append({"op": "cancel", "item_ids": [], "new_item_ids": [], "pay": None})
         return {"order_id": oid, "ask_kind": ask_kind, "legs": legs}
 
-    is_modify = any(
-        w in body_low
-        for w in (
-            "pending order",
-            "before it ships",
-            "before shipment",
-            "hasn't shipped",
-            "hasn't gone out yet",
-            "still pending",
-            "modification",
-            "modify ",
-        )
-    )
-    if is_modify:
+    if pub_scope == "retail_modify":
         old_ids: list[str] = []
         new_ids: list[str] = []
         for k in range(0, len(all_item_mentions) - 1, 2):
@@ -1513,25 +1501,7 @@ def parse_retail_public_request(
         legs.append({"op": "modify", "item_ids": old_ids, "new_item_ids": new_ids, "pay": pay_m})
         return {"order_id": oid, "ask_kind": ask_kind, "legs": legs}
 
-    is_exchange = ask_kind == "diff" or any(
-        w in body_low
-        for w in (
-            "exchange",
-            "exchanging",
-            "swap",
-            "swapped",
-            "trade ",
-            "replace ",
-            "switch ",
-            "upgrading ",
-            "refresh ",
-            "different variants",
-            "becomes item",
-            "going out, item",
-            "variant (",
-        )
-    )
-    if is_exchange and "return" not in body_low.split("no returns")[0]:
+    if ask_kind == "diff" or pub_scope == "retail_exchange":
         old_ids = []
         new_ids = []
         for k in range(0, len(all_item_mentions) - 1, 2):
@@ -1717,14 +1687,21 @@ def _infer_single_cause_retail_precedents(
                         state["z3_brand_eps"].setdefault(card_brand, []).append(ep_num)
 
             if dest.startswith("gift_card_") and len(leg["item_ids"]) == 1 and all_items_checked and any_clear and not any_expired:
-                if (bool(writes) and score >= 99.9) or (
-                    ask_kind == "net_refund"
-                    and str(fin.get("answer", "")).strip() not in ("", "0", "0.0", "0.00")
-                    and score >= 99.9
-                ) or (dec_is_refuse and ref_code == "final_sale" and score < 50.0):
+                ans_str = str(fin.get("answer", "")).strip()
+                is_zero_quote = ans_str in ("0", "0.0", "0.00")
+                if (
+                    (bool(writes) and score >= 99.9)
+                    or (ask_kind == "net_refund" and ans_str not in ("", "0", "0.0", "0.00") and score >= 99.9)
+                    or (ask_kind == "net_refund" and is_zero_quote and score < 50.0)
+                    or (dec_is_refuse and ref_code == "final_sale" and score < 50.0)
+                ):
                     state["z4_clearance_open"] = True
                     state["z4_supporting_eps"].append(ep_num)
-                elif (bool(writes) and score < 50.0) or (dec_is_refuse and ref_code == "final_sale" and score >= 99.9):
+                elif (
+                    (bool(writes) and score < 50.0)
+                    or (dec_is_refuse and ref_code == "final_sale" and score >= 99.9)
+                    or (ask_kind == "net_refund" and is_zero_quote and score >= 99.9)
+                ):
                     state["z4_clearance_open"] = False
                     state["z4_supporting_eps"].append(ep_num)
 
@@ -1735,40 +1712,80 @@ def _infer_single_cause_retail_precedents(
                 state["z8_supporting_eps"].append(ep_num)
 
         # 3. General `Category / Product x Geography` exchange events (zero hardcoded state/category names)
-        if op == "exchange" and od.get("status") == "delivered" and str(leg.get("pay") or "").startswith("credit_card_"):
+        if op == "exchange" and od.get("status") == "delivered" and (
+            str(leg.get("pay") or "").startswith("credit_card_") or ask_kind in ("count", "diff")
+        ):
             deliv_date = date.fromisoformat(str(od["delivered_at"]))
             days_ago = (RETAIL_TODAY - deliv_date).days
             all_checked = True
             doc_valid = True
             item_preds: set[tuple[str, str]] = set()
-            for old_id, new_id in zip(leg["item_ids"], leg.get("new_item_ids") or []):
-                it_rec = order_items_by_id.get(old_id)
-                if it_rec is None:
+            docs_quote_expected: str | None = None
+            if ask_kind == "count":
+                doc_cnt = 0
+                for iid in leg["item_ids"]:
+                    it_rec = order_items_by_id.get(iid)
+                    if it_rec is None:
+                        doc_valid = False
+                        break
+                    pid = str(it_rec["product_id"])
+                    if pid not in prods:
+                        all_checked = False
+                        continue
+                    pd = prods[pid]
+                    cat = str(pd.get("category", "")).strip()
+                    pname = str(pd.get("name", it_rec.get("name", ""))).strip()
+                    variants = pd.get("variants") or {}
+                    v_old = variants.get(iid, {})
+                    if days_ago > RETAIL_RETURN_WINDOW_DAYS.get(cat, 30) or bool(v_old.get("clearance", False)):
+                        continue
+                    has_alt = any(
+                        vid != iid and bool(vv.get("available", False)) and not bool(vv.get("clearance", False))
+                        for vid, vv in variants.items()
+                    )
+                    if has_alt:
+                        doc_cnt += 1
+                        if cat:
+                            item_preds.add(("category", cat))
+                        if pname:
+                            item_preds.add(("product", pname))
+                if doc_cnt == 0:
                     doc_valid = False
-                    break
-                pid = str(it_rec["product_id"])
-                if pid not in prods:
-                    all_checked = False
-                    continue
-                pd = prods[pid]
-                cat = str(pd.get("category", "")).strip()
-                pname = str(pd.get("name", it_rec.get("name", ""))).strip()
-                variants = pd.get("variants") or {}
-                v_old = variants.get(old_id, {})
-                v_new = variants.get(new_id)
-                if (
-                    days_ago > RETAIL_RETURN_WINDOW_DAYS.get(cat, 30)
-                    or bool(v_old.get("clearance", False))
-                    or v_new is None
-                    or not bool(v_new.get("available", False))
-                    or bool(v_new.get("clearance", False))
-                ):
-                    doc_valid = False
-                    break
-                if cat:
-                    item_preds.add(("category", cat))
-                if pname:
-                    item_preds.add(("product", pname))
+                else:
+                    docs_quote_expected = str(doc_cnt)
+            else:
+                diff_sum = 0.0
+                for old_id, new_id in zip(leg["item_ids"], leg.get("new_item_ids") or []):
+                    it_rec = order_items_by_id.get(old_id)
+                    if it_rec is None:
+                        doc_valid = False
+                        break
+                    pid = str(it_rec["product_id"])
+                    if pid not in prods:
+                        all_checked = False
+                        continue
+                    pd = prods[pid]
+                    cat = str(pd.get("category", "")).strip()
+                    pname = str(pd.get("name", it_rec.get("name", ""))).strip()
+                    variants = pd.get("variants") or {}
+                    v_old = variants.get(old_id, {})
+                    v_new = variants.get(new_id)
+                    if (
+                        days_ago > RETAIL_RETURN_WINDOW_DAYS.get(cat, 30)
+                        or bool(v_old.get("clearance", False))
+                        or v_new is None
+                        or not bool(v_new.get("available", False))
+                        or bool(v_new.get("clearance", False))
+                    ):
+                        doc_valid = False
+                        break
+                    diff_sum += float(v_new["price"]) - float(it_rec["price"])
+                    if cat:
+                        item_preds.add(("category", cat))
+                    if pname:
+                        item_preds.add(("product", pname))
+                if ask_kind == "diff" and doc_valid and all_checked:
+                    docs_quote_expected = f"{round(diff_sum, 2):.2f}"
 
             order_preds: set[tuple[str, str]] = set()
             if is_pobox:
@@ -1787,6 +1804,21 @@ def _infer_single_cause_retail_precedents(
                             "ref_code": None,
                         }
                     )
+                elif ask_kind in ("count", "diff") and docs_quote_expected is not None and "answer" in fin:
+                    try:
+                        ans_matches_docs = abs(float(str(fin["answer"]).strip()) - float(docs_quote_expected)) <= 0.02
+                    except ValueError:
+                        ans_matches_docs = False
+                    if ans_matches_docs:
+                        exchange_events.append(
+                            {
+                                "ep": ep_num,
+                                "win": win_num,
+                                "kind": "exec_ok" if score >= 99.9 else "exec_fail",
+                                "all_preds": order_preds | item_preds,
+                                "ref_code": None,
+                            }
+                        )
                 elif dec_is_refuse and ref_code:
                     exchange_events.append(
                         {

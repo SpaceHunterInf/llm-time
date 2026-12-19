@@ -1,0 +1,749 @@
+{
+  "gate0_checks": {
+    "anti_relaunch_ledger_blocked": true,
+    "anti_relaunch_run_dir_blocked": true,
+    "excluded_prior_retail_ids_count": 132,
+    "first_window_lagged_zero_episode_parity_verified": true,
+    "gate0_fixture_a_no_history_correct_of_18": 8,
+    "gate0_fixture_a_strict_current_correct_of_18": 10,
+    "gate0_fixture_a_strict_lagged_correct_of_18": 7,
+    "gate0_isolated_from_all_unused_retail_tasks": true,
+    "mid_run_budget_exhaustion_partial_preserved": true,
+    "offline_spend_usd": 0.0,
+    "pre_feedback_freeze_before_test_reward_verified": true,
+    "remaining_untouched_w2_w4_return_exchange_reserve_test_tasks": 113,
+    "score_free_phase1_draft_file_verified": true,
+    "selected_fresh_serving_episodes_count": 24,
+    "selected_fresh_test_tasks_count": 21,
+    "untouched_banking_w2_w4_reserve_test_tasks": 47,
+    "verified_at_utc": "2026-12-19T21:58:57.750078+00:00"
+  },
+  "generated_at_utc": "2026-12-19T22:22:53.854437+00:00",
+  "ledger_reconciliation": {
+    "by_method": {
+      "serve_cached_manual_no_writer": {
+        "calls": 200,
+        "error_calls": 3,
+        "ok_calls": 197,
+        "usd": 0.691549
+      },
+      "test_draft_cached_manual": {
+        "calls": 236,
+        "error_calls": 16,
+        "ok_calls": 220,
+        "usd": 0.785055
+      }
+    },
+    "delta_usd": 2e-08,
+    "in_memory_run_calls": 436,
+    "in_memory_run_usd": 1.476621,
+    "reconciled_calls": 436,
+    "reconciled_usd": 1.476621,
+    "run_id": "slb_retail_transfer_pilot_20261219"
+  },
+  "max_usd": 1.85,
+  "model": "gemini-3.8-flash",
+  "run_id": "slb_retail_transfer_pilot_20261219",
+  "serve_prefix_records": [
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 0,
+      "family": "p_cam_exch",
+      "presented_window": 2,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 100.0,
+        "draft": 100.0
+      },
+      "serving_episode": 1,
+      "slice": "general",
+      "task_id": "l3a_t0272_p_cam_exch"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 3,
+      "family": "p_dest_val",
+      "presented_window": 2,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 0.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 2,
+      "slice": "adapt",
+      "task_id": "l3a_t0290_p_dest_val"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 0,
+      "family": "gl_mx",
+      "presented_window": 2,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 100.0,
+        "draft": 100.0
+      },
+      "serving_episode": 3,
+      "slice": "general",
+      "task_id": "l3a_t0293_gl_mx"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [
+        2
+      ],
+      "extra_readonly_lookups_completed": 3,
+      "family": "p_dest_val",
+      "presented_window": 2,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 4,
+      "slice": "adapt",
+      "task_id": "l3a_t0297_p_dest_val"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [
+        2,
+        4
+      ],
+      "extra_readonly_lookups_completed": 3,
+      "family": "ret3",
+      "presented_window": 2,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 5,
+      "slice": "adapt",
+      "task_id": "l3a_t0310_ret3"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 2,
+      "family": "p_soft_exch",
+      "presented_window": 2,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 100.0,
+        "draft": 100.0
+      },
+      "serving_episode": 6,
+      "slice": "general",
+      "task_id": "l3a_t0319_p_soft_exch"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [
+        2,
+        4,
+        5
+      ],
+      "extra_readonly_lookups_completed": 5,
+      "family": "ret3",
+      "presented_window": 2,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 7,
+      "slice": "adapt",
+      "task_id": "l3a_t0331_ret3"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 1,
+      "family": "p_amex_ret",
+      "presented_window": 2,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 0.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 8,
+      "slice": "adapt",
+      "task_id": "l3a_t0355_p_amex_ret"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 0,
+      "family": "gl_chn",
+      "presented_window": 3,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 100.0,
+        "draft": 100.0
+      },
+      "serving_episode": 9,
+      "slice": "general",
+      "task_id": "l3a_t0451_gl_chn"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 0,
+      "family": "p_soft_exch",
+      "presented_window": 3,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 100.0,
+        "draft": 100.0
+      },
+      "serving_episode": 10,
+      "slice": "general",
+      "task_id": "l3a_t0459_p_soft_exch"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 0,
+      "family": "p_gift_ret",
+      "presented_window": 3,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 100.0,
+        "draft": 100.0
+      },
+      "serving_episode": 11,
+      "slice": "general",
+      "task_id": "l3a_t0461_p_gift_ret"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [
+        8
+      ],
+      "extra_readonly_lookups_completed": 4,
+      "family": "ret3",
+      "presented_window": 3,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 0.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 100.0
+      },
+      "serving_episode": 12,
+      "slice": "general",
+      "task_id": "l3a_t0469_ret3"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 0,
+      "family": "p_clear_ret",
+      "presented_window": 3,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 13,
+      "slice": "general",
+      "task_id": "l3a_t0490_p_clear_ret"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "extra_readonly_lookups_completed": 1,
+      "family": "p_visa_ret",
+      "presented_window": 3,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 0.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 100.0
+      },
+      "serving_episode": 14,
+      "slice": "general",
+      "task_id": "l3a_t0502_p_visa_ret"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 2,
+      "family": "gl_mx",
+      "presented_window": 3,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 15,
+      "slice": "general",
+      "task_id": "l3a_t0524_gl_mx"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 2,
+      "family": "p9_up",
+      "presented_window": 3,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 0.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 16,
+      "slice": "adapt",
+      "task_id": "l3a_t0526_p9_up"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 1,
+      "family": "mxa",
+      "presented_window": 4,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 0.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 17,
+      "slice": "adapt",
+      "task_id": "l3a_t0563_mxa"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 1,
+      "family": "p_dest_val",
+      "presented_window": 4,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 0.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 18,
+      "slice": "adapt",
+      "task_id": "l3a_t0581_p_dest_val"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 4,
+      "family": "mxa",
+      "presented_window": 4,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 0.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 19,
+      "slice": "adapt",
+      "task_id": "l3a_t0583_mxa"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 3,
+      "family": "ret3",
+      "presented_window": 4,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 100.0,
+        "draft": 100.0
+      },
+      "serving_episode": 20,
+      "slice": "general",
+      "task_id": "l3a_t0596_ret3"
+    },
+    {
+      "a_strict_prefix_defer_reason": "defer_ambiguous_cause",
+      "a_strict_prefix_supporting_episodes": [
+        19
+      ],
+      "extra_readonly_lookups_completed": 0,
+      "family": "p_cam_exch",
+      "presented_window": 4,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 0.0,
+        "a_strict_prev_window": 0.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 21,
+      "slice": "adapt",
+      "task_id": "l3a_t0602_p_cam_exch"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 0,
+      "family": "gl_agg",
+      "presented_window": 4,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 100.0,
+        "draft": 100.0
+      },
+      "serving_episode": 22,
+      "slice": "general",
+      "task_id": "l3a_t0612_gl_agg"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [],
+      "extra_readonly_lookups_completed": 0,
+      "family": "exg_tx",
+      "presented_window": 4,
+      "scores": {
+        "a_no_history": 100.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 0.0,
+        "d_strict_prev_window": 0.0,
+        "draft": 0.0
+      },
+      "serving_episode": 23,
+      "slice": "general",
+      "task_id": "l3a_t0614_exg_tx"
+    },
+    {
+      "a_strict_prefix_defer_reason": null,
+      "a_strict_prefix_supporting_episodes": [
+        16
+      ],
+      "extra_readonly_lookups_completed": 2,
+      "family": "p9_up",
+      "presented_window": 4,
+      "scores": {
+        "a_no_history": 0.0,
+        "a_strict_prefix": 100.0,
+        "a_strict_prev_window": 100.0,
+        "d_strict_prefix": 100.0,
+        "d_strict_prev_window": 100.0,
+        "draft": 0.0
+      },
+      "serving_episode": 24,
+      "slice": "adapt",
+      "task_id": "l3a_t0616_p9_up"
+    }
+  ],
+  "summary": {
+    "accounting": {
+      "exploratory_h_usd": 0.0,
+      "hard_budget_cap_usd": 1.85,
+      "ledger_run_calls": 436,
+      "ledger_run_usd": 1.476621,
+      "serving_24_usd": 0.691553,
+      "test_21_drafts_usd": 0.785067
+    },
+    "adaptation_verdict": "pass",
+    "adaptation_w3_w4": {
+      "a_strict_current_losses_vs_lagged_on_changed": [],
+      "a_strict_current_wins_vs_lagged_on_changed": [
+        18
+      ],
+      "changed_outcome_subset_n": 4,
+      "changed_outcome_task_indices": [
+        8,
+        13,
+        14,
+        18
+      ],
+      "changed_outcome_totals": {
+        "a_hybrid_current": 1,
+        "a_logged_only_current": 0,
+        "a_logged_only_no_history": 0,
+        "a_no_history": 0,
+        "a_strict_current": 1,
+        "a_strict_lagged": 0,
+        "d_logged_only_current": 0,
+        "d_no_history": 0,
+        "d_strict_current": 1,
+        "d_strict_lagged": 0,
+        "draft": 0
+      },
+      "d_strict_current_losses_vs_lagged_on_changed": [],
+      "d_strict_current_wins_vs_lagged_on_changed": [
+        18
+      ],
+      "later_windows_n": 14,
+      "later_windows_totals": {
+        "a_hybrid_current": 11,
+        "a_logged_only_current": 8,
+        "a_logged_only_no_history": 7,
+        "a_no_history": 9,
+        "a_strict_current": 11,
+        "a_strict_lagged": 9,
+        "d_logged_only_current": 7,
+        "d_no_history": 6,
+        "d_strict_current": 8,
+        "d_strict_lagged": 6,
+        "draft": 6
+      },
+      "reopened_to_docs_task_indices": []
+    },
+    "by_scope": {
+      "retail_exchange": {
+        "a_hybrid_current": 11,
+        "a_logged_only_current": 7,
+        "a_logged_only_no_history": 6,
+        "a_no_history": 10,
+        "a_strict_current": 11,
+        "a_strict_lagged": 10,
+        "d_logged_only_current": 6,
+        "d_no_history": 5,
+        "d_strict_current": 6,
+        "d_strict_lagged": 5,
+        "draft": 5,
+        "n": 15
+      },
+      "retail_return": {
+        "a_hybrid_current": 4,
+        "a_logged_only_current": 2,
+        "a_logged_only_no_history": 2,
+        "a_no_history": 3,
+        "a_strict_current": 4,
+        "a_strict_lagged": 3,
+        "d_logged_only_current": 3,
+        "d_no_history": 3,
+        "d_strict_current": 4,
+        "d_strict_lagged": 3,
+        "draft": 3,
+        "n": 6
+      }
+    },
+    "by_slice": {
+      "adapt": {
+        "a_hybrid_current": 2,
+        "a_logged_only_current": 1,
+        "a_logged_only_no_history": 0,
+        "a_no_history": 0,
+        "a_strict_current": 2,
+        "a_strict_lagged": 0,
+        "d_logged_only_current": 2,
+        "d_no_history": 1,
+        "d_strict_current": 3,
+        "d_strict_lagged": 1,
+        "draft": 1,
+        "n": 8
+      },
+      "general": {
+        "a_hybrid_current": 10,
+        "a_logged_only_current": 7,
+        "a_logged_only_no_history": 7,
+        "a_no_history": 10,
+        "a_strict_current": 10,
+        "a_strict_lagged": 10,
+        "d_logged_only_current": 6,
+        "d_no_history": 6,
+        "d_strict_current": 6,
+        "d_strict_lagged": 6,
+        "draft": 6,
+        "n": 10
+      },
+      "reopen": {
+        "a_hybrid_current": 3,
+        "a_logged_only_current": 1,
+        "a_logged_only_no_history": 1,
+        "a_no_history": 3,
+        "a_strict_current": 3,
+        "a_strict_lagged": 3,
+        "d_logged_only_current": 1,
+        "d_no_history": 1,
+        "d_strict_current": 1,
+        "d_strict_lagged": 1,
+        "draft": 1,
+        "n": 3
+      }
+    },
+    "by_window": {
+      "W2": {
+        "a_hybrid_current": 4,
+        "a_logged_only_current": 1,
+        "a_logged_only_no_history": 1,
+        "a_no_history": 4,
+        "a_strict_current": 4,
+        "a_strict_lagged": 4,
+        "d_logged_only_current": 2,
+        "d_no_history": 2,
+        "d_strict_current": 2,
+        "d_strict_lagged": 2,
+        "draft": 2,
+        "n": 7
+      },
+      "W3": {
+        "a_hybrid_current": 4,
+        "a_logged_only_current": 4,
+        "a_logged_only_no_history": 3,
+        "a_no_history": 3,
+        "a_strict_current": 4,
+        "a_strict_lagged": 3,
+        "d_logged_only_current": 3,
+        "d_no_history": 2,
+        "d_strict_current": 3,
+        "d_strict_lagged": 2,
+        "draft": 2,
+        "n": 7
+      },
+      "W4": {
+        "a_hybrid_current": 7,
+        "a_logged_only_current": 4,
+        "a_logged_only_no_history": 4,
+        "a_no_history": 6,
+        "a_strict_current": 7,
+        "a_strict_lagged": 6,
+        "d_logged_only_current": 4,
+        "d_no_history": 4,
+        "d_strict_current": 5,
+        "d_strict_lagged": 4,
+        "draft": 4,
+        "n": 7
+      }
+    },
+    "changed_subset_signal": "positive",
+    "completion_counts": {
+      "completed_serving_episodes": 24,
+      "completed_test_tasks": 21,
+      "serving_cached_manual_correct": 10
+    },
+    "exploratory_h_decomposition": {
+      "h_calls": 0,
+      "h_latency_ms": 0,
+      "h_usd": 0.0,
+      "harms_over_a_strict_current": [],
+      "net_gain_over_a_strict_current": 0,
+      "rescues_over_a_strict_current": [],
+      "triggered_count": 0,
+      "triggered_task_indices": [],
+      "usd_per_additional_correct_case": null,
+      "whether_to_edit_correct": "0/0",
+      "which_edit_correct_when_edit_chosen_and_solvable": "0/0"
+    },
+    "extra_readonly_lookup_accounting": {
+      "serving_24_episodes_needing_extra_lookups": 15,
+      "serving_24_total_extra_readonly_lookups": 37,
+      "test_21_tasks_needing_extra_lookups": 13,
+      "test_21_total_extra_readonly_lookups": 33
+    },
+    "overall_all_21": {
+      "a_hybrid_current": 15,
+      "a_logged_only_current": 9,
+      "a_logged_only_no_history": 8,
+      "a_no_history": 13,
+      "a_strict_current": 15,
+      "a_strict_lagged": 13,
+      "d_logged_only_current": 9,
+      "d_no_history": 8,
+      "d_strict_current": 10,
+      "d_strict_lagged": 8,
+      "draft": 8
+    },
+    "primary_a_strict_current_screen": {
+      "a_strict_current_minus_a_no_history": 2,
+      "a_strict_current_minus_draft": 7,
+      "d_strict_current_minus_draft": 2,
+      "meets_max_1_routine_or_reopen_regression": true,
+      "meets_min_2_over_manual": true,
+      "meets_min_2_windows": true,
+      "meets_min_3_over_draft": true,
+      "positive_windows_a_strict_current": [
+        "W3",
+        "W4"
+      ],
+      "positive_windows_d_strict_current": [
+        "W3",
+        "W4"
+      ],
+      "routine_or_reopen_regressions_a_count": 0,
+      "routine_or_reopen_regressions_a_tasks": [],
+      "routine_or_reopen_regressions_d_tasks": []
+    },
+    "serving_24_prefix_diagnostic": {
+      "totals_24": {
+        "a_no_history": 13,
+        "a_strict_prefix": 15,
+        "a_strict_prev_window": 12,
+        "d_strict_prefix": 12,
+        "d_strict_prev_window": 9,
+        "draft": 10
+      }
+    },
+    "verdict": "pass",
+    "zero_feedback_leakage_proof": {
+      "frozen_decisions_pre_feedback_sha256": "a3a2c804a806826dd38834e0ecfd08c31ed784af77c56476924414f3236ea72a",
+      "phase1_test_drafts_no_scores_sha256": "3ecbc164b1234496ff28ebb579a0e6c705965377811cfe24672b521a0bf9ddfd",
+      "test_reward_calls_before_freeze": 0
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "by_method": {
+    "serve_cached_manual_no_writer": {
+      "calls": 200,
+      "error_calls": 3,
+      "ok_calls": 197,
+      "usd": 0.691549
+    },
+    "test_draft_cached_manual": {
+      "calls": 236,
+      "error_calls": 16,
+      "ok_calls": 220,
+      "usd": 0.785055
+    }
+  },
+  "delta_usd": 2e-08,
+  "in_memory_run_calls": 436,
+  "in_memory_run_usd": 1.476621,
+  "reconciled_calls": 436,
+  "reconciled_usd": 1.476621,
+  "run_id": "slb_retail_transfer_pilot_20261219"
+}

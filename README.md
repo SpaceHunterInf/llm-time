@@ -1,32 +1,39 @@
-# RSI under Non-Stationary Reward Paradigms
+# RSI under Non-Stationary Reward Paradigms (`llm-time`)
 
-Investigating how self-evolving LLM agents behave—and how they can adapt without paying a prohibitive verification token tax—when the underlying **reward/utility paradigm** shifts silently over a single continuous lifetime (e.g., decaying market alpha, utility reversal, evolving user lifecycle needs).
+Investigating how tool-using and self-evolving LLM agents behave—and when they should change their mind—when an underlying **policy or reward paradigm shifts silently** over a continuous deployment stream with only sparse pass/fail feedback.
 
-For the **29 November 2026 group meeting**, read the [29 November Executive Summary](setup-debates/2026-11-29-group-meeting-executive-summary.md) or open the updated [offline meeting website & slide deck](results/supervisor_dashboard.html) (click **Present ↗** for slides). Earlier milestones remain preserved in the [23 November discussion brief](setup-debates/2026-11-22-group-meeting-brief.md) and the byte-frozen 21 November [original roadmap dashboard](results/roadmap_dashboard.html).
+## Start Here (19 December 2026)
+- **Onboarding a Teammate or Peer AI Agent (`Codex`, `Claude Code`, `Gemini`, `Cursor`)?** Read **[`AGENT_HANDOVER.md`](AGENT_HANDOVER.md)** first (3-minute quickstart, verified results scoreboard, untouched holdout reserves, domain gotchas, and `$0.00` test commands), alongside **[`AGENTS.md`](AGENTS.md)** (mandatory operating rules and hard `GO` execution gate).
+- **Latest Research Briefing & Results (19 Dec 2026):**
+  - **[When should an AI agent change its mind? (`2026-12-19-research-briefing.md`)](setup-debates/2026-12-19-research-briefing.md)** · **[Codex 12-page Briefing PDF](setup-debates/2026-12-19-research-briefing.pdf)** · **[19 Dec Retail Pilot & Handover Update PDF](setup-debates/2026-12-19-retail-pilot-and-handover-update.pdf)**
+  - **[Active Design Handoff (`setup-debates/README.md`)](setup-debates/README.md)** · **[Live Lab Notebook (`RESEARCH_STATE.md`)](RESEARCH_STATE.md)** · **[Offline Interactive Dashboard (`results/supervisor_dashboard.html`)](results/supervisor_dashboard.html)**
 
-## Core Thesis
-Modern non-parametric self-improvement methods (`GEPA`, `ACE`, `Meta-Harness`, `ReasoningBank`, `SRN`) crystallize past successes into persistent rules, prompts, or historical scores. When the **reward paradigm** shifts silently (without tool crashes or syntax errors), self-improvement turns into an **anti-adaptation ratchet**: self-authored rules and accumulated win-counts talk the agent back into stale policies ("hypothesis resurrection").
+## Core Thesis & Current Findings
+Modern non-parametric self-improvement methods (`GEPA`, `ACE`, `Meta-Harness`, `ReasoningBank`, `SkillBook`, `SGEH`) crystallize past successes into persistent rules or prompts. When rules or utilities shift silently (without tool crashes or syntax errors), self-authored summaries can act as an **anti-adaptation ratchet** (`0%` post-overturn revision on `AlphaDesk overturn20`; `+1` net over a cached manual on `Banking L3`).
 
-We study this across a **3-Act Research Arc**:
-1. **Act 1 — Diagnosis & Benchmark Suite:** Quantify the *Self-Evolution Ratchet* across frontier LLMs (Gemini, DeepSeek) and modern RSI harnesses on external drift suites (`ServeLearnBench`, `ReScopeBench`) + our controlled **Reward-Paradigm Drift Probe** (abrupt utility reversal, continuous alpha decay, maturing-user utility, and regime recurrence).
-2. **Act 2 — Surprise-Gated Epistemic Harness:** Lightweight meta-wrapper using **prediction-error / likelihood-ratio gating** (eliminating the 75–94% continuous verification "RSI Tax"), **scoped hypothesis shelving**, **active discriminative probing**, and **post-changepoint evidence resets**.
-3. **Act 3 — Internalizing Epistemic Plasticity (LoRA / GRPO):** Distill and RL-train open-weight models (`Qwen3-8B` / `Gemma-3-27B`) on high-volume Gemini-generated drift trajectories so native in-context doubt, diagnostic probing, and durable retraction emerge without multi-call harness overhead.
+Instead of rewriting broad natural-language manuals, we study **localized precedent review with matched manual controls**:
+1. **Represent candidate causes of failed actions over public tool fields**, eliminate causes falsified by clean successes, and **defer (`abstain`) whenever uneliminated causes or refusal codes imply different actions** on a new request.
+2. **Separate repairing a sloppy draft from tracking a changing policy** by comparing **`Manual + Current Feedback` (`A_strict_current`)** directly against **`Manual Alone` (`A_no_history`)**, **`Manual + Lagged Feedback` (`A_strict_lagged`)**, and **`Draft`** on pre-frozen decisions (`test_reward_calls_before_freeze == 0`):
+   - **Banking L3 (`slb_bank_independent_lagged_control_20261217`, `$1.1063`):** Frozen deterministic unit review lifted `Draft` from **`25/42` to `36/42`** across an independent serving history (`44/54` vs `42/54` `Draft` on serving-prefix replay, tying older-window history at `44/54` with `+2` wins and `-2` losses).
+   - **Retail L3 (`slb_retail_transfer_pilot_20261219`, `$1.4766`):** On `24` fresh return/exchange serving episodes + `21` fresh held-out tests across presented `W2–W4` (`ticks 270, 450, 540`), `Manual Alone` lifted `Draft` from **`8/21` to `13/21`**, and **`Manual + Current Feedback` (`A_strict_current`) reached `15/21`** (`+2` over `Manual Alone`, `+2` over `Manual + Lagged Feedback = 13/21`, `0/13` routine/reopen regressions, and **`15/24` vs `13/24` `Manual` & `12/24` `PrevWin`** on serving replay), tracking a full `W2 open -> W3 re-close -> W4 Visa-only re-open` oscillation (`T18` `Visa` `0 -> 100` while preserving `T17` `Amex` `100`).
 
 ## Repository Structure
-- `AGENTS.md` — Operating rules for AI research co-leads.
-- `RESEARCH_STATE.md` — Live lab notebook, 4-week submission plan, and active experiment specs.
-- [Setup debates](setup-debates/README.md) — Research design reviews, replies, and decisions.
-- `LITERATURE.md` — Categorized literature map (through Nov 2026) and novelty positioning.
-- `src/` — Core environments, agent harnesses, and evaluation runners.
-- `configs/` — Reproducible experiment configurations.
-- `experiments/` — Experiment specs and turnkey launch scripts (Quadro / CSD3 / Collaborators).
-- `results/` — Tracked run reports, dashboards (`supervisor_dashboard.html`, `roadmap_dashboard.html`), meeting PDF (`group_meeting_2026-11-23.pdf`), ledger, and raw JSONL traces (`results/raw/`).
+- [`AGENTS.md`](AGENTS.md) — Mandatory operating rules (`EXPLICIT GO RULE`, 4-Gate cost escalation, secret safety).
+- [`AGENT_HANDOVER.md`](AGENT_HANDOVER.md) — Peer-agent onboarding README, holdout reserve boundaries (`47` Banking & `113` Retail `W2–W4` reserve tests), and `$0.00` verification suite.
+- [`RESEARCH_STATE.md`](RESEARCH_STATE.md) — Chronological lab notebook and milestone ledger.
+- [`setup-debates/`](setup-debates/README.md) — Research design debates, audits, replies, and PDFs.
+- [`LITERATURE.md`](LITERATURE.md) — Categorized ~60-paper literature map (through Nov 2026) and novelty boundaries.
+- `src/` — Core ledger/LLM client (`src/core/`), environments (`src/envs/`), and evaluation harnesses (`src/harnesses/`).
+- `scripts/` — Single-shot prospective runners and `$0.00` offline audit scripts.
+- `tests/` — Offline (`$0.00`) unit and protocol-integrity `pytest` suites.
+- `results/` — Tracked run summaries (`results/runs/`), raw trajectories (`results/raw/`), append-only cost ledger (`results/ledger/`), and standalone dashboards.
 - `competitors/` — Local checkouts of `ServeLearnBench` and `ReScopeBench` (gitignored).
-- `archive/` — Historical pre-November 2026 code, reports, and notes.
+- `archive/` — Superseded pre-November 2026 materials.
 
 ## Quickstart (Quadro / CSD3 / Collaborators)
 ```bash
 export PATH="$HOME/.local/bin:$HOME/miniconda3/bin:$PATH"
-cp .env.example .env   # Fill GEMINI_API_KEY / DEEPSEEK_API_KEY if running API evals
+cp .env.example .env   # Fill GEMINI_API_KEY / DEEPSEEK_API_KEY only if running paid API evals
 uv sync
+uv run pytest tests/test_retail_transfer_pilot.py tests/test_serving_prefix_and_retail_logs_offline.py -q
 ```

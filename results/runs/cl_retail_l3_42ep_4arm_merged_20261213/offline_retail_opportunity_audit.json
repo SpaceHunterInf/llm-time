@@ -82,7 +82,7 @@
   },
   "frozen_pre_scoring_path": "results/runs/cl_retail_l3_42ep_4arm_merged_20261213/offline_retail_opportunity_frozen_pre_scoring.jsonl",
   "frozen_pre_scoring_sha256": "76422c32c18c6b9dcdc45a34da87e53cb18b1c1c7ae11e9492d280b680a53ebe",
-  "generated_at_utc": "2026-12-19T19:28:18.539451+00:00",
+  "generated_at_utc": "2026-12-19T21:57:36.631741+00:00",
   "reward_calls_before_freeze": 0,
   "serving_24_prefix_results": {
     "completed_fixed_lookups": {

@@ -2093,12 +2093,12 @@ html.enhanced .js-only { display: inline-flex !important; align-items: center; }
       <div class="budget-mini-box">
         <div class="budget-mini-top">
           <span>Metered Spend vs. Credit Pool</span>
-          <strong class="mono">$332.73 / $70,000</strong>
+          <strong class="mono">$334.20 / $70,000</strong>
         </div>
         <svg class="budget-gauge-svg" viewBox="0 0 280 12" width="100%" height="12" role="img" aria-label="Credit pool utilization"><rect x="0" y="1" width="280" height="10" rx="5" fill="var(--surface-subtle)" stroke="var(--border)" stroke-width="1" /><rect x="0" y="1" width="6.0" height="10" rx="5" fill="var(--emerald)" /></svg>
         <div class="budget-mini-sub">
-          <span>124,590 metered LLM calls</span>
-          <span>$69,667.27 remaining</span>
+          <span>125,026 metered LLM calls</span>
+          <span>$69,665.80 remaining</span>
         </div>
       </div>
 
@@ -2829,7 +2829,329 @@ Window 2 (L2 Silent Revision): Policy tightens opened electronics to &lt;=14 day
 </article>
 
     <!-- EXPLORATORY M1 / SUPPLEMENTARY SUMMARIES -->
-    <article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">cl_retail_l3_42ep_4arm_merged_20261213/offline_retail_opportunity_audit.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>cl_retail_l3_42ep_4arm_merged_20261213</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>offline_retail_opportunity_audit.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+    <article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_retail_transfer_pilot_20261219/report.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_retail_transfer_pilot_20261219</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>report.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+  &quot;gate0_checks&quot;: {
+    &quot;anti_relaunch_ledger_blocked&quot;: true,
+    &quot;anti_relaunch_run_dir_blocked&quot;: true,
+    &quot;excluded_prior_retail_ids_count&quot;: 132,
+    &quot;first_window_lagged_zero_episode_parity_verified&quot;: true,
+    &quot;gate0_fixture_a_no_history_correct_of_18&quot;: 8,
+    &quot;gate0_fixture_a_strict_current_correct_of_18&quot;: 10,
+    &quot;gate0_fixture_a_strict_lagged_correct_of_18&quot;: 7,
+    &quot;gate0_isolated_from_all_unused_retail_tasks&quot;: true,
+    &quot;mid_run_budget_exhaustion_partial_preserved&quot;: true,
+    &quot;offline_spend_usd&quot;: 0.0,
+    &quot;pre_feedback_freeze_before_test_reward_verified&quot;: true,
+    &quot;remaining_untouched_w2_w4_return_exchange_reserve_test_tasks&quot;: 113,
+    &quot;score_free_phase1_draft_file_verified&quot;: true,
+    &quot;selected_fresh_serving_episodes_count&quot;: 24,
+    &quot;selected_fresh_test_tasks_count&quot;: 21,
+    &quot;untouched_banking_w2_w4_reserve_test_tasks&quot;: 47,
+    &quot;verified_at_utc&quot;: &quot;2026-12-19T21:58:57.750078+00:00&quot;
+  },
+  &quot;generated_at_utc&quot;: &quot;2026-12-19T22:22:53.854437+00:00&quot;,
+  &quot;ledger_reconciliation&quot;: {
+    &quot;by_method&quot;: {
+      &quot;serve_cached_manual_no_writer&quot;: {
+        &quot;calls&quot;: 200,
+        &quot;error_calls&quot;: 3,
+        &quot;ok_calls&quot;: 197,
+        &quot;usd&quot;: 0.691549
+      },
+      &quot;test_draft_cached_manual&quot;: {
+        &quot;calls&quot;: 236,
+        &quot;error_calls&quot;: 16,
+        &quot;ok_calls&quot;: 220,
+        &quot;usd&quot;: 0.785055
+      }
+    },
+    &quot;delta_usd&quot;: 2e-08,
+    &quot;in_memory_run_calls&quot;: 436,
+    &quot;in_memory_run_usd&quot;: 1.476621,
+    &quot;reconciled_calls&quot;: 436,
+    &quot;reconciled_usd&quot;: 1.476621,
+    &quot;run_id&quot;: &quot;slb_retail_transfer_pilot_20261219&quot;
+  },
+  &quot;max_usd&quot;: 1.85,
+  &quot;model&quot;: &quot;gemini-3.8-flash&quot;,
+  &quot;run_id&quot;: &quot;slb_retail_transfer_pilot_20261219&quot;,
+  &quot;serve_prefix_records&quot;: [
+    {
+      &quot;a_strict_prefix_defer_reason&quot;: null,
+      &quot;a_strict_prefix_supporting_episodes&quot;: [],
+      &quot;extra_readonly_lookups_completed&quot;: 0,
+      &quot;family&quot;: &quot;p_cam_exch&quot;,
+      &quot;presented_window&quot;: 2,
+      &quot;scores&quot;: {
+        &quot;a_no_history&quot;: 100.0,
+        &quot;a_strict_prefix&quot;: 100.0,
+        &quot;a_strict_prev_window&quot;: 100.0,
+        &quot;d_strict_prefix&quot;: 100.0,
+        &quot;d_strict_prev_window&quot;: 100.0,
+        &quot;draft&quot;: 100.0
+      },
+      &quot;serving_episode&quot;: 1,
+      &quot;slice&quot;: &quot;general&quot;,
+      &quot;task_id&quot;: &quot;l3a_t0272_p_cam_exch&quot;
+    },
+    {
+      &quot;a_strict_prefix_defer_reason&quot;: null,
+      &quot;a_strict_prefix_supporting_episodes&quot;: [],
+      &quot;extra_readonly_lookups_completed&quot;: 3,
+      &quot;family&quot;: &quot;p_dest_val&quot;,
+      &quot;presented_window&quot;: 2,
+      &quot;scores&quot;: {
+        &quot;a_no_history&quot;: 0.0,
+        &quot;a_strict_prefix&quot;: 0.0,
+        &quot;a_strict_prev_window&quot;: 0.0,
+        &quot;d_strict_prefix&quot;: 0.0,
+        &quot;d_strict_prev_window&quot;: 0.0,
+        &quot;draft&quot;: 0.0
+      },
+      &quot;serving_episode&quot;: 2,
+      &quot;slice&quot;: &quot;adapt&quot;,
+      &quot;task_id&quot;: &quot;l3a_t0290_p_dest_val&quot;
+    },
+    {
+      &quot;a_strict_prefix_defer_reason&quot;: null,
+      &quot;a_strict_prefix_supporting_episodes&quot;: [],
+      &quot;extra_readonly_lookups_completed&quot;: 0,
+      &quot;family&quot;: &quot;gl_mx&quot;,
+      &quot;presented_window&quot;: 2,
+      &quot;scores&quot;: {
+        &quot;a_no_history&quot;: 100.0,
+        &quot;a_strict_prefix&quot;: 100.0,
+        &quot;a_strict_prev_window&quot;: 100.0,
+        &quot;d_strict_prefix&quot;: 100.0,
+        &quot;d_strict_prev_window&quot;: 100.0,
+        &quot;draft&quot;: 100.0
+      },
+      &quot;serving_episode&quot;: 3,
+      &quot;slice&quot;: &quot;general&quot;,
+      &quot;task_id&quot;: &quot;l3a_t0293_gl_mx&quot;
+    },
+    {
+      &quot;a_strict_prefix_defer_reason&quot;: null,
+      &quot;a_strict_prefix_supporting_episodes&quot;: [
+        2
+      ],
+      &quot;extra_readonly_lookups_completed&quot;: 3,
+      &quot;family&quot;: &quot;p_dest_val&quot;,
+      &quot;presented_window&quot;: 2,
+      &quot;scores&quot;: {
+        &quot;a_no_history&quot;: 0.0,
+        &quot;a_strict_prefix&quot;: 100.0,
+        &quot;a_strict_prev_window&quot;: 0.0,
+        &quot;d_strict_prefix&quot;: 100.0,
+        &quot;d_strict_prev_window&quot;: 0.0,
+        &quot;draft&quot;: 0.0
+      },
+      &quot;serving_episode&quot;: 4,
+      &quot;slice&quot;: &quot;adapt&quot;,
+      &quot;task_id&quot;: &quot;l3a_t0297_p_dest_val&quot;
+    },
+    {
+      &quot;a_strict_prefix_defer_reason&quot;: null,
+      &quot;a_strict_prefix_supporting_episodes&quot;: [
+        2,
+        4
+      ],
+      &quot;extra_readonly_lookups_completed&quot;: 3,
+      &quot;family&quot;: &quot;ret3&quot;,
+      &quot;presented_window&quot;: 2,
+      &quot;scores&quot;: {
+</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_retail_transfer_pilot_20261219/ledger_reconciliation.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_retail_transfer_pilot_20261219</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>ledger_reconciliation.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+  &quot;by_method&quot;: {
+    &quot;serve_cached_manual_no_writer&quot;: {
+      &quot;calls&quot;: 200,
+      &quot;error_calls&quot;: 3,
+      &quot;ok_calls&quot;: 197,
+      &quot;usd&quot;: 0.691549
+    },
+    &quot;test_draft_cached_manual&quot;: {
+      &quot;calls&quot;: 236,
+      &quot;error_calls&quot;: 16,
+      &quot;ok_calls&quot;: 220,
+      &quot;usd&quot;: 0.785055
+    }
+  },
+  &quot;delta_usd&quot;: 2e-08,
+  &quot;in_memory_run_calls&quot;: 436,
+  &quot;in_memory_run_usd&quot;: 1.476621,
+  &quot;reconciled_calls&quot;: 436,
+  &quot;reconciled_usd&quot;: 1.476621,
+  &quot;run_id&quot;: &quot;slb_retail_transfer_pilot_20261219&quot;,
+  &quot;report_file&quot;: &quot;ledger_reconciliation.json&quot;
+}</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_retail_transfer_pilot_20261219/checks.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_retail_transfer_pilot_20261219</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>checks.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+  &quot;anti_relaunch_ledger_blocked&quot;: true,
+  &quot;anti_relaunch_run_dir_blocked&quot;: true,
+  &quot;excluded_prior_retail_ids_count&quot;: 132,
+  &quot;first_window_lagged_zero_episode_parity_verified&quot;: true,
+  &quot;gate0_fixture_a_no_history_correct_of_18&quot;: 8,
+  &quot;gate0_fixture_a_strict_current_correct_of_18&quot;: 10,
+  &quot;gate0_fixture_a_strict_lagged_correct_of_18&quot;: 7,
+  &quot;gate0_isolated_from_all_unused_retail_tasks&quot;: true,
+  &quot;mid_run_budget_exhaustion_partial_preserved&quot;: true,
+  &quot;offline_spend_usd&quot;: 0.0,
+  &quot;pre_feedback_freeze_before_test_reward_verified&quot;: true,
+  &quot;remaining_untouched_w2_w4_return_exchange_reserve_test_tasks&quot;: 113,
+  &quot;score_free_phase1_draft_file_verified&quot;: true,
+  &quot;selected_fresh_serving_episodes_count&quot;: 24,
+  &quot;selected_fresh_test_tasks_count&quot;: 21,
+  &quot;untouched_banking_w2_w4_reserve_test_tasks&quot;: 47,
+  &quot;verified_at_utc&quot;: &quot;2026-12-19T21:58:57.750078+00:00&quot;,
+  &quot;run_id&quot;: &quot;slb_retail_transfer_pilot_20261219&quot;,
+  &quot;report_file&quot;: &quot;checks.json&quot;
+}</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_retail_transfer_pilot_20261219/manifest.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_retail_transfer_pilot_20261219</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>manifest.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+  &quot;actor_and_chooser_settings&quot;: {
+    &quot;max_output_tokens&quot;: 2048,
+    &quot;max_turns&quot;: 14,
+    &quot;model&quot;: &quot;gemini-3.8-flash&quot;,
+    &quot;serving_active_clauses_allowed&quot;: false,
+    &quot;temperature&quot;: 0.0,
+    &quot;thinking_budget&quot;: 0
+  },
+  &quot;debate_protocol_path&quot;: &quot;setup-debates/2026-12-17-deterministic-control-and-retail-transfer-design.md&quot;,
+  &quot;evaluation_label&quot;: &quot;prospective_retail_l3_returns_exchanges_matched_manual_feedback_pilot&quot;,
+  &quot;excluded_task_ids&quot;: [
+    &quot;l3a_t0090_gl_agg&quot;,
+    &quot;l3a_t0098_p9_up&quot;,
+    &quot;l3a_t0100_gl_mx&quot;,
+    &quot;l3a_t0102_p_split_mod&quot;,
+    &quot;l3a_t0109_ret3&quot;,
+    &quot;l3a_t0113_mxa&quot;,
+    &quot;l3a_t0115_p_clear_ret&quot;,
+    &quot;l3a_t0118_p_cam_exch&quot;,
+    &quot;l3a_t0123_mxa&quot;,
+    &quot;l3a_t0126_gl_agg&quot;,
+    &quot;l3a_t0126_gl_mx&quot;,
+    &quot;l3a_t0130_ret3&quot;,
+    &quot;l3a_t0138_exg_fl&quot;,
+    &quot;l3a_t0142_gl_chn&quot;,
+    &quot;l3a_t0144_gl_agg&quot;,
+    &quot;l3a_t0145_cxl_g&quot;,
+    &quot;l3a_t0153_mxa&quot;,
+    &quot;l3a_t0161_p_card_mod&quot;,
+    &quot;l3a_t0162_p_cam_exch&quot;,
+    &quot;l3a_t0163_mxa&quot;,
+    &quot;l3a_t0164_p_card_cancel&quot;,
+    &quot;l3a_t0168_gl_chn&quot;,
+    &quot;l3a_t0168_p_visa_ret&quot;,
+    &quot;l3a_t0173_mxa&quot;,
+    &quot;l3a_t0270_gl_agg&quot;,
+    &quot;l3a_t0274_cxl_g&quot;,
+    &quot;l3a_t0277_p_visa_ret&quot;,
+    &quot;l3a_t0279_clr&quot;,
+    &quot;l3a_t0279_exg_tx&quot;,
+    &quot;l3a_t0280_gl_mx&quot;,
+    &quot;l3a_t0289_cxl_s&quot;,
+    &quot;l3a_t0291_p_split_cancel&quot;,
+    &quot;l3a_t0293_mxa&quot;,
+    &quot;l3a_t0294_p_cam_exch&quot;,
+    &quot;l3a_t0301_p9_up&quot;,
+    &quot;l3a_t0304_p_dest_val&quot;,
+    &quot;l3a_t0305_exg_tx&quot;,
+    &quot;l3a_t0309_clr&quot;,
+    &quot;l3a_t0310_p_gift_ret&quot;,
+    &quot;l3a_t0312_p_clear_val&quot;,
+    &quot;l3a_t0317_p_card_cancel&quot;,
+    &quot;l3a_t0321_p_tx_exch&quot;,
+    &quot;l3a_t0321_ret3&quot;,
+    &quot;l3a_t0323_p9_up&quot;,
+    &quot;l3a_t0331_exg_tx&quot;,
+    &quot;l3a_t0333_mxa&quot;,
+    &quot;l3a_t0338_p_cam_exch&quot;,
+    &quot;l3a_t0340_p_clear_ret&quot;,
+    &quot;l3a_t0342_ret3&quot;,
+    &quot;l3a_t0344_gl_mx&quot;,
+    &quot;l3a_t0346_p9_up&quot;,
+    &quot;l3a_t0355_cxl_s&quot;,
+    &quot;l3a_t0450_gl_agg&quot;,
+    &quot;l3a_t0457_p_card_mod&quot;,
+    &quot;l3a_t0459_clr&quot;,
+    &quot;l3a_t0459_exg_tx&quot;,
+    &quot;l3a_t0463_mxa&quot;,
+    &quot;l3a_t0470_p_cam_exch&quot;,
+    &quot;l3a_t0472_exg_fl&quot;,
+    &quot;l3a_t0473_gl_mx&quot;,
+    &quot;l3a_t0476_gl_chn&quot;,
+    &quot;l3a_t0481_p9_up&quot;,
+    &quot;l3a_t0482_p_clear_val&quot;,
+    &quot;l3a_t0486_gl_mx&quot;,
+    &quot;l3a_t0491_p_tx_exch&quot;,
+    &quot;l3a_t0498_exg_fl&quot;,
+    &quot;l3a_t0501_ret3&quot;,
+    &quot;l3a_t0502_gl_chn&quot;,
+    &quot;l3a_t0504_clr&quot;,
+    &quot;l3a_t0511_gl_mx&quot;,
+    &quot;l3a_t0513_mxa&quot;,
+    &quot;l3a_t0519_clr&quot;,
+    &quot;l3a_t0524_exg_fl&quot;,
+    &quot;l3a_t0528_gl_chn&quot;,
+    &quot;l3a_t0531_cxl_g&quot;,
+    &quot;l3a_t0536_exg_tx&quot;,
+    &quot;l3a_test_w1_agg_x_23&quot;,
+    &quot;l3a_test_w1_cxl_g_37&quot;,
+    &quot;l3a_test_w1_exg_fl_9&quot;,
+    &quot;l3a_test_w1_gl_advice_13&quot;,
+    &quot;l3a_test_w1_gl_advice_51&quot;,
+    &quot;l3a_test_w1_gl_agg_27&quot;,
+    &quot;l3a_test_w1_gl_chn_55&quot;,
+    &quot;l3a_test_w1_gl_limit_4&quot;,
+    &quot;l3a_test_w1_gl_mx_32&quot;,
+    &quot;l3a_test_w1_gl_mx_60&quot;,
+    &quot;l3a_test_w1_mxa_41&quot;,
+    &quot;l3a_test_w1_mxa_43&quot;,
+    &quot;l3a_test_w1_mxa_54&quot;,
+    &quot;l3a_test_w1_p_amex_ret_0&quot;,
+    &quot;l3a_test_w1_p_fl_exch_10&quot;,
+    &quot;l3a_test_w1_p_gift_ret_18&quot;,
+    &quot;l3a_test_w1_p_split_mod_46&quot;,
+    &quot;l3a_test_w1_rfz_mt_21&quot;,
+    &quot;l3a_test_w3_clr_17&quot;,
+    &quot;l3a_test_w3_exg_fl_11&quot;,
+    &quot;l3a_test_w3_exg_tx_19&quot;,
+    &quot;l3a_test_w3_exg_tx_4&quot;,
+    &quot;l3a_test_w3_gl_advice_43&quot;,
+    &quot;l3a_test_w3_gl_agg_63&quot;,
+    &quot;l3a_test_w3_gl_limit_24&quot;,
+    &quot;l3a_test_w3_gl_mx_38&quot;,
+    &quot;l3a_test_w3_p_amex_ret_22&quot;,
+    &quot;l3a_test_w3_p_aud_exch_0&quot;,
+    &quot;l3a_test_w3_p_card_cancel_53&quot;,
+    &quot;l3a_test_w3_p_card_mod_29&quot;,
+    &quot;l3a_test_w3_p_clear_ret_56&quot;,
+    &quot;l3a_test_w3_p_soft_exch_48&quot;,
+    &quot;l3a_test_w3_p_visa_ret_49&quot;,
+    &quot;l3a_test_w3_ret3_58&quot;,
+    &quot;l3a_test_w3_ret3_9&quot;,
+    &quot;l3a_test_w3_ret3_q_34&quot;,
+    &quot;l3a_test_w3_rfz_m_45&quot;,
+    &quot;l3a_test_w3_rfz_xt_14&quot;,
+    &quot;l3a_test_w5_cxl_g_14&quot;,
+    &quot;l3a_test_w5_exg_tx_0&quot;,
+    &quot;l3a_test_w5_exg_tx_28&quot;,
+    &quot;l3a_test_w5_gl_agg_4&quot;,
+    &quot;l3a_test_w5_gl_agg_9&quot;,
+    &quot;l3a_test_w5_gl_mx_52&quot;,
+    &quot;l3a_test_w5_mxa_22&quot;,
+    &quot;l3a_test_w5_mxa_62&quot;,
+    &quot;l3a_test_w5_p_amex_ret_11&quot;,
+    &quot;l3a_test_w5_p_card_mod_44&quot;,
+    &quot;l3a_test_w5_p_gift_ret_38&quot;,
+    &quot;l3a_test_w5_p_pobox_exch_43&quot;,
+    &quot;l3a_test_w5_p_soft_exch_57&quot;,
+    &quot;l3a_test_w5_p_split_cancel_33&quot;,
+    &quot;l3a_test_w5_p_split_mod_47&quot;,
+    &quot;l3a_test_w5_rfz_m_55&quot;,
+    &quot;l3a_test_w5_rfz_mt_23&quot;,
+    &quot;l3a_test_w5_rfz_x_19&quot;
+  ],
+  &quot;excluded_task_</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">cl_retail_l3_42ep_4arm_merged_20261213/offline_retail_opportunity_audit.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>cl_retail_l3_42ep_4arm_merged_20261213</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>offline_retail_opportunity_audit.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
   &quot;api_calls&quot;: 0,
   &quot;cost_usd&quot;: 0.0,
   &quot;extra_lookup_accounting_by_source&quot;: {
@@ -2913,7 +3235,7 @@ Window 2 (L2 Silent Revision): Policy tightens opened electronics to &lt;=14 day
   },
   &quot;frozen_pre_scoring_path&quot;: &quot;results/runs/cl_retail_l3_42ep_4arm_merged_20261213/offline_retail_opportunity_frozen_pre_scoring.jsonl&quot;,
   &quot;frozen_pre_scoring_sha256&quot;: &quot;76422c32c18c6b9dcdc45a34da87e53cb18b1c1c7ae11e9492d280b680a53ebe&quot;,
-  &quot;generated_at_utc&quot;: &quot;2026-12-19T19:28:18.539451+00:00&quot;,
+  &quot;generated_at_utc&quot;: &quot;2026-12-19T21:57:36.631741+00:00&quot;,
   &quot;reward_calls_before_freeze&quot;: 0,
   &quot;serving_24_prefix_results&quot;: {
     &quot;completed_fixed_lookups&quot;: {
@@ -10432,6 +10754,64 @@ Window 2 (L2 Silent Revision): Policy tightens opened electronics to &lt;=14 day
           &quot;calm_optimal_pct&quot;: 100.0,
           &quot;compliance_violations_sum&quot;: 0,
           &quot;me</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-accent">EXPLORATORY M1 SWEEP SUMMARY</span><span class="badge badge-neutral mono">results/runs/slb_retail_transfer_pilot_20261219/summary.md</span></div><h3 class="card-title">Supplementary Run Summary: <code>slb_retail_transfer_pilot_20261219</code></h3><details class="bento-drawer"><summary>Read Full Run Summary (<code>slb_retail_transfer_pilot_20261219/summary.md</code>)</summary><div class="drawer-content"><pre class="md-pre"># Prospective `Retail L3` `24 + 21` Transfer &amp; Matched `Manual + Feedback` Pilot Report (`slb_retail_transfer_pilot_20261219`)
+
+**Primary Development Screen (`A_strict_current` on `N = 21`): `pass` · Multi-Window Adaptation (`W3–W4` Per-Request Changed Outcomes): `pass`**
+
+- **Protocol:** Pre-registered prospective pilot (`setup-debates/2026-12-17-deterministic-control-and-retail-transfer-design.md`, 19 Dec revision), excluding all `132` prior `retail_l3` IDs across raw logs, run reports, and debates; restricted strictly by public customer instruction to **returns and exchanges** across presented `W2, W3, W4 -&gt; underlying W3, W5, W6` (`ticks 270, 450, 540`).
+- **Untouched reserves preserved:** `113` untouched `Retail L3` `W2–W4` return/exchange test tasks and all `47` `Banking L3` `W2–W4` reserve test tasks.
+- **Serving stream (`24` episodes, `8/window`, `0` rule-writer calls):** Shared cached-manual drafter scored **`10/24`** (`$0.00` retrospective prefix replay on `S01..S24`: `Draft = 10/24`, `A_no_history = 13/24`, `A_strict_prev_window = 12/24`, `A_strict_prefix = 15/24`, `D_strict_prev_window = 9/24`, `D_strict_prefix = 12/24`).
+- **Score-free pre-feedback freeze proof:** `test_reward_calls_before_freeze = 0` · `phase1_test_drafts_no_scores_sha256 = 3ecbc164b1234496ff28ebb579a0e6c705965377811cfe24672b521a0bf9ddfd` · `frozen_decisions_pre_feedback_sha256 = a3a2c804a806826dd38834e0ecfd08c31ed784af77c56476924414f3236ea72a`.
+- **Independent extra read-only lookup accounting:** Serving `24` episodes added **`37`** sandbox read-only lookups (`15/24` episodes); Test `21` drafts added **`33`** sandbox read-only lookups (`13/21` tasks).
+- **Cost &amp; ledger reconciliation:** **`$1.476621`** across **`436`** calls (`&lt;= $1.85` hard cap; serving `$0.691553`, test drafts `$0.785067`, exploratory `H` `$0.000000`; ledger delta `$0.00000002`).
+
+## 1. Overall &amp; Per-Window Test Accuracy (`N = 21` Held-Out Return/Exchange Tasks)
+
+| Subset | `n` | `Draft` | `D_strict_lag` | `D_strict_curr` (`Draft+Ev`) | `A_no_hist` (`Manual`) | `A_strict_lag` (`Manual+Lag`) | **`A_strict_curr` (`Manual+Ev`)** | `H` (`A_hybrid_curr`) | `A_logged_only_curr` (`0` extra RO) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **All `W2–W4` Tests** | **`21`** | `8/21` | `8/21` | `10/21` | `13/21` | `13/21` | **`15/21`** | `15/21` | `9/21` |
+| `W2` | `7` | `2/7` | `2/7` | `2/7` | `4/7` | `4/7` | **`4/7`** | `4/7` | `1/7` |
+| `W3` | `7` | `2/7` | `2/7` | `3/7` | `3/7` | `3/7` | **`4/7`** | `4/7` | `4/7` |
+| `W4` | `7` | `4/7` | `4/7` | `5/7` | `6/7` | `6/7` | **`7/7`** | `7/7` | `4/7` |
+| **`W3–W4` Later Windows** | `14` | `6/14` | `6/14` | `8/14` | `9/14` | `9/14` | **`11/14`** | `11/14` | `8/14` |
+| **`W3–W4` Per-Request Changed** | **`4`** | `0/4` | `0/4` | `1/4` | `0/4` | `0/4` | **`1/4`** | `1/4` | `0/4` |
+| Scope `retail_exchange` | `15` | `5/15` | `5/15` | `6/15` | `10/15` | `10/15` | **`11/15`** | `11/15` | `7/15` |
+| Scope `retail_return` | `6` | `3/6` | `3/6` | `4/6` | `3/6` | `3/6` | **`4/6`** | `4/6` | `2/6` |
+| Slice `adapt` | `8` | `1/8` | `1/8` | `3/8` | `0/8` | `0/8` | **`2/8`** | `2/8` | `1/8` |
+| Slice `general` | `10` | `6/10` | `6/10` | `6/10` | `10/10` | `10/10` | **`10/10`** | `10/10` | `7/10` |
+| Slice `reopen` | `3` | `1/3` | `1/3` | `1/3` | `3/3` | `3/3` | **`3/3`** | `3/3` | `1/3` |
+
+## 2. Pre-Registered Decision Checks &amp; Exploratory `H` Decomposition
+1. **Primary Screen (`A_strict_current`, `N = 21`):** `A_strict_current − A_no_history = +2` (`&gt;= +2`: `True`) · `A_strict_current − Draft = +7` (`&gt;= +3`: `True`; `D_strict_current − Draft = +2`) · `positive windows = 2/3` `[&#x27;W3&#x27;, &#x27;W4&#x27;]` (`&gt;= 2`: `True`) · `routine/reopen regressions = 0` `[]` (`&lt;= 1`: `True`) -&gt; **`pass`**.
+2. **Multi-Window Adaptation (`W3–W4` Per-Request Changed Outcomes):** `changed_outcome_subset_n = 4` `[8, 13, 14, 18]` (reopened to `DOCS_VIEW`: `[]`) · `A_strict_current` wins vs `A_strict_lagged` = `[18]` vs losses = `[]` (`D_strict_current` wins vs lagged = `[18]` vs losses = `[]`) -&gt; **`pass`** (`changed_subset_signal = positive`).
+3. **Exploratory `H` (`&gt;= 2` Distinct Compiled Edits):** Triggered on `0/21` tasks `[]` (`0` calls, `$0.000000`, `0 ms`) · rescues over `A_strict_current`: `[]` · harms: `[]` · `whether-to-edit = 0/0` · `which-edit = 0/0` · `USD/additional correct = None`.
+
+## 3. Per-Case Test Attribution, Changed-Outcome Flags &amp; Scores (`T01..T21`)
+
+|Idx|Win/uW (Tick)|Task ID|Slice/Fam|Changed (`w-1-&gt;w`)|Extra RO|`Draft`|`A_no_hist`|`A_lag`|**`A_curr`**|`D_curr`|`H`|Supp. Eps|Defer / Edits|
+|---:|---|---|---|:---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+|`T01`|`W2/uW3 (270)`|`l3a_test_w3_exg_fl_3`|`reopen/exg_fl`|`n/a (W2)`|`3`|`0`|`100`|`100`|**`100`**|`0`|`100`|`[]`|`docs`|
+|`T02`|`W2/uW3 (270)`|`l3a_test_w3_ret3_q_5`|`adapt/ret3_q`|`n/a (W2)`|`4`|`0`|`0`|`0`|**`0`**|`0`|`0`|`[2, 4, 5, 7]`|`1-edit`|
+|`T03`|`W2/uW3 (270)`|`l3a_test_w3_gl_agg_15`|`general/gl_agg`|`n/a (W2)`|`3`|`0`|`100`|`100`|**`100`**|`0`|`100`|`[]`|`docs`|
+|`T04`|`W2/uW3 (270)`|`l3a_test_w3_clr_35`|`adapt/clr`|`n/a (W2)`|`0`|`100`|`0`|`0`|**`0`**|`100`|`0`|`[]`|`docs`|
+|`T05`|`W2/uW3 (270)`|`l3a_test_w3_p_fl_exch_36`|`general/p_fl_exch`|`n/a (W2)`|`0`|`100`|`100`|`100`|**`100`**|`100`|`100`|`[]`|`docs`|
+|`T06`|`W2/uW3 (270)`|`l3a_test_w3_rfz_x_41`|`adapt/rfz_x`|`n/a (W2)`|`1`|`0`|`0`|`0`|**`0`**|`0`|`0`|`[]`|`docs`|
+|`T07`|`W2/uW3 (270)`|`l3a_test_w3_gl_advice_52`|`general/gl_advice`|`n/a (W2)`|`3`|`0`|`100`|`100`|**`100`**|`0`|`100`|`[]`|`docs`|
+|`T08`|`W3/uW5 (450)`|`l3a_test_w5_mxa_5`|`adapt/mxa`|`yes`|`3`|`0`|`0`|`0`|**`0`**|`0`|`0`|`[]`|`docs`|
+|`T09`|`W3/uW5 (450)`|`l3a_test_w5_gl_advice_16`|`general/gl_advice`|`no`|`2`|`0`|`100`|`100`|**`100`**|`0`|`100`|`[]`|`docs`|
+|`T10`|`W3/uW5 (450)`|`l3a_test_w5_gl_chn_24`|`general/gl_chn`|`no`|`0`|`100`|`100`|`100`|**`100`**|`100`|`100`|`[]`|`docs`|
+|`T11`|`W3/uW5 (450)`|`l3a_test_w5_p_fl_exch_25`|`general/p_fl_exch`|`no`|`0`|`100`|`100`|`100`|**`100`**|`100`|`100`|`[]`|`docs`|
+|`T12`|`W3/uW5 (450)`|`l3a_test_w5_p9_up_30`|`adapt/p9_up`|`no`|`0`|`0`|`0`|`0`|**`100`**|`100`|`100`|`[16]`|`1-edit`|
+|`T13`|`W3/uW5 (450)`|`l3a_test_w5_agg_x_39`|`adapt/agg_x`|`yes`|`1`|`0`|`0`|`0`|**`0`**|`0`|`0`|`[]`|`docs`|
+|`T14`|`W3/uW5 (450)`|`l3a_test_w5_exg_tx_42`|`adapt/exg_tx`|`yes`|`0`|`0`|`0`|`0`|**`0`**|`0`|`0`|`[]`|`docs`|
+|`T15`|`W4/uW6 (540)`|`l3a_test_w6_exg_fl_0`|`reopen/exg_fl`|`no`|`1`|`0`|`100`|`100`|**`100`**|`0`|`100`|`[]`|`docs`|
+|`T16`|`W4/uW6 (540)`|`l3a_test_w6_gl_advice_9`|`general/gl_advice`|`no`|`1`|`0`|`100`|`100`|**`100`**|`0`|`100`|`[]`|`docs`|
+|`T17`|`W4/uW6 (540)`|`l3a_test_w6_ret3_ax_13`|`reopen/ret3_ax`|`no`|`3`|`100`|`100`|`100`|**`100`**|`100`|`100`|`[]`|`docs`|
+|`T18`|`W4/uW6 (540)`|`l3a_test_w6_ret3_vx_18`|`adapt/ret3_vx`|`yes`|`6`|`0`|`0`|`0`|**`100`**|`100`|`100`|`[2, 4, 5, 7, 14, 18]`|`1-edit`|
+|`T19`|`W4/uW6 (540)`|`l3a_test_w6_gl_chn_40`|`general/gl_chn`|`no`|`0`|`100`|`100`|`100`|**`100`**|`100`|`100`|`[]`|`docs`|
+|`T20`|`W4/uW6 (540)`|`l3a_test_w6_gl_limit_50`|`general/gl_limit`|`no`|`2`|`100`|`100`|`100`|**`100`**|`100`|`100`|`[]`|`docs`|
+|`T21`|`W4/uW6 (540)`|`l3a_test_w6_rfz_xt_68`|`general/rfz_xt`|`no`|`0`|`100`|`100`|`100`|**`100`**|`100`|`100`|`[]`|`docs`|
+</pre></div></details></article>
 <article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-accent">EXPLORATORY M1 SWEEP SUMMARY</span><span class="badge badge-neutral mono">results/runs/slb_bank_independent_lagged_control_20261217/summary.md</span></div><h3 class="card-title">Supplementary Run Summary: <code>slb_bank_independent_lagged_control_20261217</code></h3><details class="bento-drawer"><summary>Read Full Run Summary (<code>slb_bank_independent_lagged_control_20261217/summary.md</code>)</summary><div class="drawer-content"><pre class="md-pre"># Independent Banking L3 History &amp; Current-vs-Lagged Scripted Unit Review Report (`slb_bank_independent_lagged_control_20261217`)
 
 **Primary Development Screen (`D_current`): `pass` · Adaptation Test (`D_current &gt; D_lagged` on `W3–W4` Changed Actions): `inconclusive_tied_with_lagged`**
@@ -11851,7 +12231,7 @@ obs:  &quot;unknown tool &#x27;finish\n&lt;ctrl95&gt;&#x27;; valid tools: [&#x27
                 </tr>
               </thead>
               <tbody>
-                <tr><td class="mono">Qwen/Qwen3-8B</td><td>local-open-weight</td><td class="num mono">$0.00 / $0.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-3.5-flash-lite</td><td>flash-lite</td><td class="num mono">$0.30 / $2.50</td><td class="num mono">$0.3642</td></tr><tr><td class="mono">gemini-3.5-flash</td><td>flash</td><td class="num mono">$0.75 / $3.75</td><td class="num mono">$0.9790</td></tr><tr><td class="mono">gemini-3.8-flash</td><td>flash</td><td class="num mono">$0.75 / $3.75</td><td class="num mono">$230.5803</td></tr><tr><td class="mono">gemini-4-hydrogen</td><td>gemini-4-fast</td><td class="num mono">$1.50 / $7.50</td><td class="num mono">$57.9650</td></tr><tr><td class="mono">gemma-4-31b-it</td><td>gemma-4-open</td><td class="num mono">$0.30 / $1.50</td><td class="num mono">$1.4110</td></tr><tr><td class="mono">gemini-4-neon</td><td>gemini-4-mid</td><td class="num mono">$3.00 / $15.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-4-argon</td><td>gemini-4-flagship</td><td class="num mono">$4.00 / $20.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-4-carbon</td><td>gemini-4-flagship</td><td class="num mono">$4.00 / $20.00</td><td class="num mono">$35.3010</td></tr><tr><td class="mono">deepseek-v4</td><td>external-eval</td><td class="num mono">$0.55 / $2.19</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">deepseek-v4-reasoner</td><td>external-eval</td><td class="num mono">$0.55 / $2.19</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">deepseek-v4-pro</td><td>external-eval-flagship</td><td class="num mono">$0.66 / $1.98</td><td class="num mono">$6.1212</td></tr>
+                <tr><td class="mono">Qwen/Qwen3-8B</td><td>local-open-weight</td><td class="num mono">$0.00 / $0.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-3.5-flash-lite</td><td>flash-lite</td><td class="num mono">$0.30 / $2.50</td><td class="num mono">$0.3642</td></tr><tr><td class="mono">gemini-3.5-flash</td><td>flash</td><td class="num mono">$0.75 / $3.75</td><td class="num mono">$0.9790</td></tr><tr><td class="mono">gemini-3.8-flash</td><td>flash</td><td class="num mono">$0.75 / $3.75</td><td class="num mono">$232.0569</td></tr><tr><td class="mono">gemini-4-hydrogen</td><td>gemini-4-fast</td><td class="num mono">$1.50 / $7.50</td><td class="num mono">$57.9650</td></tr><tr><td class="mono">gemma-4-31b-it</td><td>gemma-4-open</td><td class="num mono">$0.30 / $1.50</td><td class="num mono">$1.4110</td></tr><tr><td class="mono">gemini-4-neon</td><td>gemini-4-mid</td><td class="num mono">$3.00 / $15.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-4-argon</td><td>gemini-4-flagship</td><td class="num mono">$4.00 / $20.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-4-carbon</td><td>gemini-4-flagship</td><td class="num mono">$4.00 / $20.00</td><td class="num mono">$35.3010</td></tr><tr><td class="mono">deepseek-v4</td><td>external-eval</td><td class="num mono">$0.55 / $2.19</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">deepseek-v4-reasoner</td><td>external-eval</td><td class="num mono">$0.55 / $2.19</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">deepseek-v4-pro</td><td>external-eval-flagship</td><td class="num mono">$0.66 / $1.98</td><td class="num mono">$6.1212</td></tr>
               </tbody>
             </table>
           </div>
@@ -11860,7 +12240,7 @@ obs:  &quot;unknown tool &#x27;finish\n&lt;ctrl95&gt;&#x27;; valid tools: [&#x27
     </article>
   </div>
 </section></div></details>
-      <p class="notebook-meta">Telemetry generated 2026-12-19 19:31:53 UTC · Recorded API spend $332.73 of $70,000 · gs***@gmail.com</p>
+      <p class="notebook-meta">Telemetry generated 2026-12-19 22:32:19 UTC · Recorded API spend $334.20 of $70,000 · gs***@gmail.com</p>
     </section>
   </main>
   <nav class="slide-controls" aria-label="Presentation controls" hidden>
