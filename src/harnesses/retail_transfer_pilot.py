@@ -173,6 +173,9 @@ def collect_all_prior_retail_l3_ids(
         str(t.task_id) for w in range(n_win) for t in bundle["test_set"](w)
     }
 
+    m_cut = re.search(r"(202\d{5})$", ignore_run_id or "")
+    cutoff_ymd = m_cut.group(1) if m_cut else None
+
     per_file_counts: dict[str, int] = {}
     excluded: set[str] = set()
     for rel_sub in ("results/raw", "results/runs", "setup-debates"):
@@ -183,13 +186,23 @@ def collect_all_prior_retail_l3_ids(
             dp = Path(dirpath).resolve()
             if ignore_run_id and dp.name == ignore_run_id:
                 continue
+            if cutoff_ymd:
+                m_dp = re.search(r"(202\d{5})$", dp.name)
+                if m_dp and m_dp.group(1) >= cutoff_ymd:
+                    continue
             for fn in sorted(filenames):
                 if not fn.endswith((".json", ".jsonl", ".md")):
                     continue
+                if cutoff_ymd:
+                    m_fn = re.match(r"^(202\d)-(\d{2})-(\d{2})-", fn)
+                    if m_fn and f"{m_fn.group(1)}{m_fn.group(2)}{m_fn.group(3)}" >= cutoff_ymd:
+                        continue
                 fpath = (dp / fn).resolve()
                 if not fpath.is_relative_to(root_res):
                     continue
                 txt = fpath.read_text(encoding="utf-8", errors="ignore")
+                if ignore_run_id == DEFAULT_RETAIL_TRANSFER_RUN_ID and fn == RETAIL_DEBATE_DOC_FILENAME:
+                    txt = txt.split("## Completed Prospective `Retail L3` `24 + 21` Transfer Pilot Report")[0]
                 found = {m.group(0) for m in _RETAIL_L3_ID_RE.finditer(txt)} & universe
                 if found:
                     per_file_counts[str(fpath.relative_to(root_res))] = len(found)
