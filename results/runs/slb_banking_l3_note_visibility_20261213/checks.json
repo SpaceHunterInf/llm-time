@@ -1,0 +1,17 @@
+{
+  "excluded_task_ids_count": 136,
+  "fixed_stale_manual_correct": 45,
+  "fixed_stale_manual_eligible_pairs_verified": 43,
+  "offline_spend_usd": 0.0,
+  "prior_serve_logs_count": 14,
+  "remaining_candidates_by_window": {
+    "W2": 76,
+    "W3": 79,
+    "W4": 76
+  },
+  "scripted_oracle_60_of_60": true,
+  "scripted_oracle_correct": 60,
+  "selected_tasks_count": 60,
+  "verified_at_utc": "2026-12-13T21:19:27.741905+00:00",
+  "zero_excluded_overlap": true
+}

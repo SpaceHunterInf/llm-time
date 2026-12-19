@@ -1,0 +1,56 @@
+{
+  "abs_diff_ok_usd": 1e-06,
+  "abs_diff_usd": 6e-06,
+  "by_method": {
+    "review_a_with_note": {
+      "calls": 43,
+      "input_tokens": 242673,
+      "output_tokens": 17220,
+      "thinking_tokens": 2533,
+      "usd": 0.256078
+    },
+    "review_b_no_note": {
+      "calls": 46,
+      "input_tokens": 253256,
+      "output_tokens": 28008,
+      "thinking_tokens": 3897,
+      "usd": 0.304472
+    },
+    "sgeh_actor_draft": {
+      "calls": 313,
+      "input_tokens": 553058,
+      "output_tokens": 21034,
+      "thinking_tokens": 5071,
+      "usd": 0.512687
+    },
+    "sgeh_slb_consolidate": {
+      "calls": 10,
+      "input_tokens": 24970,
+      "output_tokens": 781,
+      "thinking_tokens": 0,
+      "usd": 0.021656
+    }
+  },
+  "by_status": {
+    "ok": {
+      "calls": 409,
+      "usd": 1.064975
+    },
+    "retry": {
+      "calls": 3,
+      "usd": 0.029909
+    }
+  },
+  "component_sum_with_retries_usd": 1.094885,
+  "error_calls": 0,
+  "first_ledger_row": 113596,
+  "last_ledger_row": 114007,
+  "ledger_row_count": 412,
+  "ledger_sum_usd": 1.094891,
+  "ok_component_sum_usd": 1.064976,
+  "ok_ledger_usd": 1.064975,
+  "reconciled_within_0_0005": true,
+  "retry_calls": 3,
+  "retry_ledger_usd": 0.029909,
+  "run_id": "slb_banking_l3_note_visibility_20261213"
+}

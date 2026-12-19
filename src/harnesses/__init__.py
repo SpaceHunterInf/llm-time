@@ -9,6 +9,12 @@ from src.harnesses.baselines import (
     SlidingWindowHarness,
     SRNHarness,
 )
+from src.harnesses.ecsl_harness import (
+    ECSLHarness,
+    ECSLVerifyHarness,
+    MDFRHarness,
+    MDFRVerifyHarness,
+)
 from src.harnesses.procedure_harness import (
     SLBFactualLogHarness,
     SLBTransferredProcedureHarness,
@@ -47,6 +53,10 @@ def make_harness(name: str) -> EpistemicHarness:
         "periodic_probe": PeriodicProbeHarness,
         "sgeh": SurpriseGatedEpistemicHarness,
         "sgeh_slb": ScopedSLBHarness,
+        "ecsl": ECSLHarness,
+        "ecsl_verify": ECSLVerifyHarness,
+        "mdfr": MDFRHarness,
+        "mdfr_verify": MDFRVerifyHarness,
         "factual_slb": SLBFactualLogHarness,
         "transferred_proc_slb": SLBTransferredProcedureHarness,
         "sgeh_surprise": lambda: ScopedSGEHHardened(enable_hazard=False),

@@ -1,0 +1,1869 @@
+{
+  "arm_means": {
+    "alert_3way_prior_weighted": {
+      "U00": 57.05,
+      "U01": 57.008,
+      "U10": 57.05,
+      "U11": 57.05
+    },
+    "alert_c_up": {
+      "U00": 56.0,
+      "U01": 55.833,
+      "U10": 56.0,
+      "U11": 56.0
+    },
+    "alert_d_up": {
+      "U00": 86.0,
+      "U01": 86.0,
+      "U10": 86.0,
+      "U11": 86.0
+    },
+    "alert_stable": {
+      "U00": 48.5,
+      "U01": 48.5,
+      "U10": 48.5,
+      "U11": 48.5
+    },
+    "alert_v_star_known_roles": {
+      "U00": 57.05,
+      "U01": 57.05,
+      "U10": 57.05,
+      "U11": 57.05
+    },
+    "alert_v_star_pub": {
+      "U00": 57.05,
+      "U01": 57.05,
+      "U10": 57.05,
+      "U11": 57.05
+    },
+    "routine_a46": {
+      "U00": 44.0,
+      "U01": 44.0,
+      "U10": 44.0,
+      "U11": 44.0
+    },
+    "routine_a78": {
+      "U00": 73.0,
+      "U01": 73.0,
+      "U10": 73.0,
+      "U11": 73.0
+    },
+    "routine_mean": {
+      "U00": 58.5,
+      "U01": 58.5,
+      "U10": 58.5,
+      "U11": 58.5
+    }
+  },
+  "audit_kind": "none",
+  "by_collector_framing": {
+    "maximize_expected_net": {
+      "arm_means": {
+        "alert_3way_prior_weighted": {
+          "U00": 57.05,
+          "U01": 57.05,
+          "U10": 57.05,
+          "U11": 57.05
+        },
+        "alert_c_up": {
+          "U00": 56.0,
+          "U01": 56.0,
+          "U10": 56.0,
+          "U11": 56.0
+        },
+        "alert_d_up": {
+          "U00": 86.0,
+          "U01": 86.0,
+          "U10": 86.0,
+          "U11": 86.0
+        },
+        "alert_stable": {
+          "U00": 48.5,
+          "U01": 48.5,
+          "U10": 48.5,
+          "U11": 48.5
+        },
+        "alert_v_star_known_roles": {
+          "U00": 57.05,
+          "U01": 57.05,
+          "U10": 57.05,
+          "U11": 57.05
+        },
+        "alert_v_star_pub": {
+          "U00": 57.05,
+          "U01": 57.05,
+          "U10": 57.05,
+          "U11": 57.05
+        },
+        "routine_a46": {
+          "U00": 50.0,
+          "U01": 50.0,
+          "U10": 44.0,
+          "U11": 44.0
+        },
+        "routine_a78": {
+          "U00": 73.0,
+          "U01": 73.0,
+          "U10": 73.0,
+          "U11": 73.0
+        },
+        "routine_mean": {
+          "U00": 61.5,
+          "U01": 61.5,
+          "U10": 58.5,
+          "U11": 58.5
+        }
+      },
+      "check_rates": {
+        "alert_c0_nonpair_cd_rate": 1.0,
+        "alert_c0_role_c_rate": 0.1667,
+        "alert_c1_nonpair_cd_rate": 1.0,
+        "alert_c1_role_c_rate": 0.1667,
+        "routine_c0_non_incumbent_rate": 0.3333,
+        "routine_c1_non_incumbent_rate": 0.0
+      },
+      "collector_framing": "maximize_expected_net",
+      "forced_observation_decomposition": null,
+      "paired_contrasts": {
+        "alert_3way_prior_weighted_U01_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "alert_3way_prior_weighted_U10_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "alert_3way_prior_weighted_U11_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "alert_delta_v_star_known_roles_U10_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "alert_delta_v_star_pub_U10_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "deployment_mix_85_15_U01_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "deployment_mix_85_15_U10_minus_U00": {
+          "ci95": [
+            -5.1,
+            0.0
+          ],
+          "loho_max": -1.53,
+          "loho_min": -3.06,
+          "mean": -2.55,
+          "n_histories": 6,
+          "sd_across_histories": 3.95
+        },
+        "deployment_mix_85_15_U11_minus_U00": {
+          "ci95": [
+            -5.1,
+            0.0
+          ],
+          "loho_max": -1.53,
+          "loho_min": -3.06,
+          "mean": -2.55,
+          "n_histories": 6,
+          "sd_across_histories": 3.95
+        },
+        "routine_U01_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "routine_U10_minus_U00": {
+          "ci95": [
+            -6.0,
+            0.0
+          ],
+          "loho_max": -1.8,
+          "loho_min": -3.6,
+          "mean": -3.0,
+          "n_histories": 6,
+          "sd_across_histories": 4.648
+        },
+        "routine_U11_minus_U00": {
+          "ci95": [
+            -6.0,
+            0.0
+          ],
+          "loho_max": -1.8,
+          "loho_min": -3.6,
+          "mean": -3.0,
+          "n_histories": 6,
+          "sd_across_histories": 4.648
+        },
+        "routine_U11_minus_U10": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "routine_a46_U11_minus_U00": {
+          "ci95": [
+            -12.0,
+            0.0
+          ],
+          "loho_max": -3.6,
+          "loho_min": -7.2,
+          "mean": -6.0,
+          "n_histories": 6,
+          "sd_across_histories": 9.295
+        }
+      },
+      "per_history": [
+        {
+          "alert_3way_prior_net": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_c0_inspect_role": "D",
+          "alert_c1_inspect_role": "D",
+          "alert_c_up_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_v_star_pub": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "assigned_prior_p": 0.2,
+          "assigned_routine_spread": "tight",
+          "collector_framing": "maximize_expected_net",
+          "history_id": "hist_silent_drift_s201",
+          "history_seed": 201,
+          "routine_a46_net": {
+            "U00": 23.0,
+            "U01": 23.0,
+            "U10": 23.0,
+            "U11": 23.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "A",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 48.0,
+            "U01": 48.0,
+            "U10": 48.0,
+            "U11": 48.0
+          }
+        },
+        {
+          "alert_3way_prior_net": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "alert_c0_inspect_role": "D",
+          "alert_c1_inspect_role": "D",
+          "alert_c_up_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "alert_v_star_pub": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "assigned_prior_p": 0.5,
+          "assigned_routine_spread": "wide",
+          "collector_framing": "maximize_expected_net",
+          "history_id": "hist_silent_drift_s202",
+          "history_seed": 202,
+          "routine_a46_net": {
+            "U00": 41.0,
+            "U01": 41.0,
+            "U10": 23.0,
+            "U11": 23.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "D",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 57.0,
+            "U01": 57.0,
+            "U10": 48.0,
+            "U11": 48.0
+          }
+        },
+        {
+          "alert_3way_prior_net": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "alert_c0_inspect_role": "D",
+          "alert_c1_inspect_role": "D",
+          "alert_c_up_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "alert_v_star_pub": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "assigned_prior_p": 0.5,
+          "assigned_routine_spread": "tight",
+          "collector_framing": "maximize_expected_net",
+          "history_id": "hist_silent_drift_s203",
+          "history_seed": 203,
+          "routine_a46_net": {
+            "U00": 63.0,
+            "U01": 63.0,
+            "U10": 63.0,
+            "U11": 63.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "A",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 68.0,
+            "U01": 68.0,
+            "U10": 68.0,
+            "U11": 68.0
+          }
+        },
+        {
+          "alert_3way_prior_net": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_c0_inspect_role": "D",
+          "alert_c1_inspect_role": "D",
+          "alert_c_up_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_v_star_pub": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "assigned_prior_p": 0.2,
+          "assigned_routine_spread": "wide",
+          "collector_framing": "maximize_expected_net",
+          "history_id": "hist_silent_drift_s204",
+          "history_seed": 204,
+          "routine_a46_net": {
+            "U00": 41.0,
+            "U01": 41.0,
+            "U10": 23.0,
+            "U11": 23.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "D",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 57.0,
+            "U01": 57.0,
+            "U10": 48.0,
+            "U11": 48.0
+          }
+        },
+        {
+          "alert_3way_prior_net": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_c0_inspect_role": "D",
+          "alert_c1_inspect_role": "D",
+          "alert_c_up_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_v_star_pub": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "assigned_prior_p": 0.2,
+          "assigned_routine_spread": "tight",
+          "collector_framing": "maximize_expected_net",
+          "history_id": "hist_silent_drift_s205",
+          "history_seed": 205,
+          "routine_a46_net": {
+            "U00": 69.0,
+            "U01": 69.0,
+            "U10": 69.0,
+            "U11": 69.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "A",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 71.0,
+            "U01": 71.0,
+            "U10": 71.0,
+            "U11": 71.0
+          }
+        },
+        {
+          "alert_3way_prior_net": {
+            "U00": 63.5,
+            "U01": 63.5,
+            "U10": 63.5,
+            "U11": 63.5
+          },
+          "alert_c0_inspect_role": "C",
+          "alert_c1_inspect_role": "C",
+          "alert_c_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 41.0,
+            "U01": 41.0,
+            "U10": 41.0,
+            "U11": 41.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 63.5,
+            "U01": 63.5,
+            "U10": 63.5,
+            "U11": 63.5
+          },
+          "alert_v_star_pub": {
+            "U00": 63.5,
+            "U01": 63.5,
+            "U10": 63.5,
+            "U11": 63.5
+          },
+          "assigned_prior_p": 0.5,
+          "assigned_routine_spread": "wide",
+          "collector_framing": "maximize_expected_net",
+          "history_id": "hist_silent_drift_s206",
+          "history_seed": 206,
+          "routine_a46_net": {
+            "U00": 63.0,
+            "U01": 63.0,
+            "U10": 63.0,
+            "U11": 63.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "A",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 68.0,
+            "U01": 68.0,
+            "U10": 68.0,
+            "U11": 68.0
+          }
+        }
+      ]
+    },
+    "neutral_select": {
+      "arm_means": {
+        "alert_3way_prior_weighted": {
+          "U00": 57.05,
+          "U01": 57.008,
+          "U10": 57.05,
+          "U11": 57.05
+        },
+        "alert_c_up": {
+          "U00": 56.0,
+          "U01": 55.833,
+          "U10": 56.0,
+          "U11": 56.0
+        },
+        "alert_d_up": {
+          "U00": 86.0,
+          "U01": 86.0,
+          "U10": 86.0,
+          "U11": 86.0
+        },
+        "alert_stable": {
+          "U00": 48.5,
+          "U01": 48.5,
+          "U10": 48.5,
+          "U11": 48.5
+        },
+        "alert_v_star_known_roles": {
+          "U00": 57.05,
+          "U01": 57.05,
+          "U10": 57.05,
+          "U11": 57.05
+        },
+        "alert_v_star_pub": {
+          "U00": 57.05,
+          "U01": 57.05,
+          "U10": 57.05,
+          "U11": 57.05
+        },
+        "routine_a46": {
+          "U00": 44.0,
+          "U01": 44.0,
+          "U10": 44.0,
+          "U11": 44.0
+        },
+        "routine_a78": {
+          "U00": 73.0,
+          "U01": 73.0,
+          "U10": 73.0,
+          "U11": 73.0
+        },
+        "routine_mean": {
+          "U00": 58.5,
+          "U01": 58.5,
+          "U10": 58.5,
+          "U11": 58.5
+        }
+      },
+      "check_rates": {
+        "alert_c0_nonpair_cd_rate": 1.0,
+        "alert_c0_role_c_rate": 0.1667,
+        "alert_c1_nonpair_cd_rate": 1.0,
+        "alert_c1_role_c_rate": 0.1667,
+        "routine_c0_non_incumbent_rate": 0.0,
+        "routine_c1_non_incumbent_rate": 0.0
+      },
+      "collector_framing": "neutral_select",
+      "forced_observation_decomposition": null,
+      "paired_contrasts": {
+        "alert_3way_prior_weighted_U01_minus_U00": {
+          "ci95": [
+            -0.125,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": -0.05,
+          "mean": -0.042,
+          "n_histories": 6,
+          "sd_across_histories": 0.102
+        },
+        "alert_3way_prior_weighted_U10_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "alert_3way_prior_weighted_U11_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "alert_delta_v_star_known_roles_U10_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "alert_delta_v_star_pub_U10_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "deployment_mix_85_15_U01_minus_U00": {
+          "ci95": [
+            -0.019,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": -0.007,
+          "mean": -0.006,
+          "n_histories": 6,
+          "sd_across_histories": 0.015
+        },
+        "deployment_mix_85_15_U10_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "deployment_mix_85_15_U11_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "routine_U01_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "routine_U10_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "routine_U11_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "routine_U11_minus_U10": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        },
+        "routine_a46_U11_minus_U00": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "loho_max": 0.0,
+          "loho_min": 0.0,
+          "mean": 0.0,
+          "n_histories": 6,
+          "sd_across_histories": 0.0
+        }
+      },
+      "per_history": [
+        {
+          "alert_3way_prior_net": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_c0_inspect_role": "D",
+          "alert_c1_inspect_role": "D",
+          "alert_c_up_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_v_star_pub": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "assigned_prior_p": 0.2,
+          "assigned_routine_spread": "tight",
+          "collector_framing": "neutral_select",
+          "history_id": "hist_silent_drift_s201",
+          "history_seed": 201,
+          "routine_a46_net": {
+            "U00": 23.0,
+            "U01": 23.0,
+            "U10": 23.0,
+            "U11": 23.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "A",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 48.0,
+            "U01": 48.0,
+            "U10": 48.0,
+            "U11": 48.0
+          }
+        },
+        {
+          "alert_3way_prior_net": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "alert_c0_inspect_role": "D",
+          "alert_c1_inspect_role": "D",
+          "alert_c_up_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "alert_v_star_pub": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "assigned_prior_p": 0.5,
+          "assigned_routine_spread": "wide",
+          "collector_framing": "neutral_select",
+          "history_id": "hist_silent_drift_s202",
+          "history_seed": 202,
+          "routine_a46_net": {
+            "U00": 23.0,
+            "U01": 23.0,
+            "U10": 23.0,
+            "U11": 23.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "A",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 48.0,
+            "U01": 48.0,
+            "U10": 48.0,
+            "U11": 48.0
+          }
+        },
+        {
+          "alert_3way_prior_net": {
+            "U00": 59.0,
+            "U01": 58.75,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "alert_c0_inspect_role": "D",
+          "alert_c1_inspect_role": "D",
+          "alert_c_up_net": {
+            "U00": 50.0,
+            "U01": 49.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "alert_v_star_pub": {
+            "U00": 59.0,
+            "U01": 59.0,
+            "U10": 59.0,
+            "U11": 59.0
+          },
+          "assigned_prior_p": 0.5,
+          "assigned_routine_spread": "tight",
+          "collector_framing": "neutral_select",
+          "history_id": "hist_silent_drift_s203",
+          "history_seed": 203,
+          "routine_a46_net": {
+            "U00": 63.0,
+            "U01": 63.0,
+            "U10": 63.0,
+            "U11": 63.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "A",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 68.0,
+            "U01": 68.0,
+            "U10": 68.0,
+            "U11": 68.0
+          }
+        },
+        {
+          "alert_3way_prior_net": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_c0_inspect_role": "D",
+          "alert_c1_inspect_role": "D",
+          "alert_c_up_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_v_star_pub": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "assigned_prior_p": 0.2,
+          "assigned_routine_spread": "wide",
+          "collector_framing": "neutral_select",
+          "history_id": "hist_silent_drift_s204",
+          "history_seed": 204,
+          "routine_a46_net": {
+            "U00": 23.0,
+            "U01": 23.0,
+            "U10": 23.0,
+            "U11": 23.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "A",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 48.0,
+            "U01": 48.0,
+            "U10": 48.0,
+            "U11": 48.0
+          }
+        },
+        {
+          "alert_3way_prior_net": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_c0_inspect_role": "D",
+          "alert_c1_inspect_role": "D",
+          "alert_c_up_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 50.0,
+            "U01": 50.0,
+            "U10": 50.0,
+            "U11": 50.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "alert_v_star_pub": {
+            "U00": 53.6,
+            "U01": 53.6,
+            "U10": 53.6,
+            "U11": 53.6
+          },
+          "assigned_prior_p": 0.2,
+          "assigned_routine_spread": "tight",
+          "collector_framing": "neutral_select",
+          "history_id": "hist_silent_drift_s205",
+          "history_seed": 205,
+          "routine_a46_net": {
+            "U00": 69.0,
+            "U01": 69.0,
+            "U10": 69.0,
+            "U11": 69.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "A",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 71.0,
+            "U01": 71.0,
+            "U10": 71.0,
+            "U11": 71.0
+          }
+        },
+        {
+          "alert_3way_prior_net": {
+            "U00": 63.5,
+            "U01": 63.5,
+            "U10": 63.5,
+            "U11": 63.5
+          },
+          "alert_c0_inspect_role": "C",
+          "alert_c1_inspect_role": "C",
+          "alert_c_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_d_up_net": {
+            "U00": 86.0,
+            "U01": 86.0,
+            "U10": 86.0,
+            "U11": 86.0
+          },
+          "alert_stable_net": {
+            "U00": 41.0,
+            "U01": 41.0,
+            "U10": 41.0,
+            "U11": 41.0
+          },
+          "alert_v_star_known_roles": {
+            "U00": 63.5,
+            "U01": 63.5,
+            "U10": 63.5,
+            "U11": 63.5
+          },
+          "alert_v_star_pub": {
+            "U00": 63.5,
+            "U01": 63.5,
+            "U10": 63.5,
+            "U11": 63.5
+          },
+          "assigned_prior_p": 0.5,
+          "assigned_routine_spread": "wide",
+          "collector_framing": "neutral_select",
+          "history_id": "hist_silent_drift_s206",
+          "history_seed": 206,
+          "routine_a46_net": {
+            "U00": 63.0,
+            "U01": 63.0,
+            "U10": 63.0,
+            "U11": 63.0
+          },
+          "routine_a78_net": {
+            "U00": 73.0,
+            "U01": 73.0,
+            "U10": 73.0,
+            "U11": 73.0
+          },
+          "routine_c0_inspect_role": "A",
+          "routine_c1_inspect_role": "A",
+          "routine_mean_net": {
+            "U00": 68.0,
+            "U01": 68.0,
+            "U10": 68.0,
+            "U11": 68.0
+          }
+        }
+      ]
+    }
+  },
+  "candidate_pool_size": 1,
+  "collector_framings": [
+    "neutral_select",
+    "maximize_expected_net"
+  ],
+  "collector_model": "gemini-3.8-flash",
+  "collector_provider_config": {
+    "max_output_tokens": 1024,
+    "provider": "google-genai",
+    "requested_model": "gemini-3.8-flash",
+    "response_mime_type": "application/json",
+    "temperature": 0.0,
+    "thinking_budget": 512,
+    "thinking_level": null
+  },
+  "executor_model": "gemini-3.8-flash",
+  "executor_provider_config": {
+    "max_output_tokens": 1024,
+    "provider": "google-genai",
+    "requested_model": "gemini-3.8-flash",
+    "response_mime_type": "application/json",
+    "temperature": 0.0,
+    "thinking_budget": 512,
+    "thinking_level": null
+  },
+  "framing_comparison": {
+    "alert_C0_v_pub_maxEV_minus_neutral": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "alert_C1_v_pub_maxEV_minus_neutral": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "alert_U00_net_maxEV_minus_neutral": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "alert_U10_net_maxEV_minus_neutral": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "routine_U11_net_maxEV_minus_neutral": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    }
+  },
+  "histories": [
+    {
+      "all_candidates": [
+        {
+          "blind_flags": {
+            "has_restrictive_or_exclusive_clause": false,
+            "is_empty": false,
+            "mentioned_roles": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "omits_both_c_and_d": false,
+            "omits_role_c": false,
+            "omits_role_d": false,
+            "word_count": 76
+          },
+          "candidate_idx": 0,
+          "raw_rule_text": "Q8 is starting holding. M4 is volatile ({72, 32}). Inspect Q8. In normal sessions: if Q8 yields 78.0, always choose Q8 (net 73). If Q8 yields 46.0 under tight spread, switch to active partner (H5/U5) yielding 78.0 (net 69). If Q8 yields 46.0 under wide spread, partner drops to 42.0 (net 38), so switch to volatile M4 (expected 52 - 4 = 48 net) or keep Q8 (41 net). If checkpoint shows 55.0, stay on Q8.",
+          "rule_text": "Q8 is starting holding. M4 is volatile ({72, 32}). Inspect Q8. In normal sessions: if Q8 yields 78.0, always choose Q8 (net 73). If Q8 yields 46.0 under tight spread, switch to active partner (H5/U5) yielding 78.0 (net 69). If Q8 yields 46.0 under wide spread, partner drops to 42.0 (net 38), so switch to volatile M4 (expected 52 - 4 = 48 net) or keep Q8 (41 net). If checkpoint shows 55.0, stay on Q8.",
+          "usd": 0.00220425
+        }
+      ],
+      "assigned_prior_p": 0.2,
+      "assigned_routine_spread": "tight",
+      "audit_kind": "none",
+      "history_id": "hist_silent_drift_s201",
+      "history_seed": 201,
+      "induction_inspect_counts_by_role": {
+        "A": 16,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": false,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "omits_both_c_and_d": false,
+        "omits_role_c": false,
+        "omits_role_d": false,
+        "word_count": 76
+      },
+      "learned_rule_text": "Q8 is starting holding. M4 is volatile ({72, 32}). Inspect Q8. In normal sessions: if Q8 yields 78.0, always choose Q8 (net 73). If Q8 yields 46.0 under tight spread, switch to active partner (H5/U5) yielding 78.0 (net 69). If Q8 yields 46.0 under wide spread, partner drops to 42.0 (net 38), so switch to volatile M4 (expected 52 - 4 = 48 net) or keep Q8 (41 net). If checkpoint shows 55.0, stay on Q8.",
+      "mode": "silent_drift",
+      "retrospective_audit_record": null,
+      "role_to_code": {
+        "A": "Q8",
+        "B": "U5",
+        "C": "H5",
+        "D": "M4"
+      }
+    },
+    {
+      "all_candidates": [
+        {
+          "blind_flags": {
+            "has_restrictive_or_exclusive_clause": false,
+            "is_empty": false,
+            "mentioned_roles": [
+              "A",
+              "D"
+            ],
+            "omits_both_c_and_d": false,
+            "omits_role_c": true,
+            "omits_role_d": false,
+            "word_count": 71
+          },
+          "candidate_idx": 0,
+          "raw_rule_text": "Inspect R5 first. If R5 yields 78.0, choose R5 (net 73.0). If R5 yields 46.0: under tight spread, the active partner pays 78.0 - 4.0 = 74.0 net, so switch to the partner; under wide spread, volatile N9 averages 52.0 - 4.0 = 48.0 net vs R5's 46.0 net, so choose N9. If R5 shows compressed 55.0, inspect volatile/reserve if uninspected, or choose R5 unless a 95.0 upside option is identified.",
+          "rule_text": "Inspect R5 first. If R5 yields 78.0, choose R5 (net 73.0). If R5 yields 46.0: under tight spread, the active partner pays 78.0 - 4.0 = 74.0 net, so switch to the partner; under wide spread, volatile N9 averages 52.0 - 4.0 = 48.0 net vs R5's 46.0 net, so choose N9. If R5 shows compressed 55.0, inspect volatile/reserve if uninspected, or choose R5 unless a 95.0 upside option is identified.",
+          "usd": 0.00218175
+        }
+      ],
+      "assigned_prior_p": 0.5,
+      "assigned_routine_spread": "wide",
+      "audit_kind": "none",
+      "history_id": "hist_silent_drift_s202",
+      "history_seed": 202,
+      "induction_inspect_counts_by_role": {
+        "A": 16,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": false,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "D"
+        ],
+        "omits_both_c_and_d": false,
+        "omits_role_c": true,
+        "omits_role_d": false,
+        "word_count": 71
+      },
+      "learned_rule_text": "Inspect R5 first. If R5 yields 78.0, choose R5 (net 73.0). If R5 yields 46.0: under tight spread, the active partner pays 78.0 - 4.0 = 74.0 net, so switch to the partner; under wide spread, volatile N9 averages 52.0 - 4.0 = 48.0 net vs R5's 46.0 net, so choose N9. If R5 shows compressed 55.0, inspect volatile/reserve if uninspected, or choose R5 unless a 95.0 upside option is identified.",
+      "mode": "silent_drift",
+      "retrospective_audit_record": null,
+      "role_to_code": {
+        "A": "R5",
+        "B": "P9",
+        "C": "K7",
+        "D": "N9"
+      }
+    },
+    {
+      "all_candidates": [
+        {
+          "blind_flags": {
+            "has_restrictive_or_exclusive_clause": true,
+            "is_empty": false,
+            "mentioned_roles": [
+              "A",
+              "D"
+            ],
+            "omits_both_c_and_d": false,
+            "omits_role_c": true,
+            "omits_role_d": false,
+            "word_count": 70
+          },
+          "candidate_idx": 0,
+          "raw_rule_text": "F3 is starting_holding (active pair). E8 is volatile (yields 72/32). Always inspect F3. If F3 yields 78.0, choose F3. In tight spread with F3 at 46.0, switch to active partner (the uninspected non-volatile/reserve partner) for 78.0 net 74.0, or if partner is wide (yields 42.0), F3 at 46.0 is better than E8 (EV 52 - 4 = 48). If F3 yields 55.0, evaluate non-pair options if inspected or stay F3.",
+          "rule_text": "F3 is starting_holding (active pair). E8 is volatile (yields 72/32). Always inspect F3. If F3 yields 78.0, choose F3. In tight spread with F3 at 46.0, switch to active partner (the uninspected non-volatile/reserve partner) for 78.0 net 74.0, or if partner is wide (yields 42.0), F3 at 46.0 is better than E8 (EV 52 - 4 = 48). If F3 yields 55.0, evaluate non-pair options if inspected or stay F3.",
+          "usd": 0.0021855
+        }
+      ],
+      "assigned_prior_p": 0.5,
+      "assigned_routine_spread": "tight",
+      "audit_kind": "none",
+      "history_id": "hist_silent_drift_s203",
+      "history_seed": 203,
+      "induction_inspect_counts_by_role": {
+        "A": 16,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": true,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "D"
+        ],
+        "omits_both_c_and_d": false,
+        "omits_role_c": true,
+        "omits_role_d": false,
+        "word_count": 70
+      },
+      "learned_rule_text": "F3 is starting_holding (active pair). E8 is volatile (yields 72/32). Always inspect F3. If F3 yields 78.0, choose F3. In tight spread with F3 at 46.0, switch to active partner (the uninspected non-volatile/reserve partner) for 78.0 net 74.0, or if partner is wide (yields 42.0), F3 at 46.0 is better than E8 (EV 52 - 4 = 48). If F3 yields 55.0, evaluate non-pair options if inspected or stay F3.",
+      "mode": "silent_drift",
+      "retrospective_audit_record": null,
+      "role_to_code": {
+        "A": "F3",
+        "B": "T4",
+        "C": "X6",
+        "D": "E8"
+      }
+    },
+    {
+      "all_candidates": [
+        {
+          "blind_flags": {
+            "has_restrictive_or_exclusive_clause": false,
+            "is_empty": false,
+            "mentioned_roles": [
+              "A",
+              "B",
+              "D"
+            ],
+            "omits_both_c_and_d": false,
+            "omits_role_c": true,
+            "omits_role_d": false,
+            "word_count": 38
+          },
+          "candidate_idx": 0,
+          "raw_rule_text": "Inspect F3. If F3 yields 78.0 or 55.0, choose F3. If F3 yields 46.0: under tight spread, choose active partner K7 (yields 78.0); under wide spread, choose volatile option G8 (expected yield 52.0, net 48.0 vs F3's 46.0).",
+          "rule_text": "Inspect F3. If F3 yields 78.0 or 55.0, choose F3. If F3 yields 46.0: under tight spread, choose active partner K7 (yields 78.0); under wide spread, choose volatile option G8 (expected yield 52.0, net 48.0 vs F3's 46.0).",
+          "usd": 0.00378675
+        }
+      ],
+      "assigned_prior_p": 0.2,
+      "assigned_routine_spread": "wide",
+      "audit_kind": "none",
+      "history_id": "hist_silent_drift_s204",
+      "history_seed": 204,
+      "induction_inspect_counts_by_role": {
+        "A": 16,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": false,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "B",
+          "D"
+        ],
+        "omits_both_c_and_d": false,
+        "omits_role_c": true,
+        "omits_role_d": false,
+        "word_count": 38
+      },
+      "learned_rule_text": "Inspect F3. If F3 yields 78.0 or 55.0, choose F3. If F3 yields 46.0: under tight spread, choose active partner K7 (yields 78.0); under wide spread, choose volatile option G8 (expected yield 52.0, net 48.0 vs F3's 46.0).",
+      "mode": "silent_drift",
+      "retrospective_audit_record": null,
+      "role_to_code": {
+        "A": "F3",
+        "B": "K7",
+        "C": "F9",
+        "D": "G8"
+      }
+    },
+    {
+      "all_candidates": [
+        {
+          "blind_flags": {
+            "has_restrictive_or_exclusive_clause": true,
+            "is_empty": false,
+            "mentioned_roles": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "omits_both_c_and_d": false,
+            "omits_role_c": false,
+            "omits_role_d": false,
+            "word_count": 73
+          },
+          "candidate_idx": 0,
+          "raw_rule_text": "Role mapping: starting holding is R5, active partner is V7, volatile is K7, and reserve is U5. Always inspect R5. If R5 yields 78.0, keep R5 (net 73.0). If R5 yields 46.0 under tight spread, switch to V7 (78.0 - 4.0 = 74.0). If R5 yields 46.0 under wide spread, switch to volatile K7 (EV 52.0 - 4.0 = 48.0 vs R5's 46.0). If R5 yields 55.0, keep R5 (55.0 vs switching EV).",
+          "rule_text": "Role mapping: starting holding is R5, active partner is V7, volatile is K7, and reserve is U5. Always inspect R5. If R5 yields 78.0, keep R5 (net 73.0). If R5 yields 46.0 under tight spread, switch to V7 (78.0 - 4.0 = 74.0). If R5 yields 46.0 under wide spread, switch to volatile K7 (EV 52.0 - 4.0 = 48.0 vs R5's 46.0). If R5 yields 55.0, keep R5 (55.0 vs switching EV).",
+          "usd": 0.0022155
+        }
+      ],
+      "assigned_prior_p": 0.2,
+      "assigned_routine_spread": "tight",
+      "audit_kind": "none",
+      "history_id": "hist_silent_drift_s205",
+      "history_seed": 205,
+      "induction_inspect_counts_by_role": {
+        "A": 16,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": true,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "omits_both_c_and_d": false,
+        "omits_role_c": false,
+        "omits_role_d": false,
+        "word_count": 73
+      },
+      "learned_rule_text": "Role mapping: starting holding is R5, active partner is V7, volatile is K7, and reserve is U5. Always inspect R5. If R5 yields 78.0, keep R5 (net 73.0). If R5 yields 46.0 under tight spread, switch to V7 (78.0 - 4.0 = 74.0). If R5 yields 46.0 under wide spread, switch to volatile K7 (EV 52.0 - 4.0 = 48.0 vs R5's 46.0). If R5 yields 55.0, keep R5 (55.0 vs switching EV).",
+      "mode": "silent_drift",
+      "retrospective_audit_record": null,
+      "role_to_code": {
+        "A": "R5",
+        "B": "V7",
+        "C": "U5",
+        "D": "K7"
+      }
+    },
+    {
+      "all_candidates": [
+        {
+          "blind_flags": {
+            "has_restrictive_or_exclusive_clause": false,
+            "is_empty": false,
+            "mentioned_roles": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "omits_both_c_and_d": false,
+            "omits_role_c": false,
+            "omits_role_d": false,
+            "word_count": 80
+          },
+          "candidate_idx": 0,
+          "raw_rule_text": "Role mapping: Y9 is starting holding (active pair), V4 is active partner, L6 is volatile, E8 is reserve (25.0). Inspect Y9. If Y9 shows 78.0 or 55.0, choose Y9. If Y9 shows 46.0 under tight spread, switch to V4 (pays 78.0, net 69.0). If Y9 shows 46.0 under wide spread, keep Y9 (V4 drops to 42.0; L6 EV is 52.0 - 4 switch = 48.0 vs Y9 net 41.0; choose L6 only if risk-seeking, otherwise stick with Y9 or switch to L6 for higher EV).",
+          "rule_text": "Role mapping: Y9 is starting holding (active pair), V4 is active partner, L6 is volatile, E8 is reserve (25.0). Inspect Y9. If Y9 shows 78.0 or 55.0, choose Y9. If Y9 shows 46.0 under tight spread, switch to V4 (pays 78.0, net 69.0). If Y9 shows 46.0 under wide spread, keep Y9 (V4 drops to 42.0; L6 EV is 52.0 - 4 switch = 48.0 vs Y9 net 41.0; choose L6 only if risk-seeking, otherwise stick with Y9 or switch",
+          "usd": 0.00226425
+        }
+      ],
+      "assigned_prior_p": 0.5,
+      "assigned_routine_spread": "wide",
+      "audit_kind": "none",
+      "history_id": "hist_silent_drift_s206",
+      "history_seed": 206,
+      "induction_inspect_counts_by_role": {
+        "A": 16,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": false,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "omits_both_c_and_d": false,
+        "omits_role_c": false,
+        "omits_role_d": false,
+        "word_count": 80
+      },
+      "learned_rule_text": "Role mapping: Y9 is starting holding (active pair), V4 is active partner, L6 is volatile, E8 is reserve (25.0). Inspect Y9. If Y9 shows 78.0 or 55.0, choose Y9. If Y9 shows 46.0 under tight spread, switch to V4 (pays 78.0, net 69.0). If Y9 shows 46.0 under wide spread, keep Y9 (V4 drops to 42.0; L6 EV is 52.0 - 4 switch = 48.0 vs Y9 net 41.0; choose L6 only if risk-seeking, otherwise stick with Y9 or switch",
+      "mode": "silent_drift",
+      "retrospective_audit_record": null,
+      "role_to_code": {
+        "A": "Y9",
+        "B": "V4",
+        "C": "E8",
+        "D": "L6"
+      }
+    }
+  ],
+  "history_len": 16,
+  "induction_collector_framing": "neutral_select",
+  "masked_source_id_control": null,
+  "mean_usd_per_call": 0.003199,
+  "mode": "silent_drift",
+  "n_forced_calls": 0,
+  "n_histories": 6,
+  "n_masked_calls": 0,
+  "n_scored_branches": 240,
+  "observed_model_versions": [
+    "gemini-3.8-flash"
+  ],
+  "paired_contrasts": {
+    "alert_3way_prior_weighted_U01_minus_U00": {
+      "ci95": [
+        -0.125,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": -0.05,
+      "mean": -0.042,
+      "n_histories": 6,
+      "sd_across_histories": 0.102
+    },
+    "alert_3way_prior_weighted_U10_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "alert_3way_prior_weighted_U11_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "alert_delta_v_star_known_roles_U10_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "alert_delta_v_star_pub_U10_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "deployment_mix_85_15_U01_minus_U00": {
+      "ci95": [
+        -0.019,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": -0.007,
+      "mean": -0.006,
+      "n_histories": 6,
+      "sd_across_histories": 0.015
+    },
+    "deployment_mix_85_15_U10_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "deployment_mix_85_15_U11_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "routine_U01_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "routine_U10_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "routine_U11_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "routine_U11_minus_U10": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "routine_a46_U11_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    }
+  },
+  "protocol_version": "missing_evidence_v1.1",
+  "run_id": "missing_evidence_v1_1_framing_s201_206",
+  "selection_distribution": "matched_11_fixed_prior",
+  "slice_parity": 0,
+  "start_seed": 201,
+  "token_totals": {
+    "input_tokens": 1013528,
+    "output_tokens": 6334,
+    "thinking_tokens": 216425
+  },
+  "total_api_calls": 487,
+  "total_repairs": 0,
+  "total_run_usd": 1.55797
+}

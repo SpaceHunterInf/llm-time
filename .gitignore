@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.cache/
 .ruff_cache/
 .mypy_cache/
 .antigravitycli/
@@ -16,6 +17,8 @@ terminals/
 # External cloned repos & heavy binary artifacts (results/raw JSONL traces are tracked for peer audit)
 competitors/
 runs/
+results/ledger/.ledger.lock
+results/logs/
 archive/legacy_pre_nov2026/runs/
 archive/legacy_pre_nov2026/models/
 archive/legacy_pre_nov2026/*.rar

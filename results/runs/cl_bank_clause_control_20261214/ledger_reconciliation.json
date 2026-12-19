@@ -1,0 +1,49 @@
+{
+  "abs_diff_usd": 5e-06,
+  "arm_component_sum_usd": 0.92696,
+  "by_method": {
+    "arm_a_cache_only": {
+      "calls": 202,
+      "input_tokens": 412648,
+      "output_tokens": 10631,
+      "thinking_tokens": 8611,
+      "usd": 0.38109
+    },
+    "arm_b_with_clauses": {
+      "calls": 163,
+      "input_tokens": 366262,
+      "output_tokens": 8737,
+      "thinking_tokens": 6803,
+      "usd": 0.332975
+    },
+    "arm_shared_no_clause": {
+      "calls": 109,
+      "input_tokens": 224743,
+      "output_tokens": 6659,
+      "thinking_tokens": 5163,
+      "usd": 0.212889
+    }
+  },
+  "by_status": {
+    "ok": {
+      "calls": 471,
+      "usd": 0.921203
+    },
+    "retry": {
+      "calls": 3,
+      "usd": 0.005754
+    }
+  },
+  "error_calls": 0,
+  "first_ledger_row": 122823,
+  "last_ledger_row": 123296,
+  "ledger_row_count": 474,
+  "ledger_sum_usd": 0.926955,
+  "ok_ledger_usd": 0.921203,
+  "reconciled_within_0_0005": true,
+  "retry_calls": 3,
+  "retry_ledger_usd": 0.005754,
+  "run_id": "cl_bank_clause_control_20261214",
+  "separate_historical_mdfr_compiler_calls": 17,
+  "separate_historical_mdfr_compiler_usd": 0.094648
+}

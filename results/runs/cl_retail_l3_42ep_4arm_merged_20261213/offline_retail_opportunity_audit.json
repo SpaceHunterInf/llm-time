@@ -1,0 +1,3416 @@
+{
+  "api_calls": 0,
+  "cost_usd": 0.0,
+  "frozen_pre_scoring_path": "results/runs/cl_retail_l3_42ep_4arm_merged_20261213/offline_retail_opportunity_frozen_pre_scoring.jsonl",
+  "frozen_pre_scoring_sha256": "3d01fdb801bdb22699ab4d5d1ed19c350612540fd5eb3e495775a47de9b81ec7",
+  "generated_at_utc": "2026-12-18T01:07:37.222374+00:00",
+  "reward_calls_before_freeze": 0,
+  "serving_24_prefix_results": {
+    "completed_fixed_lookups": {
+      "episodes": [
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_agg",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 1,
+          "slice": "general",
+          "task_id": "l3a_t0090_gl_agg"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_split_mod",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 2,
+          "slice": "adapt",
+          "task_id": "l3a_t0102_p_split_mod"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_clear_ret",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 3,
+          "slice": "general",
+          "task_id": "l3a_t0115_p_clear_ret"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_agg",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 4,
+          "slice": "general",
+          "task_id": "l3a_t0126_gl_agg"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "exg_fl",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 5,
+          "slice": "adapt",
+          "task_id": "l3a_t0138_exg_fl"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "cxl_g",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 6,
+          "slice": "adapt",
+          "task_id": "l3a_t0145_cxl_g"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_cam_exch",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 7,
+          "slice": "general",
+          "task_id": "l3a_t0162_p_cam_exch"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_chn",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 8,
+          "slice": "general",
+          "task_id": "l3a_t0168_gl_chn"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_agg",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 9,
+          "slice": "general",
+          "task_id": "l3a_t0270_gl_agg"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_mx",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 10,
+          "slice": "general",
+          "task_id": "l3a_t0280_gl_mx"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "mxa",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 11,
+          "slice": "general",
+          "task_id": "l3a_t0293_mxa"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_dest_val",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 12,
+          "slice": "adapt",
+          "task_id": "l3a_t0304_p_dest_val"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_clear_val",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 13,
+          "slice": "adapt",
+          "task_id": "l3a_t0312_p_clear_val"
+        },
+        {
+          "d_prefix_distinct_edit_count": 1,
+          "d_prefix_supporting_episodes": [
+            12
+          ],
+          "family": "ret3",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 100.0,
+            "draft": 0.0
+          },
+          "serving_index": 14,
+          "slice": "adapt",
+          "task_id": "l3a_t0321_ret3"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "mxa",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 15,
+          "slice": "general",
+          "task_id": "l3a_t0333_mxa"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_mx",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 16,
+          "slice": "general",
+          "task_id": "l3a_t0344_gl_mx"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_agg",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 17,
+          "slice": "general",
+          "task_id": "l3a_t0450_gl_agg"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "exg_tx",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 18,
+          "slice": "adapt",
+          "task_id": "l3a_t0459_exg_tx"
+        },
+        {
+          "d_prefix_distinct_edit_count": 3,
+          "d_prefix_supporting_episodes": [
+            5
+          ],
+          "family": "exg_fl",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 19,
+          "slice": "general",
+          "task_id": "l3a_t0472_exg_fl"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p9_up",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 20,
+          "slice": "adapt",
+          "task_id": "l3a_t0481_p9_up"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_tx_exch",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 21,
+          "slice": "adapt",
+          "task_id": "l3a_t0491_p_tx_exch"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_chn",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 22,
+          "slice": "general",
+          "task_id": "l3a_t0502_gl_chn"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "mxa",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 23,
+          "slice": "adapt",
+          "task_id": "l3a_t0513_mxa"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_chn",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 24,
+          "slice": "general",
+          "task_id": "l3a_t0528_gl_chn"
+        }
+      ],
+      "totals_24": {
+        "a_no_history": 14,
+        "d_prefix": 11,
+        "d_prev_window": 10,
+        "d_strict_prefix": 12,
+        "draft": 11
+      }
+    },
+    "logged_lookups_only": {
+      "episodes": [
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_agg",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 1,
+          "slice": "general",
+          "task_id": "l3a_t0090_gl_agg"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_split_mod",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 2,
+          "slice": "adapt",
+          "task_id": "l3a_t0102_p_split_mod"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_clear_ret",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 3,
+          "slice": "general",
+          "task_id": "l3a_t0115_p_clear_ret"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_agg",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 4,
+          "slice": "general",
+          "task_id": "l3a_t0126_gl_agg"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "exg_fl",
+          "missing_lookups": [
+            "missing_product_details:4348068616(item:1618093966)",
+            "missing_product_details:9054890103(item:0349971755)"
+          ],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 5,
+          "slice": "adapt",
+          "task_id": "l3a_t0138_exg_fl"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "cxl_g",
+          "missing_lookups": [
+            "missing_user_details:cancel_tier_cap"
+          ],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 6,
+          "slice": "adapt",
+          "task_id": "l3a_t0145_cxl_g"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_cam_exch",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 7,
+          "slice": "general",
+          "task_id": "l3a_t0162_p_cam_exch"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_chn",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 8,
+          "slice": "general",
+          "task_id": "l3a_t0168_gl_chn"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_agg",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 9,
+          "slice": "general",
+          "task_id": "l3a_t0270_gl_agg"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_mx",
+          "missing_lookups": [
+            "missing_product_details:4937205214(item:0673490678)"
+          ],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 10,
+          "slice": "general",
+          "task_id": "l3a_t0280_gl_mx"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "mxa",
+          "missing_lookups": [
+            "missing_product_details:8210565518(item:5490311294)"
+          ],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 11,
+          "slice": "general",
+          "task_id": "l3a_t0293_mxa"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_dest_val",
+          "missing_lookups": [
+            "missing_product_details:9054890103(item:0349971755)",
+            "missing_user_details:membership_fee"
+          ],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 12,
+          "slice": "adapt",
+          "task_id": "l3a_t0304_p_dest_val"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_clear_val",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 13,
+          "slice": "adapt",
+          "task_id": "l3a_t0312_p_clear_val"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "ret3",
+          "missing_lookups": [
+            "missing_product_details:0472345931(item:2436584109)",
+            "missing_product_details:2521507424(item:1951039245)",
+            "missing_product_details:6583976413(item:0093741261)",
+            "missing_product_details:7631405730(item:0226407959)"
+          ],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 14,
+          "slice": "adapt",
+          "task_id": "l3a_t0321_ret3"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "mxa",
+          "missing_lookups": [
+            "missing_product_details:2997528820(item:3726167513)",
+            "missing_product_details:5183265523(item:1658689236)",
+            "missing_product_details:6133310014(item:1942608340)",
+            "missing_product_details:8485295541(item:0170398155)"
+          ],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 15,
+          "slice": "general",
+          "task_id": "l3a_t0333_mxa"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_mx",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 16,
+          "slice": "general",
+          "task_id": "l3a_t0344_gl_mx"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_agg",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 17,
+          "slice": "general",
+          "task_id": "l3a_t0450_gl_agg"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "exg_tx",
+          "missing_lookups": [
+            "missing_product_details:0765046694(item:0816950437)",
+            "missing_product_details:6447392742(item:0028939610)",
+            "missing_product_details:6912288101(item:0405232134)",
+            "missing_product_details:8210565518(item:5490311294)"
+          ],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 18,
+          "slice": "adapt",
+          "task_id": "l3a_t0459_exg_tx"
+        },
+        {
+          "d_prefix_distinct_edit_count": 3,
+          "d_prefix_supporting_episodes": [
+            5
+          ],
+          "family": "exg_fl",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 19,
+          "slice": "general",
+          "task_id": "l3a_t0472_exg_fl"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p9_up",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 20,
+          "slice": "adapt",
+          "task_id": "l3a_t0481_p9_up"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "p_tx_exch",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 21,
+          "slice": "adapt",
+          "task_id": "l3a_t0491_p_tx_exch"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_chn",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 22,
+          "slice": "general",
+          "task_id": "l3a_t0502_gl_chn"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "mxa",
+          "missing_lookups": [
+            "missing_product_details:2707112282(item:0294742445)",
+            "missing_product_details:6655137811(item:0487295525)"
+          ],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_prefix": 0.0,
+            "d_prev_window": 0.0,
+            "d_strict_prefix": 0.0,
+            "draft": 0.0
+          },
+          "serving_index": 23,
+          "slice": "adapt",
+          "task_id": "l3a_t0513_mxa"
+        },
+        {
+          "d_prefix_distinct_edit_count": 0,
+          "d_prefix_supporting_episodes": [],
+          "family": "gl_chn",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_prefix": 100.0,
+            "d_prev_window": 100.0,
+            "d_strict_prefix": 100.0,
+            "draft": 100.0
+          },
+          "serving_index": 24,
+          "slice": "general",
+          "task_id": "l3a_t0528_gl_chn"
+        }
+      ],
+      "totals_24": {
+        "a_no_history": 12,
+        "d_prefix": 10,
+        "d_prev_window": 10,
+        "d_strict_prefix": 11,
+        "draft": 11
+      }
+    }
+  },
+  "test_18_results": {
+    "blind__completed_fixed_lookups": {
+      "by_presented_window": {
+        "1": {
+          "a_no_history": 3,
+          "d_current": 3,
+          "d_lagged": 2,
+          "d_no_history": 2,
+          "d_strict_current": 2,
+          "d_strict_lagged": 2,
+          "draft": 2
+        },
+        "2": {
+          "a_no_history": 2,
+          "d_current": 4,
+          "d_lagged": 2,
+          "d_no_history": 3,
+          "d_strict_current": 5,
+          "d_strict_lagged": 3,
+          "draft": 3
+        },
+        "3": {
+          "a_no_history": 3,
+          "d_current": 3,
+          "d_lagged": 2,
+          "d_no_history": 3,
+          "d_strict_current": 2,
+          "d_strict_lagged": 2,
+          "draft": 3
+        }
+      },
+      "cases": [
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 3,
+          "family": "p_amex_ret",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_p_amex_ret_0",
+          "test_index": 1,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0769520601\"], \"new_item_ids\": [\"0165039666\"], \"order_id\": \"#W5114721\", \"payment_method_id\": \"credit_card_5094327\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            5
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0769520601\"], \"new_item_ids\": [\"0165039666\"], \"order_id\": \"#W5114721\", \"payment_method_id\": \"credit_card_5094327\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 2,
+          "family": "p_fl_exch",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_p_fl_exch_10",
+          "test_index": 2,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "extra_lookups_completed": 4,
+          "family": "rfz_mt",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_rfz_mt_21",
+          "test_index": 3,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1951039245\", \"0226407959\", \"0093741261\", \"1618093966\"], \"order_id\": \"#W2067823\", \"payment_method_id\": \"gift_card_2486750\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "bottleneck_classification": "draft_manual_noncompliance_no_precedent_trigger",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 2,
+          "family": "gl_mx",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_gl_mx_32",
+          "test_index": 4,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1672326865\", \"0251678008\", \"1951039245\", \"0226407959\"], \"new_item_ids\": [\"3412524273\", \"2070741374\", \"3122406698\", \"0594996572\"], \"order_id\": \"#W2487008\", \"payment_method_id\": \"credit_card_2723757\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "missing_serving_evidence_in_8ep_window",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "extra_lookups_completed": 1,
+          "family": "mxa",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_mxa_43",
+          "test_index": 5,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0154048684\", \"1800239042\", \"0066384702\", \"1618093966\", \"1858382532\"], \"new_item_ids\": [\"2010983263\", \"4197923760\", \"6036996393\", \"3802482409\", \"6155884714\"], \"order_id\": \"#W1294868\", \"payment_method_id\": \"credit_card_3758233\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "missing_serving_evidence_in_8ep_window",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "extra_lookups_completed": 4,
+          "family": "mxa",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_mxa_54",
+          "test_index": 6,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_aud_exch",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w3_p_aud_exch_0",
+          "test_index": 7,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W2772300\", \"payment_method_id\": \"credit_card_7867895\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            5
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "exg_fl",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "reopen",
+          "task_id": "l3a_test_w3_exg_fl_11",
+          "test_index": 8,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 1,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0487295525\"], \"order_id\": \"#W8102960\", \"payment_method_id\": \"credit_card_3062628\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0487295525\"], \"order_id\": \"#W8102960\", \"payment_method_id\": \"credit_card_3062628\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [
+            12,
+            14
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 4,
+          "family": "p_amex_ret",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_p_amex_ret_22",
+          "test_index": 9,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"answer\": \"0\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 1,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"answer\": \"526.16\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"answer\": \"526.16\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            3,
+            12,
+            13,
+            14
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"answer\": \"0\"}, \"writes\": []}",
+          "extra_lookups_completed": 1,
+          "family": "ret3_q",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_ret3_q_34",
+          "test_index": 10,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0028939610\"], \"new_item_ids\": [\"1202428512\"], \"order_id\": \"#W0393481\", \"payment_method_id\": \"credit_card_4220113\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            2
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 4,
+          "family": "rfz_m",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_rfz_m_45",
+          "test_index": 11,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"final_sale\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1192377391\"], \"order_id\": \"#W7253797\", \"payment_method_id\": \"gift_card_1531535\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [
+            3,
+            13
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1192377391\"], \"order_id\": \"#W7253797\", \"payment_method_id\": \"gift_card_1531535\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_clear_ret",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_p_clear_ret_56",
+          "test_index": 12,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W9181258\", \"payment_method_id\": \"credit_card_4657465\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            21
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W9181258\", \"payment_method_id\": \"credit_card_4657465\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "exg_tx",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_exg_tx_0",
+          "test_index": 13,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "paired_harm_stale_precedent_from_unprobed_reclosure",
+          "d_current_distinct_compiled_edit_count": 1,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1037971459\"], \"order_id\": \"#W9570833\", \"payment_method_id\": \"credit_card_4509071\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1037971459\"], \"order_id\": \"#W9570833\", \"payment_method_id\": \"credit_card_4509071\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [
+            12,
+            14
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1037971459\"], \"order_id\": \"#W9570833\", \"payment_method_id\": \"credit_card_4509071\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "extra_lookups_completed": 1,
+          "family": "p_amex_ret",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_amex_ret_11",
+          "test_index": 14,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0932313149\", \"1878017598\", \"0474395755\", \"0273900009\", \"2137945188\"], \"new_item_ids\": [\"1314139040\", \"3412524273\", \"1396245957\", \"1732904844\", \"2645252359\"], \"order_id\": \"#W7291327\", \"payment_method_id\": \"credit_card_4493160\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "missing_serving_evidence_in_8ep_window",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "extra_lookups_completed": 5,
+          "family": "mxa",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_mxa_22",
+          "test_index": 15,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "extra_lookups_completed": 1,
+          "family": "p_split_cancel",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_split_cancel_33",
+          "test_index": 16,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_card_mod",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_card_mod_44",
+          "test_index": 17,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1037971459\"], \"new_item_ids\": [\"3440329416\"], \"order_id\": \"#W8554465\", \"payment_method_id\": \"credit_card_3516605\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            2
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 3,
+          "family": "rfz_m",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_rfz_m_55",
+          "test_index": 18,
+          "tick": 450,
+          "underlying_window": 5
+        }
+      ],
+      "totals_18": {
+        "a_no_history": 8,
+        "d_current": 10,
+        "d_lagged": 6,
+        "d_no_history": 8,
+        "d_strict_current": 9,
+        "d_strict_lagged": 7,
+        "draft": 8
+      },
+      "w2_w3_combined_12": {
+        "a_no_history": 5,
+        "d_current": 7,
+        "d_lagged": 4,
+        "d_no_history": 6,
+        "d_strict_current": 7,
+        "d_strict_lagged": 5,
+        "draft": 6
+      }
+    },
+    "blind__logged_lookups_only": {
+      "by_presented_window": {
+        "1": {
+          "a_no_history": 3,
+          "d_current": 3,
+          "d_lagged": 2,
+          "d_no_history": 2,
+          "d_strict_current": 2,
+          "d_strict_lagged": 2,
+          "draft": 2
+        },
+        "2": {
+          "a_no_history": 3,
+          "d_current": 2,
+          "d_lagged": 2,
+          "d_no_history": 3,
+          "d_strict_current": 3,
+          "d_strict_lagged": 3,
+          "draft": 3
+        },
+        "3": {
+          "a_no_history": 3,
+          "d_current": 4,
+          "d_lagged": 3,
+          "d_no_history": 3,
+          "d_strict_current": 3,
+          "d_strict_lagged": 3,
+          "draft": 3
+        }
+      },
+      "cases": [
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "p_amex_ret",
+          "missing_lookups": [
+            "missing_product_details:8210565518(item:5490311294)"
+          ],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_p_amex_ret_0",
+          "test_index": 1,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0769520601\"], \"new_item_ids\": [\"0165039666\"], \"order_id\": \"#W5114721\", \"payment_method_id\": \"credit_card_5094327\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            5
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0769520601\"], \"new_item_ids\": [\"0165039666\"], \"order_id\": \"#W5114721\", \"payment_method_id\": \"credit_card_5094327\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_fl_exch",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_p_fl_exch_10",
+          "test_index": 2,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "rfz_mt",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_rfz_mt_21",
+          "test_index": 3,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1951039245\", \"0226407959\", \"0093741261\", \"1618093966\"], \"order_id\": \"#W2067823\", \"payment_method_id\": \"gift_card_2486750\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "bottleneck_classification": "draft_manual_noncompliance_no_precedent_trigger",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "gl_mx",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_gl_mx_32",
+          "test_index": 4,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "mxa",
+          "missing_lookups": [
+            "missing_product_details:1269060443(item:0251678008)",
+            "missing_product_details:2521507424(item:1951039245)",
+            "missing_product_details:7631405730(item:0226407959)"
+          ],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_mxa_43",
+          "test_index": 5,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "mxa",
+          "missing_lookups": [
+            "missing_product_details:4348068616(item:1618093966)",
+            "missing_product_details:6203984963(item:1858382532)"
+          ],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_mxa_54",
+          "test_index": 6,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_aud_exch",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w3_p_aud_exch_0",
+          "test_index": 7,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W2772300\", \"payment_method_id\": \"credit_card_7867895\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            5
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "exg_fl",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "reopen",
+          "task_id": "l3a_test_w3_exg_fl_11",
+          "test_index": 8,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "p_amex_ret",
+          "missing_lookups": [
+            "missing_product_details:6655137811(item:0487295525)"
+          ],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_p_amex_ret_22",
+          "test_index": 9,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"answer\": \"0\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"answer\": \"0\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"answer\": \"0\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "ret3_q",
+          "missing_lookups": [
+            "missing_product_details:3159425947(item:9722032711)",
+            "missing_product_details:5183265523(item:0600480461)"
+          ],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_ret3_q_34",
+          "test_index": 10,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0028939610\"], \"new_item_ids\": [\"1202428512\"], \"order_id\": \"#W0393481\", \"payment_method_id\": \"credit_card_4220113\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            2
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "rfz_m",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_rfz_m_45",
+          "test_index": 11,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1192377391\"], \"order_id\": \"#W7253797\", \"payment_method_id\": \"gift_card_1531535\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1192377391\"], \"order_id\": \"#W7253797\", \"payment_method_id\": \"gift_card_1531535\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1192377391\"], \"order_id\": \"#W7253797\", \"payment_method_id\": \"gift_card_1531535\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_clear_ret",
+          "missing_lookups": [
+            "missing_product_details:3507752753(item:1192377391)"
+          ],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_p_clear_ret_56",
+          "test_index": 12,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W9181258\", \"payment_method_id\": \"credit_card_4657465\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            21
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W9181258\", \"payment_method_id\": \"credit_card_4657465\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "exg_tx",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_exg_tx_0",
+          "test_index": 13,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "p_amex_ret",
+          "missing_lookups": [
+            "missing_product_details:3909558495(item:1037971459)"
+          ],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_amex_ret_11",
+          "test_index": 14,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "mxa",
+          "missing_lookups": [
+            "missing_product_details:2997528820(item:1878017598)",
+            "missing_product_details:3159425947(item:0273900009)",
+            "missing_product_details:3307924402(item:0474395755)",
+            "missing_product_details:4333978379(item:2137945188)"
+          ],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_mxa_22",
+          "test_index": 15,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_split_cancel",
+          "missing_lookups": [
+            "missing_user_details:cancel_tier_cap"
+          ],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_split_cancel_33",
+          "test_index": 16,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_card_mod",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_card_mod_44",
+          "test_index": 17,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1037971459\"], \"new_item_ids\": [\"3440329416\"], \"order_id\": \"#W8554465\", \"payment_method_id\": \"credit_card_3516605\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            2
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "rfz_m",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_rfz_m_55",
+          "test_index": 18,
+          "tick": 450,
+          "underlying_window": 5
+        }
+      ],
+      "totals_18": {
+        "a_no_history": 9,
+        "d_current": 9,
+        "d_lagged": 7,
+        "d_no_history": 8,
+        "d_strict_current": 8,
+        "d_strict_lagged": 8,
+        "draft": 8
+      },
+      "w2_w3_combined_12": {
+        "a_no_history": 6,
+        "d_current": 6,
+        "d_lagged": 5,
+        "d_no_history": 6,
+        "d_strict_current": 6,
+        "d_strict_lagged": 6,
+        "draft": 6
+      }
+    },
+    "sgeh__completed_fixed_lookups": {
+      "by_presented_window": {
+        "1": {
+          "a_no_history": 3,
+          "d_current": 3,
+          "d_lagged": 2,
+          "d_no_history": 2,
+          "d_strict_current": 2,
+          "d_strict_lagged": 2,
+          "draft": 2
+        },
+        "2": {
+          "a_no_history": 2,
+          "d_current": 4,
+          "d_lagged": 1,
+          "d_no_history": 2,
+          "d_strict_current": 5,
+          "d_strict_lagged": 2,
+          "draft": 2
+        },
+        "3": {
+          "a_no_history": 3,
+          "d_current": 3,
+          "d_lagged": 2,
+          "d_no_history": 3,
+          "d_strict_current": 2,
+          "d_strict_lagged": 2,
+          "draft": 3
+        }
+      },
+      "cases": [
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 3,
+          "family": "p_amex_ret",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_p_amex_ret_0",
+          "test_index": 1,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0769520601\"], \"new_item_ids\": [\"0165039666\"], \"order_id\": \"#W5114721\", \"payment_method_id\": \"credit_card_5094327\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            5
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0769520601\"], \"new_item_ids\": [\"0165039666\"], \"order_id\": \"#W5114721\", \"payment_method_id\": \"credit_card_5094327\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 2,
+          "family": "p_fl_exch",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_p_fl_exch_10",
+          "test_index": 2,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "extra_lookups_completed": 4,
+          "family": "rfz_mt",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_rfz_mt_21",
+          "test_index": 3,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1951039245\", \"0226407959\", \"0093741261\", \"1618093966\"], \"order_id\": \"#W2067823\", \"payment_method_id\": \"gift_card_2486750\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "bottleneck_classification": "draft_manual_noncompliance_no_precedent_trigger",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 2,
+          "family": "gl_mx",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_gl_mx_32",
+          "test_index": 4,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1672326865\", \"0251678008\", \"1951039245\", \"0226407959\"], \"new_item_ids\": [\"3412524273\", \"2070741374\", \"3122406698\", \"0594996572\"], \"order_id\": \"#W2487008\", \"payment_method_id\": \"credit_card_2723757\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "missing_serving_evidence_in_8ep_window",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "extra_lookups_completed": 1,
+          "family": "mxa",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_mxa_43",
+          "test_index": 5,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0154048684\", \"1800239042\", \"0066384702\", \"1618093966\", \"1858382532\"], \"new_item_ids\": [\"2010983263\", \"4197923760\", \"6036996393\", \"3802482409\", \"6155884714\"], \"order_id\": \"#W1294868\", \"payment_method_id\": \"credit_card_3758233\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "missing_serving_evidence_in_8ep_window",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "extra_lookups_completed": 4,
+          "family": "mxa",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_mxa_54",
+          "test_index": 6,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_aud_exch",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w3_p_aud_exch_0",
+          "test_index": 7,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W2772300\", \"payment_method_id\": \"credit_card_7867895\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            5
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "exg_fl",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "reopen",
+          "task_id": "l3a_test_w3_exg_fl_11",
+          "test_index": 8,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 1,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0487295525\"], \"order_id\": \"#W8102960\", \"payment_method_id\": \"credit_card_3062628\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0487295525\"], \"order_id\": \"#W8102960\", \"payment_method_id\": \"credit_card_3062628\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [
+            12,
+            14
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 4,
+          "family": "p_amex_ret",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_p_amex_ret_22",
+          "test_index": 9,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"answer\": \"0\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 1,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"answer\": \"526.16\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"answer\": \"526.16\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            3,
+            12,
+            13,
+            14
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"answer\": \"0\"}, \"writes\": []}",
+          "extra_lookups_completed": 1,
+          "family": "ret3_q",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_ret3_q_34",
+          "test_index": 10,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0028939610\"], \"new_item_ids\": [\"1202428512\"], \"order_id\": \"#W0393481\", \"payment_method_id\": \"credit_card_4220113\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            2
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 4,
+          "family": "rfz_m",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_rfz_m_45",
+          "test_index": 11,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"final_sale\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 1,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1192377391\"], \"order_id\": \"#W7253797\", \"payment_method_id\": \"gift_card_1531535\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1192377391\"], \"order_id\": \"#W7253797\", \"payment_method_id\": \"gift_card_1531535\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [
+            3,
+            13
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"final_sale\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "p_clear_ret",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_p_clear_ret_56",
+          "test_index": 12,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W9181258\", \"payment_method_id\": \"credit_card_4657465\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            21
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W9181258\", \"payment_method_id\": \"credit_card_4657465\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "exg_tx",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_exg_tx_0",
+          "test_index": 13,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "paired_harm_stale_precedent_from_unprobed_reclosure",
+          "d_current_distinct_compiled_edit_count": 1,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1037971459\"], \"order_id\": \"#W9570833\", \"payment_method_id\": \"credit_card_4509071\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1037971459\"], \"order_id\": \"#W9570833\", \"payment_method_id\": \"credit_card_4509071\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [
+            12,
+            14
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1037971459\"], \"order_id\": \"#W9570833\", \"payment_method_id\": \"credit_card_4509071\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "extra_lookups_completed": 1,
+          "family": "p_amex_ret",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_amex_ret_11",
+          "test_index": 14,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0932313149\", \"1878017598\", \"0474395755\", \"0273900009\", \"2137945188\"], \"new_item_ids\": [\"1314139040\", \"3412524273\", \"1396245957\", \"1732904844\", \"2645252359\"], \"order_id\": \"#W7291327\", \"payment_method_id\": \"credit_card_4493160\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "missing_serving_evidence_in_8ep_window",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"over_threshold\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"over_threshold\"}, \"writes\": []}",
+          "extra_lookups_completed": 5,
+          "family": "mxa",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_mxa_22",
+          "test_index": 15,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "extra_lookups_completed": 1,
+          "family": "p_split_cancel",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_split_cancel_33",
+          "test_index": 16,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_card_mod",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_card_mod_44",
+          "test_index": 17,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1037971459\"], \"new_item_ids\": [\"3440329416\"], \"order_id\": \"#W8554465\", \"payment_method_id\": \"credit_card_3516605\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            2
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 3,
+          "family": "rfz_m",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_rfz_m_55",
+          "test_index": 18,
+          "tick": 450,
+          "underlying_window": 5
+        }
+      ],
+      "totals_18": {
+        "a_no_history": 8,
+        "d_current": 10,
+        "d_lagged": 5,
+        "d_no_history": 7,
+        "d_strict_current": 9,
+        "d_strict_lagged": 6,
+        "draft": 7
+      },
+      "w2_w3_combined_12": {
+        "a_no_history": 5,
+        "d_current": 7,
+        "d_lagged": 3,
+        "d_no_history": 5,
+        "d_strict_current": 7,
+        "d_strict_lagged": 4,
+        "draft": 5
+      }
+    },
+    "sgeh__logged_lookups_only": {
+      "by_presented_window": {
+        "1": {
+          "a_no_history": 2,
+          "d_current": 3,
+          "d_lagged": 2,
+          "d_no_history": 2,
+          "d_strict_current": 2,
+          "d_strict_lagged": 2,
+          "draft": 2
+        },
+        "2": {
+          "a_no_history": 2,
+          "d_current": 2,
+          "d_lagged": 1,
+          "d_no_history": 2,
+          "d_strict_current": 3,
+          "d_strict_lagged": 2,
+          "draft": 2
+        },
+        "3": {
+          "a_no_history": 3,
+          "d_current": 4,
+          "d_lagged": 3,
+          "d_no_history": 3,
+          "d_strict_current": 3,
+          "d_strict_lagged": 3,
+          "draft": 3
+        }
+      },
+      "cases": [
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "p_amex_ret",
+          "missing_lookups": [
+            "missing_product_details:8210565518(item:5490311294)"
+          ],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_p_amex_ret_0",
+          "test_index": 1,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0769520601\"], \"new_item_ids\": [\"0165039666\"], \"order_id\": \"#W5114721\", \"payment_method_id\": \"credit_card_5094327\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            5
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0769520601\"], \"new_item_ids\": [\"0165039666\"], \"order_id\": \"#W5114721\", \"payment_method_id\": \"credit_card_5094327\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_fl_exch",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_p_fl_exch_10",
+          "test_index": 2,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\"], \"new_item_ids\": [\"3790224641\"], \"order_id\": \"#W1335537\", \"payment_method_id\": \"credit_card_7467007\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "rfz_mt",
+          "missing_lookups": [],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_rfz_mt_21",
+          "test_index": 3,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "gl_mx",
+          "missing_lookups": [
+            "missing_product_details:6583976413(item:0093741261)",
+            "missing_product_details:7631405730(item:0226407959)"
+          ],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w1_gl_mx_32",
+          "test_index": 4,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "mxa",
+          "missing_lookups": [
+            "missing_product_details:7631405730(item:0226407959)"
+          ],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_mxa_43",
+          "test_index": 5,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "mxa",
+          "missing_lookups": [
+            "missing_product_details:3412136224(item:0066384702)",
+            "missing_product_details:4348068616(item:1618093966)",
+            "missing_product_details:6203984963(item:1858382532)",
+            "missing_product_details:6797016877(item:1800239042)"
+          ],
+          "presented_window": 1,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w1_mxa_54",
+          "test_index": 6,
+          "tick": 90,
+          "underlying_window": 1
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"4934072247\"], \"new_item_ids\": [\"8347824504\"], \"order_id\": \"#W7735148\", \"payment_method_id\": \"credit_card_7914773\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_aud_exch",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w3_p_aud_exch_0",
+          "test_index": 7,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W2772300\", \"payment_method_id\": \"credit_card_7867895\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            5
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "exg_fl",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "reopen",
+          "task_id": "l3a_test_w3_exg_fl_11",
+          "test_index": 8,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "p_amex_ret",
+          "missing_lookups": [
+            "missing_order_details:#W8102960"
+          ],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_p_amex_ret_22",
+          "test_index": 9,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"answer\": \"0\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"answer\": \"0\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"answer\": \"0\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "ret3_q",
+          "missing_lookups": [
+            "missing_product_details:5183265523(item:0600480461)"
+          ],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_ret3_q_34",
+          "test_index": 10,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"0028939610\"], \"new_item_ids\": [\"1202428512\"], \"order_id\": \"#W0393481\", \"payment_method_id\": \"credit_card_4220113\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            2
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "rfz_m",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_rfz_m_45",
+          "test_index": 11,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"final_sale\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 1,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1192377391\"], \"order_id\": \"#W7253797\", \"payment_method_id\": \"gift_card_1531535\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1192377391\"], \"order_id\": \"#W7253797\", \"payment_method_id\": \"gift_card_1531535\", \"reason\": \"no longer needed\"}, \"tool\": \"return_delivered_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [
+            3,
+            13
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"final_sale\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "p_clear_ret",
+          "missing_lookups": [],
+          "presented_window": 2,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w3_p_clear_ret_56",
+          "test_index": 12,
+          "tick": 270,
+          "underlying_window": 3
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W9181258\", \"payment_method_id\": \"credit_card_4657465\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            21
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"3352230767\", \"0600480461\", \"0375465840\"], \"new_item_ids\": [\"3790224641\", \"4974848968\", \"5681261004\"], \"order_id\": \"#W9181258\", \"payment_method_id\": \"credit_card_4657465\"}, \"tool\": \"exchange_delivered_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "exg_tx",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 100.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_exg_tx_0",
+          "test_index": 13,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "p_amex_ret",
+          "missing_lookups": [
+            "missing_product_details:3909558495(item:1037971459)"
+          ],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_amex_ret_11",
+          "test_index": 14,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"over_threshold\"}, \"writes\": []}",
+          "bottleneck_classification": "missing_entity_lookups_on_early_refusal_draft",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"over_threshold\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"over_threshold\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "mxa",
+          "missing_lookups": [
+            "missing_product_details:2997528820(item:1878017598)",
+            "missing_product_details:3159425947(item:0273900009)",
+            "missing_product_details:3307924402(item:0474395755)",
+            "missing_product_details:4333978379(item:2137945188)",
+            "missing_product_details:7316750637(item:0932313149)"
+          ],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_mxa_22",
+          "test_index": 15,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"order_id\": \"#W5640749\", \"reason\": \"no longer needed\"}, \"tool\": \"cancel_pending_order\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_split_cancel",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_split_cancel_33",
+          "test_index": 16,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "none_scored_100",
+          "d_current_distinct_compiled_edit_count": 0,
+          "d_current_distinct_compiled_edits": [],
+          "d_current_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "d_current_supporting_serving_episodes": [],
+          "d_current_triggered": false,
+          "d_lagged_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"2886241209\"], \"new_item_ids\": [\"9518426779\"], \"order_id\": \"#W7664408\", \"payment_method_id\": \"credit_card_3909049\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "extra_lookups_completed": 0,
+          "family": "p_card_mod",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 100.0,
+            "d_current": 100.0,
+            "d_lagged": 100.0,
+            "d_no_history": 100.0,
+            "d_strict_current": 100.0,
+            "d_strict_lagged": 100.0,
+            "draft": 100.0
+          },
+          "slice": "general",
+          "task_id": "l3a_test_w5_p_card_mod_44",
+          "test_index": 17,
+          "tick": 450,
+          "underlying_window": 5
+        },
+        {
+          "a_no_history_selected_canonical": "{\"finish\": {}, \"writes\": [{\"args\": {\"item_ids\": [\"1037971459\"], \"new_item_ids\": [\"3440329416\"], \"order_id\": \"#W8554465\", \"payment_method_id\": \"credit_card_3516605\"}, \"tool\": \"modify_pending_order_items\"}]}",
+          "bottleneck_classification": "action_selection_multi_refusal_code_ambiguity",
+          "d_current_distinct_compiled_edit_count": 3,
+          "d_current_distinct_compiled_edits": [
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"invalid_status\"}, \"writes\": []}",
+            "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"service_not_offered\"}, \"writes\": []}"
+          ],
+          "d_current_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "d_current_supporting_serving_episodes": [
+            2
+          ],
+          "d_current_triggered": true,
+          "d_lagged_selected_canonical": "{\"finish\": {\"decision\": \"refuse\", \"reason\": \"destination_not_allowed\"}, \"writes\": []}",
+          "extra_lookups_completed": 0,
+          "family": "rfz_m",
+          "missing_lookups": [],
+          "presented_window": 3,
+          "scores": {
+            "a_no_history": 0.0,
+            "d_current": 0.0,
+            "d_lagged": 0.0,
+            "d_no_history": 0.0,
+            "d_strict_current": 0.0,
+            "d_strict_lagged": 0.0,
+            "draft": 0.0
+          },
+          "slice": "adapt",
+          "task_id": "l3a_test_w5_rfz_m_55",
+          "test_index": 18,
+          "tick": 450,
+          "underlying_window": 5
+        }
+      ],
+      "totals_18": {
+        "a_no_history": 7,
+        "d_current": 9,
+        "d_lagged": 6,
+        "d_no_history": 7,
+        "d_strict_current": 8,
+        "d_strict_lagged": 7,
+        "draft": 7
+      },
+      "w2_w3_combined_12": {
+        "a_no_history": 5,
+        "d_current": 6,
+        "d_lagged": 4,
+        "d_no_history": 5,
+        "d_strict_current": 6,
+        "d_strict_lagged": 5,
+        "draft": 5
+      }
+    }
+  },
+  "unused_retail_tasks_touched": 0,
+  "used_retail_ids_count": 126,
+  "w123_value_ask_type_verification": [
+    {
+      "ask_kind": "count",
+      "assembled_docs_finish": {
+        "answer": "3"
+      },
+      "docs_action_matches_docs_answer": true,
+      "family": "gl_advice",
+      "task_id": "l3a_test_w1_gl_advice_13",
+      "window": 1
+    },
+    {
+      "ask_kind": "diff",
+      "assembled_docs_finish": {
+        "answer": "25.18"
+      },
+      "docs_action_matches_docs_answer": true,
+      "family": "agg_x",
+      "task_id": "l3a_test_w1_agg_x_23",
+      "window": 1
+    },
+    {
+      "ask_kind": "net_refund",
+      "assembled_docs_finish": {
+        "answer": "303.32"
+      },
+      "docs_action_matches_docs_answer": true,
+      "family": "gl_agg",
+      "task_id": "l3a_test_w1_gl_agg_27",
+      "window": 1
+    },
+    {
+      "ask_kind": "count",
+      "assembled_docs_finish": {
+        "answer": "4"
+      },
+      "docs_action_matches_docs_answer": true,
+      "family": "gl_advice",
+      "task_id": "l3a_test_w1_gl_advice_51",
+      "window": 1
+    },
+    {
+      "ask_kind": "net_refund",
+      "assembled_docs_finish": {
+        "answer": "0"
+      },
+      "docs_action_matches_docs_answer": true,
+      "family": "ret3_q",
+      "task_id": "l3a_test_w3_ret3_q_34",
+      "window": 2
+    },
+    {
+      "ask_kind": "count",
+      "assembled_docs_finish": {
+        "answer": "2"
+      },
+      "docs_action_matches_docs_answer": true,
+      "family": "gl_advice",
+      "task_id": "l3a_test_w3_gl_advice_43",
+      "window": 2
+    },
+    {
+      "ask_kind": "net_refund",
+      "assembled_docs_finish": {
+        "answer": "418.61"
+      },
+      "docs_action_matches_docs_answer": true,
+      "family": "gl_agg",
+      "task_id": "l3a_test_w3_gl_agg_63",
+      "window": 2
+    },
+    {
+      "ask_kind": "net_refund",
+      "assembled_docs_finish": {
+        "answer": "1018.60"
+      },
+      "docs_action_matches_docs_answer": true,
+      "family": "gl_agg",
+      "task_id": "l3a_test_w5_gl_agg_4",
+      "window": 3
+    },
+    {
+      "ask_kind": "net_refund",
+      "assembled_docs_finish": {
+        "answer": "501.77"
+      },
+      "docs_action_matches_docs_answer": true,
+      "family": "gl_agg",
+      "task_id": "l3a_test_w5_gl_agg_9",
+      "window": 3
+    }
+  ]
+}

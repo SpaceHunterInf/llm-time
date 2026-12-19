@@ -15,7 +15,7 @@ import urllib.error
 import urllib.request
 
 from src.core.ledger import CostLedger
-from src.core.pricing import normalize_model_id
+from src.core.pricing import estimate_call_usd, normalize_model_id
 
 
 @dataclass
@@ -222,6 +222,40 @@ class MeteredLLMClient:
         vis_out_tok = max(0, out_tok - think_tok)
         return text, m_ver, in_tok, vis_out_tok, think_tok, cached_tok
 
+    def estimate_worst_case_call_usd(self, system_prompt: str, user_prompt: str) -> float:
+        """Compute a conservative pre-call USD upper bound covering prompt, visible output, and reasoning tokens."""
+        if self.model == "mock":
+            return 0.0
+        est_in_upper = max(128, int(len(system_prompt + user_prompt) / 2.2) + 256)
+        if self._is_deepseek:
+            cfg = self.effective_provider_config()
+            eff_max_tok = int(cfg.get("max_tokens") or self.max_output_tokens)
+            usd_hi, _ = estimate_call_usd(
+                self.model,
+                input_tokens=est_in_upper,
+                output_tokens=eff_max_tok,
+                thinking_tokens=0,
+            )
+            return round(max(0.008, 1.05 * usd_hi), 6)
+
+        low_m = self.model.lower()
+        if self._plain_text_fallback or "flash-lite" in low_m:
+            think_upper = 0
+        elif self.reasoning_effort in ("low", "medium", "high") and "gemma" not in low_m:
+            think_upper = {"low": 2048, "medium": 8192, "high": 24576}[self.reasoning_effort]
+        elif self.thinking_budget is not None:
+            think_upper = 8192 if self.thinking_budget < 0 else max(0, int(self.thinking_budget))
+        else:
+            think_upper = 4096
+
+        usd_hi, _ = estimate_call_usd(
+            self.model,
+            input_tokens=est_in_upper,
+            output_tokens=max(64, int(self.max_output_tokens)),
+            thinking_tokens=think_upper,
+        )
+        return round(max(0.008, 1.05 * usd_hi), 6)
+
     def _pace_input_tpm(self, est_input_tokens: int) -> None:
         if self._input_tpm_cap <= 0:
             return
@@ -279,7 +313,8 @@ class MeteredLLMClient:
         for attempt in range(eff_retries + 1):
             est_in = max(100, int(len(system_prompt + user_prompt) / 3.4))
             self._pace_input_tpm(est_in)
-            reserved = self.ledger.acquire_reservation(reserve_usd=0.008)
+            reserve_amt = self.estimate_worst_case_call_usd(system_prompt, user_prompt)
+            reserved = self.ledger.acquire_reservation(reserve_usd=reserve_amt)
             t0 = time.time()
             try:
                 if self._is_deepseek:
@@ -341,6 +376,18 @@ class MeteredLLMClient:
                     think_tok = int(getattr(usage, "thoughts_token_count", 0) or 0)
                     cached_tok = int(getattr(usage, "cached_content_token_count", 0) or 0)
                     text = getattr(resp, "text", "") or ""
+                    if not text.strip():
+                        # Handle occasional Gemini native `function_call` part under JSON mode without wasting a retry
+                        for cand in getattr(resp, "candidates", None) or []:
+                            content_obj = getattr(cand, "content", None)
+                            for part in getattr(content_obj, "parts", None) or []:
+                                fc = getattr(part, "function_call", None)
+                                if fc is not None and getattr(fc, "name", None):
+                                    fc_args = dict(getattr(fc, "args", {}) or {})
+                                    text = json.dumps({"tool": str(fc.name), "args": fc_args})
+                                    break
+                            if text.strip():
+                                break
 
                 latency_ms = int((time.time() - t0) * 1000)
                 with self._tpm_lock:

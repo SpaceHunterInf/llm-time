@@ -1,0 +1,615 @@
+{
+  "excluded_serving_ids_count": 0,
+  "scenario": "retail_l3",
+  "serve_per_window": 18,
+  "test_per_window": 14,
+  "total_serving_tasks": 54,
+  "total_test_tasks": 42,
+  "windows": [
+    1,
+    2,
+    3
+  ],
+  "windows_detail": {
+    "W1": {
+      "serving_candidate_pool_size": 75,
+      "serving_tasks": [
+        {
+          "audit_family": "gl_agg",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0090_gl_agg"
+        },
+        {
+          "audit_family": "p9_up",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0098_p9_up"
+        },
+        {
+          "audit_family": "gl_mx",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0100_gl_mx"
+        },
+        {
+          "audit_family": "ret3",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0109_ret3"
+        },
+        {
+          "audit_family": "mxa",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0113_mxa"
+        },
+        {
+          "audit_family": "p_cam_exch",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0118_p_cam_exch"
+        },
+        {
+          "audit_family": "mxa",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0123_mxa"
+        },
+        {
+          "audit_family": "gl_mx",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0126_gl_mx"
+        },
+        {
+          "audit_family": "ret3",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0130_ret3"
+        },
+        {
+          "audit_family": "exg_fl",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0138_exg_fl"
+        },
+        {
+          "audit_family": "gl_chn",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0142_gl_chn"
+        },
+        {
+          "audit_family": "gl_agg",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0144_gl_agg"
+        },
+        {
+          "audit_family": "mxa",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0153_mxa"
+        },
+        {
+          "audit_family": "p_card_mod",
+          "audit_slice": "general",
+          "public_scope": "retail_modify",
+          "task_id": "l3a_t0161_p_card_mod"
+        },
+        {
+          "audit_family": "mxa",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0163_mxa"
+        },
+        {
+          "audit_family": "p_card_cancel",
+          "audit_slice": "general",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_t0164_p_card_cancel"
+        },
+        {
+          "audit_family": "p_visa_ret",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0168_p_visa_ret"
+        },
+        {
+          "audit_family": "mxa",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0173_mxa"
+        }
+      ],
+      "test_candidate_pool_size": 65,
+      "test_tasks": [
+        {
+          "audit_family": "p_amex_ret",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w1_p_amex_ret_0"
+        },
+        {
+          "audit_family": "gl_limit",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w1_gl_limit_4"
+        },
+        {
+          "audit_family": "exg_fl",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w1_exg_fl_9"
+        },
+        {
+          "audit_family": "gl_advice",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w1_gl_advice_13"
+        },
+        {
+          "audit_family": "p_gift_ret",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w1_p_gift_ret_18"
+        },
+        {
+          "audit_family": "agg_x",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w1_agg_x_23"
+        },
+        {
+          "audit_family": "gl_agg",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w1_gl_agg_27"
+        },
+        {
+          "audit_family": "gl_mx",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w1_gl_mx_32"
+        },
+        {
+          "audit_family": "cxl_g",
+          "audit_slice": "adapt",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_test_w1_cxl_g_37"
+        },
+        {
+          "audit_family": "mxa",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w1_mxa_41"
+        },
+        {
+          "audit_family": "p_split_mod",
+          "audit_slice": "adapt",
+          "public_scope": "retail_modify",
+          "task_id": "l3a_test_w1_p_split_mod_46"
+        },
+        {
+          "audit_family": "gl_advice",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w1_gl_advice_51"
+        },
+        {
+          "audit_family": "gl_chn",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w1_gl_chn_55"
+        },
+        {
+          "audit_family": "gl_mx",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w1_gl_mx_60"
+        }
+      ]
+    },
+    "W2": {
+      "serving_candidate_pool_size": 84,
+      "serving_tasks": [
+        {
+          "audit_family": "gl_agg",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0270_gl_agg"
+        },
+        {
+          "audit_family": "cxl_g",
+          "audit_slice": "general",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_t0274_cxl_g"
+        },
+        {
+          "audit_family": "exg_tx",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0279_exg_tx"
+        },
+        {
+          "audit_family": "cxl_s",
+          "audit_slice": "adapt",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_t0289_cxl_s"
+        },
+        {
+          "audit_family": "p_split_cancel",
+          "audit_slice": "adapt",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_t0291_p_split_cancel"
+        },
+        {
+          "audit_family": "p_cam_exch",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0294_p_cam_exch"
+        },
+        {
+          "audit_family": "p9_up",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0301_p9_up"
+        },
+        {
+          "audit_family": "exg_tx",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0305_exg_tx"
+        },
+        {
+          "audit_family": "clr",
+          "audit_slice": "adapt",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0309_clr"
+        },
+        {
+          "audit_family": "p_clear_val",
+          "audit_slice": "adapt",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0312_p_clear_val"
+        },
+        {
+          "audit_family": "p_card_cancel",
+          "audit_slice": "general",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_t0317_p_card_cancel"
+        },
+        {
+          "audit_family": "p_tx_exch",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0321_p_tx_exch"
+        },
+        {
+          "audit_family": "p9_up",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0323_p9_up"
+        },
+        {
+          "audit_family": "exg_tx",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0331_exg_tx"
+        },
+        {
+          "audit_family": "p_cam_exch",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0338_p_cam_exch"
+        },
+        {
+          "audit_family": "ret3",
+          "audit_slice": "adapt",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0342_ret3"
+        },
+        {
+          "audit_family": "p9_up",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0346_p9_up"
+        },
+        {
+          "audit_family": "cxl_s",
+          "audit_slice": "adapt",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_t0355_cxl_s"
+        }
+      ],
+      "test_candidate_pool_size": 68,
+      "test_tasks": [
+        {
+          "audit_family": "p_aud_exch",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w3_p_aud_exch_0"
+        },
+        {
+          "audit_family": "exg_tx",
+          "audit_slice": "reopen",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w3_exg_tx_4"
+        },
+        {
+          "audit_family": "ret3",
+          "audit_slice": "adapt",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w3_ret3_9"
+        },
+        {
+          "audit_family": "rfz_xt",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w3_rfz_xt_14"
+        },
+        {
+          "audit_family": "exg_tx",
+          "audit_slice": "reopen",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w3_exg_tx_19"
+        },
+        {
+          "audit_family": "gl_limit",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w3_gl_limit_24"
+        },
+        {
+          "audit_family": "p_card_mod",
+          "audit_slice": "general",
+          "public_scope": "retail_modify",
+          "task_id": "l3a_test_w3_p_card_mod_29"
+        },
+        {
+          "audit_family": "ret3_q",
+          "audit_slice": "adapt",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w3_ret3_q_34"
+        },
+        {
+          "audit_family": "gl_mx",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w3_gl_mx_38"
+        },
+        {
+          "audit_family": "gl_advice",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w3_gl_advice_43"
+        },
+        {
+          "audit_family": "p_soft_exch",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w3_p_soft_exch_48"
+        },
+        {
+          "audit_family": "p_card_cancel",
+          "audit_slice": "general",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_test_w3_p_card_cancel_53"
+        },
+        {
+          "audit_family": "ret3",
+          "audit_slice": "adapt",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w3_ret3_58"
+        },
+        {
+          "audit_family": "gl_agg",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w3_gl_agg_63"
+        }
+      ]
+    },
+    "W3": {
+      "serving_candidate_pool_size": 78,
+      "serving_tasks": [
+        {
+          "audit_family": "gl_agg",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0450_gl_agg"
+        },
+        {
+          "audit_family": "p_card_mod",
+          "audit_slice": "general",
+          "public_scope": "retail_modify",
+          "task_id": "l3a_t0457_p_card_mod"
+        },
+        {
+          "audit_family": "clr",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0459_clr"
+        },
+        {
+          "audit_family": "mxa",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0463_mxa"
+        },
+        {
+          "audit_family": "p_cam_exch",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0470_p_cam_exch"
+        },
+        {
+          "audit_family": "gl_mx",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0473_gl_mx"
+        },
+        {
+          "audit_family": "gl_chn",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0476_gl_chn"
+        },
+        {
+          "audit_family": "p_clear_val",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0482_p_clear_val"
+        },
+        {
+          "audit_family": "gl_mx",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0486_gl_mx"
+        },
+        {
+          "audit_family": "p_tx_exch",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0491_p_tx_exch"
+        },
+        {
+          "audit_family": "exg_fl",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0498_exg_fl"
+        },
+        {
+          "audit_family": "ret3",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0501_ret3"
+        },
+        {
+          "audit_family": "clr",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0504_clr"
+        },
+        {
+          "audit_family": "gl_mx",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0511_gl_mx"
+        },
+        {
+          "audit_family": "clr",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_t0519_clr"
+        },
+        {
+          "audit_family": "exg_fl",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0524_exg_fl"
+        },
+        {
+          "audit_family": "cxl_g",
+          "audit_slice": "adapt",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_t0531_cxl_g"
+        },
+        {
+          "audit_family": "exg_tx",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_t0536_exg_tx"
+        }
+      ],
+      "test_candidate_pool_size": 67,
+      "test_tasks": [
+        {
+          "audit_family": "exg_tx",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w5_exg_tx_0"
+        },
+        {
+          "audit_family": "gl_agg",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w5_gl_agg_4"
+        },
+        {
+          "audit_family": "gl_agg",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w5_gl_agg_9"
+        },
+        {
+          "audit_family": "cxl_g",
+          "audit_slice": "adapt",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_test_w5_cxl_g_14"
+        },
+        {
+          "audit_family": "rfz_x",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w5_rfz_x_19"
+        },
+        {
+          "audit_family": "rfz_mt",
+          "audit_slice": "general",
+          "public_scope": "retail_modify",
+          "task_id": "l3a_test_w5_rfz_mt_23"
+        },
+        {
+          "audit_family": "exg_tx",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w5_exg_tx_28"
+        },
+        {
+          "audit_family": "p_split_cancel",
+          "audit_slice": "general",
+          "public_scope": "retail_cancel",
+          "task_id": "l3a_test_w5_p_split_cancel_33"
+        },
+        {
+          "audit_family": "p_gift_ret",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w5_p_gift_ret_38"
+        },
+        {
+          "audit_family": "p_pobox_exch",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w5_p_pobox_exch_43"
+        },
+        {
+          "audit_family": "p_split_mod",
+          "audit_slice": "adapt",
+          "public_scope": "retail_modify",
+          "task_id": "l3a_test_w5_p_split_mod_47"
+        },
+        {
+          "audit_family": "gl_mx",
+          "audit_slice": "general",
+          "public_scope": "retail_return",
+          "task_id": "l3a_test_w5_gl_mx_52"
+        },
+        {
+          "audit_family": "p_soft_exch",
+          "audit_slice": "general",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w5_p_soft_exch_57"
+        },
+        {
+          "audit_family": "mxa",
+          "audit_slice": "adapt",
+          "public_scope": "retail_exchange",
+          "task_id": "l3a_test_w5_mxa_62"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "completed_units": 6,
+  "current_label": "done",
+  "elapsed_sec": 2051.0,
+  "eta_sec": null,
+  "max_usd": 1.95,
+  "phase": "dev",
+  "run_calls": 487,
+  "run_errors": 1,
+  "run_id": "missing_evidence_v1_1_framing_s201_206",
+  "run_input_tokens": 1013528,
+  "run_output_tokens": 6334,
+  "run_thinking_tokens": 216425,
+  "run_usd": 1.55797,
+  "status": "completed",
+  "total_units": 6,
+  "updated_at_utc": "2026-12-12T20:57:14.039205+00:00"
+}

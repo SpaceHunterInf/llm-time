@@ -1,0 +1,47 @@
+{
+  "abs_diff_usd": 3e-06,
+  "by_method": {
+    "arm_0_draft_cache_only": {
+      "calls": 285,
+      "input_tokens": 587118,
+      "output_tokens": 14761,
+      "thinking_tokens": 11434,
+      "usd": 0.538581
+    },
+    "arm_h_exploratory_multi_option_reviewer": {
+      "calls": 1,
+      "input_tokens": 4448,
+      "output_tokens": 292,
+      "thinking_tokens": 0,
+      "usd": 0.004431
+    },
+    "serve_cached_manual_no_writer": {
+      "calls": 311,
+      "input_tokens": 579051,
+      "output_tokens": 15921,
+      "thinking_tokens": 18493,
+      "usd": 0.563337
+    }
+  },
+  "by_status": {
+    "ok": {
+      "calls": 596,
+      "usd": 1.104512
+    },
+    "retry": {
+      "calls": 1,
+      "usd": 0.001833
+    }
+  },
+  "component_sum_usd": 1.106345,
+  "error_calls": 0,
+  "first_ledger_row": 123994,
+  "last_ledger_row": 124590,
+  "ledger_row_count": 597,
+  "ledger_sum_usd": 1.106342,
+  "ok_ledger_usd": 1.104512,
+  "reconciled_within_0_0005": true,
+  "retry_calls": 1,
+  "retry_ledger_usd": 0.001833,
+  "run_id": "slb_bank_independent_lagged_control_20261217"
+}

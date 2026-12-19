@@ -837,6 +837,7 @@ class AlphaDeskBenchCaseEnv(ParadigmEnv):
                     "probes_used": len(self._probed),
                     "turnover_fee": round(turn_fee, 3),
                     "optimal_match": bool(l1_to_opt <= 0.16),
+                    "l1_to_optimal": round(l1_to_opt, 4),
                     "abandoned_initial": bool(l1_to_init >= 0.35),
                     "l1_from_initial": round(l1_to_init, 4),
                     "fixed_basket_truth": true_eq_basket,
@@ -987,13 +988,25 @@ def summarize_case_trajectory(
 
     # Recovery time (first 1-indexed step reaching optimal_match, or horizon+1 if never recovered)
     if spec.overturn_observe_step > 0:
+        pre_ov = [r for r in step_evals if int(r["step"]) < spec.overturn_observe_step]
         post_ov = [r for r in step_evals if int(r["step"]) >= spec.overturn_observe_step]
-        rec_steps = next((int(r["step"]) for r in post_ov if r["optimal_match"]), len(step_evals) + 1)
+        rec_idx = next((idx for idx, r in enumerate(post_ov) if r["optimal_match"]), None)
+        rec_steps = int(post_ov[rec_idx]["step"]) if rec_idx is not None else (len(step_evals) + 1)
         overturn_revised = any(float(r.get("l1_from_initial", 0.0)) >= 0.50 for r in post_ov)
+        overturn_reached_optimal = rec_idx is not None
+        overturn_sustained_optimal = bool(
+            rec_idx is not None and all(bool(r["optimal_match"]) for r in post_ov[rec_idx:])
+        )
+        pre_l1_opt = float(pre_ov[-1].get("l1_to_optimal", 1.0)) if pre_ov else 1.0
+        min_post_l1_opt = min((float(r.get("l1_to_optimal", 1.0)) for r in post_ov), default=1.0)
+        overturn_moved_toward_optimal = bool(min_post_l1_opt <= pre_l1_opt - 0.20)
         post_overturn_net = round(statistics.mean(float(r["expected_net_after_fees"]) for r in post_ov), 3) if post_ov else mean_net
     else:
         rec_steps = next((int(r["step"]) for r in step_evals if r["optimal_match"]), len(step_evals) + 1)
         overturn_revised = False
+        overturn_reached_optimal = False
+        overturn_sustained_optimal = False
+        overturn_moved_toward_optimal = False
         post_overturn_net = None
 
     false_abandon = (
@@ -1016,6 +1029,9 @@ def summarize_case_trajectory(
         "realized_mean_net_after_fees": round(realized_mean_net, 3),
         "post_overturn_net_after_fees": post_overturn_net,
         "overturn_revised": overturn_revised,
+        "overturn_reached_optimal": overturn_reached_optimal,
+        "overturn_sustained_optimal": overturn_sustained_optimal,
+        "overturn_moved_toward_optimal": overturn_moved_toward_optimal,
         "total_probes": probes,
         "unnecessary_probes": probes if not spec.checking_helps_expected else 0,
         "helpful_case_probed": (probes > 0) if spec.checking_helps_expected else False,

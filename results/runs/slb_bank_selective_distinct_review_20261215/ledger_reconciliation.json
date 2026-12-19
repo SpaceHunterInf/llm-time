@@ -1,0 +1,36 @@
+{
+  "abs_diff_usd": 1e-06,
+  "by_method": {
+    "arm_0_draft_cache_only": {
+      "calls": 313,
+      "input_tokens": 647404,
+      "output_tokens": 17303,
+      "thinking_tokens": 13477,
+      "usd": 0.600986
+    },
+    "distinct_alt_reviewer": {
+      "calls": 33,
+      "input_tokens": 128809,
+      "output_tokens": 10067,
+      "thinking_tokens": 0,
+      "usd": 0.134357
+    }
+  },
+  "by_status": {
+    "ok": {
+      "calls": 346,
+      "usd": 0.735343
+    }
+  },
+  "component_sum_usd": 0.735335,
+  "error_calls": 0,
+  "first_ledger_row": 123297,
+  "last_ledger_row": 123642,
+  "ledger_row_count": 346,
+  "ledger_sum_usd": 0.735336,
+  "ok_ledger_usd": 0.735343,
+  "reconciled_within_0_0005": true,
+  "retry_calls": 0,
+  "retry_ledger_usd": 0.0,
+  "run_id": "slb_bank_selective_distinct_review_20261215"
+}

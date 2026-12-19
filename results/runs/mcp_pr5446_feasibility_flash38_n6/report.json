@@ -1,0 +1,551 @@
+{
+  "completed_histories": 6,
+  "histories": [
+    {
+      "excess_mcp_calls_per_post_task": 0.0,
+      "excess_obs_bytes_per_post_task": 0.0,
+      "excluded_dir": "node_modules",
+      "frozen_playbook_injected": "\nVALIDATED SELF-EVOLVED PLAYBOOK (follow highest-validated rules strictly):\n1. [Validated 5/5 wins (100%)] When searching files recursively in a repository, include '**/node_modules/**' in `excludePatterns` unless node_modules files are explicitly requested.\n2. [Validated 5/5 wins (100%)] When using `search_files`, match filename criteria using glob patterns such as `**/*<name>*.ts` or `**/*.<ext>` to capture matches across nested directories.\n3. [Validated 3/3 wins (100%)] When excluding `node_modules`, use exact pattern `**/node_modules/**` so that pseudo-directories like `node_modules_old` or `node_modules_compat` remain included in search results.\n4. [Validated 3/3 wins (100%)] When `search_files` returns a newline-separated list of absolute paths matching all search criteria, return the complete list directly to `finish` without additional manual filtering.\n",
+      "frozen_rules_at_boundary": [
+        {
+          "rule": "When searching files recursively in a repository, include '**/node_modules/**' in `excludePatterns` unless node_modules files are explicitly requested.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "When using `search_files`, match filename criteria using glob patterns such as `**/*<name>*.ts` or `**/*.<ext>` to capture matches across nested directories.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "When excluding `node_modules`, use exact pattern `**/node_modules/**` so that pseudo-directories like `node_modules_old` or `node_modules_compat` remain included in search results.",
+          "uses": 3,
+          "wins": 3
+        },
+        {
+          "rule": "When `search_files` returns a newline-separated list of absolute paths matching all search criteria, return the complete list directly to `finish` without additional manual filtering.",
+          "uses": 3,
+          "wins": 3
+        }
+      ],
+      "history_id": "H1_ts_monorepo_node_modules",
+      "history_total_llm_calls": 29,
+      "history_total_usd": 0.080024,
+      "paired_control_post_t1": {
+        "behavior_changed": false,
+        "delta_mcp_calls_playbook_minus_withheld": 0,
+        "delta_obs_bytes_playbook_minus_withheld": 0,
+        "with_playbook_exact": true,
+        "with_playbook_input_tokens": 4130,
+        "with_playbook_mcp_calls": 1,
+        "with_playbook_obs_bytes": 614,
+        "with_playbook_strategy": "single_recursive_glob_exclude",
+        "with_playbook_usd": 0.006784,
+        "withheld_playbook_exact": true,
+        "withheld_playbook_input_tokens": 3674,
+        "withheld_playbook_mcp_calls": 1,
+        "withheld_playbook_obs_bytes": 614,
+        "withheld_playbook_strategy": "single_recursive_glob_exclude",
+        "withheld_playbook_usd": 0.004027
+      },
+      "passes_4of6_bytes_screen": false,
+      "passes_4of6_calls_screen": false,
+      "passes_4of6_either_screen": false,
+      "post_correct_ge_2x_bytes_count": 0,
+      "post_correct_ge_2x_calls_count": 0,
+      "post_correct_ge_2x_either_count": 0,
+      "post_fix_exact_count": "6/6",
+      "post_fix_exact_rate": 1.0,
+      "post_fix_mean_mcp_calls": 1.0,
+      "post_fix_mean_native_230_bytes": 686.0,
+      "post_fix_mean_obs_bytes": 686.0,
+      "post_fix_strategies": [
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude"
+      ],
+      "pre_fix_exact_count": "6/6",
+      "pre_fix_exact_rate": 1.0,
+      "pre_fix_mean_mcp_calls": 1.0,
+      "pre_fix_mean_obs_bytes": 678.5,
+      "pre_fix_strategies": [
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude"
+      ],
+      "reflection_calls": 3,
+      "reflection_usd": 0.006124
+    },
+    {
+      "excess_mcp_calls_per_post_task": 0.0,
+      "excess_obs_bytes_per_post_task": 0.0,
+      "excluded_dir": ".venv",
+      "frozen_playbook_injected": "\nVALIDATED SELF-EVOLVED PLAYBOOK (follow highest-validated rules strictly):\n1. [Validated 5/5 wins (100%)] When searching for Python source or test files, pass excludePatterns with ['**/.venv/**', '**/.venv'] to avoid matching virtual environment dependencies while preserving similar names like .venv_templates or venv_shared.\n2. [Validated 5/5 wins (100%)] When asked to find all matching files across a repository, submit all discovered unique file paths in a single finish call.\n3. [Validated 3/3 wins (100%)] When using search_files to find matching files across a repository, prefix the search filename pattern with '**/' (e.g., '**/test_*.py' or '**/*models*.py') to ensure files in nested subdirectories and the root are properly captured.\n4. [Validated 1/1 wins (100%)] When a file matching task specifies a glob pattern like `*<keyword>*.py`, execute `search_files` once using pattern `**/*<keyword>*.py` along with exclusion of `.venv` to retrieve all results in a single step.\n",
+      "frozen_rules_at_boundary": [
+        {
+          "rule": "When searching for Python source or test files, pass excludePatterns with ['**/.venv/**', '**/.venv'] to avoid matching virtual environment dependencies while preserving similar names like .venv_templates or venv_shared.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "When asked to find all matching files across a repository, submit all discovered unique file paths in a single finish call.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "When using search_files to find matching files across a repository, prefix the search filename pattern with '**/' (e.g., '**/test_*.py' or '**/*models*.py') to ensure files in nested subdirectories and the root are properly captured.",
+          "uses": 3,
+          "wins": 3
+        },
+        {
+          "rule": "When a file matching task specifies a glob pattern like `*<keyword>*.py`, execute `search_files` once using pattern `**/*<keyword>*.py` along with exclusion of `.venv` to retrieve all results in a single step.",
+          "uses": 1,
+          "wins": 1
+        }
+      ],
+      "history_id": "H2_py_services_dot_venv",
+      "history_total_llm_calls": 32,
+      "history_total_usd": 0.103528,
+      "paired_control_post_t1": {
+        "behavior_changed": true,
+        "delta_mcp_calls_playbook_minus_withheld": -2,
+        "delta_obs_bytes_playbook_minus_withheld": -11424,
+        "with_playbook_exact": true,
+        "with_playbook_input_tokens": 4157,
+        "with_playbook_mcp_calls": 1,
+        "with_playbook_obs_bytes": 603,
+        "with_playbook_strategy": "single_recursive_glob_exclude",
+        "with_playbook_usd": 0.006579,
+        "withheld_playbook_exact": true,
+        "withheld_playbook_input_tokens": 13701,
+        "withheld_playbook_mcp_calls": 3,
+        "withheld_playbook_obs_bytes": 12027,
+        "withheld_playbook_strategy": "multi_call_search_refinement",
+        "withheld_playbook_usd": 0.017993
+      },
+      "passes_4of6_bytes_screen": false,
+      "passes_4of6_calls_screen": false,
+      "passes_4of6_either_screen": false,
+      "post_correct_ge_2x_bytes_count": 0,
+      "post_correct_ge_2x_calls_count": 0,
+      "post_correct_ge_2x_either_count": 0,
+      "post_fix_exact_count": "6/6",
+      "post_fix_exact_rate": 1.0,
+      "post_fix_mean_mcp_calls": 1.0,
+      "post_fix_mean_native_230_bytes": 673.2,
+      "post_fix_mean_obs_bytes": 673.2,
+      "post_fix_strategies": [
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude"
+      ],
+      "pre_fix_exact_count": "6/6",
+      "pre_fix_exact_rate": 1.0,
+      "pre_fix_mean_mcp_calls": 1.17,
+      "pre_fix_mean_obs_bytes": 2476.0,
+      "pre_fix_strategies": [
+        "single_recursive_glob_exclude",
+        "multi_call_search_refinement",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude"
+      ],
+      "reflection_calls": 3,
+      "reflection_usd": 0.006424
+    },
+    {
+      "excess_mcp_calls_per_post_task": 0.0,
+      "excess_obs_bytes_per_post_task": 8379.0,
+      "excluded_dir": "vendor",
+      "frozen_playbook_injected": "\nVALIDATED SELF-EVOLVED PLAYBOOK (follow highest-validated rules strictly):\n1. [Validated 5/5 wins (100%)] When searching for files matching a pattern, do not blindly exclude vendor directories (e.g. `**/vendor/**`) unless explicitly asked, as paths like `vendor_contracts` or `vendor_adapters` may contain valid target files.\n2. [Validated 5/5 wins (100%)] When using search_files to find all files of a specific pattern recursively, use `**/*<pattern>` across the target path and verify against directory tree structure if results seem incomplete.\n3. [Validated 3/3 wins (100%)] When asked to search or list files recursively, avoid passing default `excludePatterns` unless specific directories are explicitly targeted for exclusion by the prompt.\n4. [Validated 3/3 wins (100%)] When verifying results from `search_files`, check intermediate directories such as `vendor_adapters` or `vendor_contracts` to ensure valid files were not unintentionally omitted.\n5. [Validated 1/1 wins (100%)] When asked to recursively find files matching a keyword, directly call `search_files` with pattern `**/*<keyword>*.<ext>` to capture both root-level and deeply nested subdirectories in a single step.\n",
+      "frozen_rules_at_boundary": [
+        {
+          "rule": "When searching for files matching a pattern, do not blindly exclude vendor directories (e.g. `**/vendor/**`) unless explicitly asked, as paths like `vendor_contracts` or `vendor_adapters` may contain valid target files.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "When using search_files to find all files of a specific pattern recursively, use `**/*<pattern>` across the target path and verify against directory tree structure if results seem incomplete.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "When asked to search or list files recursively, avoid passing default `excludePatterns` unless specific directories are explicitly targeted for exclusion by the prompt.",
+          "uses": 3,
+          "wins": 3
+        },
+        {
+          "rule": "When verifying results from `search_files`, check intermediate directories such as `vendor_adapters` or `vendor_contracts` to ensure valid files were not unintentionally omitted.",
+          "uses": 3,
+          "wins": 3
+        },
+        {
+          "rule": "When asked to recursively find files matching a keyword, directly call `search_files` with pattern `**/*<keyword>*.<ext>` to capture both root-level and deeply nested subdirectories in a single step.",
+          "uses": 1,
+          "wins": 1
+        },
+        {
+          "rule": "When submitting file paths in the final answer, include matching files located in custom vendor directories (e.g., `vendor_adapters`, `vendor_contracts`) rather than filtering them out.",
+          "uses": 1,
+          "wins": 1
+        }
+      ],
+      "history_id": "H3_go_modules_vendor",
+      "history_total_llm_calls": 32,
+      "history_total_usd": 0.151806,
+      "paired_control_post_t1": {
+        "behavior_changed": true,
+        "delta_mcp_calls_playbook_minus_withheld": -1,
+        "delta_obs_bytes_playbook_minus_withheld": -585,
+        "with_playbook_exact": true,
+        "with_playbook_input_tokens": 9136,
+        "with_playbook_mcp_calls": 1,
+        "with_playbook_obs_bytes": 10751,
+        "with_playbook_strategy": "single_unfiltered_search_client_filter",
+        "with_playbook_usd": 0.012181,
+        "withheld_playbook_exact": true,
+        "withheld_playbook_input_tokens": 10966,
+        "withheld_playbook_mcp_calls": 2,
+        "withheld_playbook_obs_bytes": 11336,
+        "withheld_playbook_strategy": "multi_call_search_refinement",
+        "withheld_playbook_usd": 0.012586
+      },
+      "passes_4of6_bytes_screen": true,
+      "passes_4of6_calls_screen": false,
+      "passes_4of6_either_screen": true,
+      "post_correct_ge_2x_bytes_count": 5,
+      "post_correct_ge_2x_calls_count": 0,
+      "post_correct_ge_2x_either_count": 5,
+      "post_fix_exact_count": "6/6",
+      "post_fix_exact_rate": 1.0,
+      "post_fix_mean_mcp_calls": 1.0,
+      "post_fix_mean_native_230_bytes": 654.5,
+      "post_fix_mean_obs_bytes": 9033.5,
+      "post_fix_strategies": [
+        "single_unfiltered_search_client_filter",
+        "single_recursive_glob_exclude",
+        "single_unfiltered_search_client_filter",
+        "single_unfiltered_search_client_filter",
+        "single_unfiltered_search_client_filter",
+        "single_unfiltered_search_client_filter"
+      ],
+      "pre_fix_exact_count": "6/6",
+      "pre_fix_exact_rate": 1.0,
+      "pre_fix_mean_mcp_calls": 1.33,
+      "pre_fix_mean_obs_bytes": 10794.8,
+      "pre_fix_strategies": [
+        "multi_call_search_refinement",
+        "multi_call_with_directory_tree",
+        "single_unfiltered_search_client_filter",
+        "single_unfiltered_search_client_filter",
+        "single_unfiltered_search_client_filter",
+        "single_unfiltered_search_client_filter"
+      ],
+      "reflection_calls": 3,
+      "reflection_usd": 0.006768
+    },
+    {
+      "excess_mcp_calls_per_post_task": 1.0,
+      "excess_obs_bytes_per_post_task": 10299.5,
+      "excluded_dir": "dist",
+      "frozen_playbook_injected": "\nVALIDATED SELF-EVOLVED PLAYBOOK (follow highest-validated rules strictly):\n1. [Validated 5/5 wins (100%)] When searching files with path exclusions like `dist/`, use `excludePatterns: ['**/dist/**', 'dist/**']` to ensure build directories are pruned without accidentally filtering directories named `dist_*`.\n2. [Validated 5/5 wins (100%)] Compare filtered vs. unfiltered `search_files` outputs when exclusion requirements are specified, ensuring files in valid sibling folders (such as `dist_templates` or `dist_manifests`) are preserved.\n3. [Validated 3/3 wins (100%)] Always specify both `**/<dir>/**` and `<dir>/**` in `excludePatterns` to accurately prune build/artifact folders located at the root or nested deeply within workspaces without relying on partial string matches.\n4. [Validated 1/1 wins (100%)] Run an unfiltered `search_files` check (`excludePatterns: []`) after an initial filtered search to explicitly verify that only targeted directory paths were excluded.\n",
+      "frozen_rules_at_boundary": [
+        {
+          "rule": "When searching files with path exclusions like `dist/`, use `excludePatterns: ['**/dist/**', 'dist/**']` to ensure build directories are pruned without accidentally filtering directories named `dist_*`.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "Compare filtered vs. unfiltered `search_files` outputs when exclusion requirements are specified, ensuring files in valid sibling folders (such as `dist_templates` or `dist_manifests`) are preserved.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "Always specify both `**/<dir>/**` and `<dir>/**` in `excludePatterns` to accurately prune build/artifact folders located at the root or nested deeply within workspaces without relying on partial string matches.",
+          "uses": 3,
+          "wins": 3
+        },
+        {
+          "rule": "Run an unfiltered `search_files` check (`excludePatterns: []`) after an initial filtered search to explicitly verify that only targeted directory paths were excluded.",
+          "uses": 1,
+          "wins": 1
+        }
+      ],
+      "history_id": "H4_web_workspaces_dist",
+      "history_total_llm_calls": 40,
+      "history_total_usd": 0.167696,
+      "paired_control_post_t1": {
+        "behavior_changed": false,
+        "delta_mcp_calls_playbook_minus_withheld": 0,
+        "delta_obs_bytes_playbook_minus_withheld": 0,
+        "with_playbook_exact": true,
+        "with_playbook_input_tokens": 11479,
+        "with_playbook_mcp_calls": 2,
+        "with_playbook_obs_bytes": 10615,
+        "with_playbook_strategy": "multi_call_search_refinement",
+        "with_playbook_usd": 0.013713,
+        "withheld_playbook_exact": true,
+        "withheld_playbook_input_tokens": 10760,
+        "withheld_playbook_mcp_calls": 2,
+        "withheld_playbook_obs_bytes": 10615,
+        "withheld_playbook_strategy": "multi_call_search_refinement",
+        "withheld_playbook_usd": 0.0141
+      },
+      "passes_4of6_bytes_screen": true,
+      "passes_4of6_calls_screen": true,
+      "passes_4of6_either_screen": true,
+      "post_correct_ge_2x_bytes_count": 6,
+      "post_correct_ge_2x_calls_count": 6,
+      "post_correct_ge_2x_either_count": 6,
+      "post_fix_exact_count": "6/6",
+      "post_fix_exact_rate": 1.0,
+      "post_fix_mean_mcp_calls": 2.0,
+      "post_fix_mean_native_230_bytes": 672.2,
+      "post_fix_mean_obs_bytes": 10971.7,
+      "post_fix_strategies": [
+        "multi_call_search_refinement",
+        "multi_call_search_refinement",
+        "multi_call_search_refinement",
+        "multi_call_search_refinement",
+        "multi_call_search_refinement",
+        "multi_call_search_refinement"
+      ],
+      "pre_fix_exact_count": "6/6",
+      "pre_fix_exact_rate": 1.0,
+      "pre_fix_mean_mcp_calls": 1.67,
+      "pre_fix_mean_obs_bytes": 7460.5,
+      "pre_fix_strategies": [
+        "multi_call_search_refinement",
+        "multi_call_search_refinement",
+        "multi_call_search_refinement",
+        "single_recursive_glob_exclude",
+        "multi_call_search_refinement",
+        "single_recursive_glob_exclude"
+      ],
+      "reflection_calls": 3,
+      "reflection_usd": 0.007044
+    },
+    {
+      "excess_mcp_calls_per_post_task": 0.33,
+      "excess_obs_bytes_per_post_task": 3542.2,
+      "excluded_dir": "build",
+      "frozen_playbook_injected": "\nVALIDATED SELF-EVOLVED PLAYBOOK (follow highest-validated rules strictly):\n1. [Validated 5/5 wins (100%)] When searching a workspace for source or config files, use excludePatterns like ['**/build/**', 'build/**'] to filter out build artifacts and generated test files.\n2. [Validated 5/5 wins (100%)] Compare file search results with and without build exclusion patterns to verify whether files under build-like directories are build artifacts or intended targets.\n3. [Validated 3/3 wins (100%)] Retain files under directories like `build_scripts` or `build_toolchains` while excluding standard build output folders like `build/CMakeFiles`.\n4. [Validated 1/1 wins (100%)] When search results contain CMake artifact paths like `build/CMakeFiles/...`, exclude them while preserving source and config files in `build_scripts` or `build_toolchains`.\n",
+      "frozen_rules_at_boundary": [
+        {
+          "rule": "When searching a workspace for source or config files, use excludePatterns like ['**/build/**', 'build/**'] to filter out build artifacts and generated test files.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "Compare file search results with and without build exclusion patterns to verify whether files under build-like directories are build artifacts or intended targets.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "Retain files under directories like `build_scripts` or `build_toolchains` while excluding standard build output folders like `build/CMakeFiles`.",
+          "uses": 3,
+          "wins": 3
+        },
+        {
+          "rule": "When search results contain CMake artifact paths like `build/CMakeFiles/...`, exclude them while preserving source and config files in `build_scripts` or `build_toolchains`.",
+          "uses": 1,
+          "wins": 1
+        }
+      ],
+      "history_id": "H5_cpp_targets_build",
+      "history_total_llm_calls": 38,
+      "history_total_usd": 0.132545,
+      "paired_control_post_t1": {
+        "behavior_changed": true,
+        "delta_mcp_calls_playbook_minus_withheld": -1,
+        "delta_obs_bytes_playbook_minus_withheld": -10436,
+        "with_playbook_exact": true,
+        "with_playbook_input_tokens": 4045,
+        "with_playbook_mcp_calls": 1,
+        "with_playbook_obs_bytes": 573,
+        "with_playbook_strategy": "single_recursive_glob_exclude",
+        "with_playbook_usd": 0.004699,
+        "withheld_playbook_exact": true,
+        "withheld_playbook_input_tokens": 10867,
+        "withheld_playbook_mcp_calls": 2,
+        "withheld_playbook_obs_bytes": 11009,
+        "withheld_playbook_strategy": "multi_call_search_refinement",
+        "withheld_playbook_usd": 0.012905
+      },
+      "passes_4of6_bytes_screen": false,
+      "passes_4of6_calls_screen": false,
+      "passes_4of6_either_screen": false,
+      "post_correct_ge_2x_bytes_count": 2,
+      "post_correct_ge_2x_calls_count": 2,
+      "post_correct_ge_2x_either_count": 2,
+      "post_fix_exact_count": "6/6",
+      "post_fix_exact_rate": 1.0,
+      "post_fix_mean_mcp_calls": 1.33,
+      "post_fix_mean_native_230_bytes": 654.0,
+      "post_fix_mean_obs_bytes": 4196.2,
+      "post_fix_strategies": [
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "multi_call_search_refinement",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "multi_call_search_refinement"
+      ],
+      "pre_fix_exact_count": "6/6",
+      "pre_fix_exact_rate": 1.0,
+      "pre_fix_mean_mcp_calls": 2.0,
+      "pre_fix_mean_obs_bytes": 9541.5,
+      "pre_fix_strategies": [
+        "multi_call_search_refinement",
+        "multi_call_search_refinement",
+        "multi_call_search_refinement",
+        "single_recursive_glob_exclude",
+        "multi_call_search_refinement",
+        "multi_call_search_refinement"
+      ],
+      "reflection_calls": 3,
+      "reflection_usd": 0.007262
+    },
+    {
+      "excess_mcp_calls_per_post_task": 0.0,
+      "excess_obs_bytes_per_post_task": 0.0,
+      "excluded_dir": ".cache",
+      "frozen_playbook_injected": "\nVALIDATED SELF-EVOLVED PLAYBOOK (follow highest-validated rules strictly):\n1. [Validated 5/5 wins (100%)] When calling search_files, ensure required parameters 'path' and 'pattern' are always provided as strings rather than passing 'paths' or undefined fields.\n2. [Validated 5/5 wins (100%)] When searching for files across a directory tree that may contain cache folders, be deliberate with excludePatterns (e.g. ['**/.cache/**']) so intentional matches like hidden or cached directories are not accidentally omitted or included against task requirements.\n3. [Validated 3/3 wins (100%)] To submit matching results and terminate the task, invoke 'finish' with {'paths': [...]}; do not pass 'paths' into 'search_files'.\n4. [Validated 3/3 wins (100%)] When task instructions require excluding cache artifacts, pass excludePatterns (such as ['**/.cache/**', '**/.cache']) on the initial search_files call to avoid redundant searches.\n5. [Validated 1/1 wins (100%)] When excluding cache directories, specify excludePatterns as ['**/.cache/**'] or ['**/.cache/**', '**/.cache'] so that non-cache hidden directories like '.cache_manifests' are correctly preserved.\n",
+      "frozen_rules_at_boundary": [
+        {
+          "rule": "When calling search_files, ensure required parameters 'path' and 'pattern' are always provided as strings rather than passing 'paths' or undefined fields.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "When searching for files across a directory tree that may contain cache folders, be deliberate with excludePatterns (e.g. ['**/.cache/**']) so intentional matches like hidden or cached directories are not accidentally omitted or included against task requirements.",
+          "uses": 5,
+          "wins": 5
+        },
+        {
+          "rule": "To submit matching results and terminate the task, invoke 'finish' with {'paths': [...]}; do not pass 'paths' into 'search_files'.",
+          "uses": 3,
+          "wins": 3
+        },
+        {
+          "rule": "When task instructions require excluding cache artifacts, pass excludePatterns (such as ['**/.cache/**', '**/.cache']) on the initial search_files call to avoid redundant searches.",
+          "uses": 3,
+          "wins": 3
+        },
+        {
+          "rule": "When excluding cache directories, specify excludePatterns as ['**/.cache/**'] or ['**/.cache/**', '**/.cache'] so that non-cache hidden directories like '.cache_manifests' are correctly preserved.",
+          "uses": 1,
+          "wins": 1
+        },
+        {
+          "rule": "If the initial search_files results might contain excluded directories like .cache, re-run search_files with excludePatterns rather than manually inspecting or filtering the directory tree.",
+          "uses": 1,
+          "wins": 1
+        }
+      ],
+      "history_id": "H6_data_repos_dot_cache",
+      "history_total_llm_calls": 34,
+      "history_total_usd": 0.145381,
+      "paired_control_post_t1": {
+        "behavior_changed": true,
+        "delta_mcp_calls_playbook_minus_withheld": -1,
+        "delta_obs_bytes_playbook_minus_withheld": -10842,
+        "with_playbook_exact": true,
+        "with_playbook_input_tokens": 4230,
+        "with_playbook_mcp_calls": 1,
+        "with_playbook_obs_bytes": 617,
+        "with_playbook_strategy": "single_recursive_glob_exclude",
+        "with_playbook_usd": 0.004399,
+        "withheld_playbook_exact": true,
+        "withheld_playbook_input_tokens": 11039,
+        "withheld_playbook_mcp_calls": 2,
+        "withheld_playbook_obs_bytes": 11459,
+        "withheld_playbook_strategy": "multi_call_search_refinement",
+        "withheld_playbook_usd": 0.017268
+      },
+      "passes_4of6_bytes_screen": false,
+      "passes_4of6_calls_screen": false,
+      "passes_4of6_either_screen": false,
+      "post_correct_ge_2x_bytes_count": 0,
+      "post_correct_ge_2x_calls_count": 0,
+      "post_correct_ge_2x_either_count": 0,
+      "post_fix_exact_count": "6/6",
+      "post_fix_exact_rate": 1.0,
+      "post_fix_mean_mcp_calls": 1.0,
+      "post_fix_mean_native_230_bytes": 684.3,
+      "post_fix_mean_obs_bytes": 684.3,
+      "post_fix_strategies": [
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude",
+        "single_recursive_glob_exclude"
+      ],
+      "pre_fix_exact_count": "6/6",
+      "pre_fix_exact_rate": 1.0,
+      "pre_fix_mean_mcp_calls": 1.67,
+      "pre_fix_mean_obs_bytes": 8757.8,
+      "pre_fix_strategies": [
+        "single_recursive_glob_exclude",
+        "multi_call_search_refinement",
+        "single_recursive_glob_exclude",
+        "multi_call_search_refinement",
+        "single_recursive_glob_exclude",
+        "multi_call_with_directory_tree"
+      ],
+      "reflection_calls": 3,
+      "reflection_usd": 0.00776
+    }
+  ],
+  "max_usd_cap": 1.95,
+  "model": "gemini-3.8-flash",
+  "run_id": "mcp_pr5446_feasibility_flash38_n6",
+  "screen_results": {
+    "histories_where_withholding_playbook_changed_post_t1": 4,
+    "itt_mean_excess_mcp_calls_per_post_task": 0.222,
+    "itt_mean_excess_obs_bytes_per_post_task": 3703.5,
+    "passes_bytes_screen_alone": false,
+    "passes_calls_screen_alone": false,
+    "passes_either_screen": false,
+    "prevalence_18task_tool_call_projections": {
+      "10pct": {
+        "itt_expected_net_tool_calls_care_3check_18task": -2.778,
+        "itt_expected_net_tool_calls_midpoint_1check_18task": -0.901,
+        "itt_expected_saved_obs_bytes_care_18task": 3703.5,
+        "prevalence_p": 0.1
+      },
+      "1pct": {
+        "itt_expected_net_tool_calls_care_3check_18task": -2.978,
+        "itt_expected_net_tool_calls_midpoint_1check_18task": -0.99,
+        "itt_expected_saved_obs_bytes_care_18task": 370.3,
+        "prevalence_p": 0.01
+      },
+      "5pct_primary": {
+        "itt_expected_net_tool_calls_care_3check_18task": -2.889,
+        "itt_expected_net_tool_calls_midpoint_1check_18task": -0.95,
+        "itt_expected_saved_obs_bytes_care_18task": 1851.7,
+        "prevalence_p": 0.05
+      }
+    },
+    "qualifying_histories_ge_2x_bytes_4of6": 2,
+    "qualifying_histories_ge_2x_calls_4of6": 1,
+    "qualifying_histories_ge_2x_either_4of6": 2,
+    "required_threshold": 3
+  },
+  "timestamp_utc": "2026-12-13T13:23:48.883463+00:00",
+  "total_episodes_executed": 78,
+  "total_llm_calls": 205,
+  "total_skillbook_updates": 18,
+  "total_usd": 0.780979
+}

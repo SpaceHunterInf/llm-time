@@ -1,0 +1,18 @@
+{
+  "anti_relaunch_ledger_blocked": true,
+  "anti_relaunch_run_dir_blocked": true,
+  "excluded_prior_banking_ids_count": 494,
+  "gate0_fixture_d_current_correct_of_42": 31,
+  "gate0_fixture_d_lagged_correct_of_42": 26,
+  "gate0_fixture_draft_correct_of_42": 19,
+  "gate0_isolated_from_selected_and_reserve_tasks": true,
+  "mid_run_budget_exhaustion_partial_preserved": true,
+  "offline_spend_usd": 0.0,
+  "pre_feedback_freeze_before_test_reward_verified": true,
+  "remaining_untouched_w2_w4_reserve_test_tasks": 47,
+  "score_free_phase1_draft_file_verified": true,
+  "selected_fresh_serving_episodes_count": 54,
+  "selected_fresh_test_tasks_count": 42,
+  "verified_at_utc": "2026-12-17T23:18:44.637505+00:00",
+  "w2_lagged_zero_episode_equals_draft_verified": true
+}

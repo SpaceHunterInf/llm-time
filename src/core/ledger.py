@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+import fcntl
 import json
 import os
 import subprocess
@@ -11,7 +13,7 @@ import time
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from src.core.pricing import estimate_call_usd, normalize_model_id
 
@@ -79,6 +81,7 @@ class CostLedger:
         self.ledger_dir = self.results_root / "ledger"
         self.ledger_file = self.ledger_dir / "api_ledger.jsonl"
         self.summary_file = self.ledger_dir / "summary.json"
+        self.lock_file = self.ledger_dir / ".ledger.lock"
         self.run_dir = self.results_root / "runs" / self._sanitize_id(run_id)
         self.progress_file = self.run_dir / "progress.json"
 
@@ -100,6 +103,17 @@ class CostLedger:
         self.run_dir.mkdir(parents=True, exist_ok=True)
         if not self.summary_file.exists():
             self.rebuild_global_summary()
+
+    @contextmanager
+    def _interprocess_file_lock(self) -> Iterator[None]:
+        """Acquire an OS-level exclusive flock so concurrent shard processes never clobber `summary.json`."""
+        self.ledger_dir.mkdir(parents=True, exist_ok=True)
+        with open(self.lock_file, "a+", encoding="utf-8") as lock_handle:
+            fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lock_handle.fileno(), fcntl.LOCK_UN)
 
     @staticmethod
     def _sanitize_id(raw: str) -> str:
@@ -172,8 +186,10 @@ class CostLedger:
             model_version=str(model_version or norm_model),
         )
         with self._lock:
-            with open(self.ledger_file, "a", encoding="utf-8") as handle:
-                handle.write(json.dumps(asdict(entry)) + "\n")
+            with self._interprocess_file_lock():
+                with open(self.ledger_file, "a", encoding="utf-8") as handle:
+                    handle.write(json.dumps(asdict(entry)) + "\n")
+                self._update_summary_unlocked(entry)
             self.run_usd += usd
             self.run_calls += 1
             if status != "ok":
@@ -181,7 +197,6 @@ class CostLedger:
             self.run_input_tokens += int(input_tokens)
             self.run_output_tokens += int(output_tokens)
             self.run_thinking_tokens += int(thinking_tokens)
-            self._update_summary_unlocked(entry)
         return entry
 
     @staticmethod
@@ -260,11 +275,24 @@ class CostLedger:
         else:
             summary = self._empty_summary()
 
+        is_ds = entry.model.lower().startswith("deepseek")
+        if is_ds:
+            summary["external_deepseek_usd"] = round(
+                float(summary.get("external_deepseek_usd", 0.0)) + entry.usd, 6
+            )
+        else:
+            summary["gemini_pool_usd"] = round(
+                float(summary.get("gemini_pool_usd", 0.0)) + entry.usd, 6
+            )
         summary["total_usd"] = round(float(summary.get("total_usd", 0.0)) + entry.usd, 6)
         summary["remaining_credit_pool_usd"] = round(
-            TOTAL_GEMINI_CREDIT_POOL_USD - summary["total_usd"], 4
+            TOTAL_GEMINI_CREDIT_POOL_USD - float(summary.get("gemini_pool_usd", summary["total_usd"])), 4
         )
         summary["total_calls"] = int(summary.get("total_calls", 0)) + 1
+        by_status = summary.setdefault("by_status", {})
+        s_rec = by_status.setdefault(entry.status, {"calls": 0, "usd": 0.0})
+        s_rec["calls"] = int(s_rec.get("calls", 0)) + 1
+        s_rec["usd"] = round(float(s_rec.get("usd", 0.0)) + entry.usd, 6)
         summary["total_input_tokens"] = int(summary.get("total_input_tokens", 0)) + entry.input_tokens
         summary["total_output_tokens"] = int(summary.get("total_output_tokens", 0)) + entry.output_tokens
         summary["total_thinking_tokens"] = (
@@ -293,51 +321,74 @@ class CostLedger:
         return {
             "credit_pool_usd": TOTAL_GEMINI_CREDIT_POOL_USD,
             "total_usd": 0.0,
+            "gemini_pool_usd": 0.0,
+            "external_deepseek_usd": 0.0,
             "remaining_credit_pool_usd": TOTAL_GEMINI_CREDIT_POOL_USD,
             "total_calls": 0,
             "total_input_tokens": 0,
             "total_output_tokens": 0,
             "total_thinking_tokens": 0,
             "monitor_contact_masked": mask_email_for_display("gs06monitor@gmail.com"),
+            "by_status": {},
             "by_phase": {},
             "by_model": {},
             "updated_at_utc": datetime.now(timezone.utc).isoformat(),
         }
 
     def rebuild_global_summary(self) -> dict[str, Any]:
-        summary = self._empty_summary()
-        if self.ledger_file.exists():
-            with open(self.ledger_file, "r", encoding="utf-8") as handle:
-                for line in handle:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    row = json.loads(line)
-                    usd = float(row.get("usd", 0.0))
-                    summary["total_usd"] = round(summary["total_usd"] + usd, 6)
-                    summary["total_calls"] += 1
-                    summary["total_input_tokens"] += int(row.get("input_tokens", 0))
-                    summary["total_output_tokens"] += int(row.get("output_tokens", 0))
-                    summary["total_thinking_tokens"] += int(row.get("thinking_tokens", 0))
-                    phase = str(row.get("phase", "dev"))
-                    summary["by_phase"][phase] = round(
-                        float(summary["by_phase"].get(phase, 0.0)) + usd, 6
-                    )
-                    model = str(row.get("model", "unknown"))
-                    m_rec = summary["by_model"].setdefault(
-                        model,
-                        {"usd": 0.0, "calls": 0, "input_tokens": 0, "output_tokens": 0, "thinking_tokens": 0},
-                    )
-                    m_rec["usd"] = round(float(m_rec["usd"]) + usd, 6)
-                    m_rec["calls"] += 1
-                    m_rec["input_tokens"] += int(row.get("input_tokens", 0))
-                    m_rec["output_tokens"] += int(row.get("output_tokens", 0))
-                    m_rec["thinking_tokens"] += int(row.get("thinking_tokens", 0))
-        summary["remaining_credit_pool_usd"] = round(
-            TOTAL_GEMINI_CREDIT_POOL_USD - summary["total_usd"], 4
-        )
-        atomic_write_json(self.summary_file, summary)
-        return summary
+        with self._lock:
+            with self._interprocess_file_lock():
+                summary = self._empty_summary()
+                if self.ledger_file.exists():
+                    with open(self.ledger_file, "r", encoding="utf-8") as handle:
+                        for line in handle:
+                            line = line.strip()
+                            if not line:
+                                continue
+                            row = json.loads(line)
+                            usd = float(row.get("usd", 0.0))
+                            model = str(row.get("model", "unknown"))
+                            status = str(row.get("status", "ok"))
+                            if model.lower().startswith("deepseek"):
+                                summary["external_deepseek_usd"] = round(
+                                    summary["external_deepseek_usd"] + usd, 6
+                                )
+                            else:
+                                summary["gemini_pool_usd"] = round(
+                                    summary["gemini_pool_usd"] + usd, 6
+                                )
+                            summary["total_usd"] = round(summary["total_usd"] + usd, 6)
+                            summary["total_calls"] += 1
+                            s_rec = summary["by_status"].setdefault(status, {"calls": 0, "usd": 0.0})
+                            s_rec["calls"] += 1
+                            s_rec["usd"] = round(float(s_rec["usd"]) + usd, 6)
+                            summary["total_input_tokens"] += int(row.get("input_tokens", 0))
+                            summary["total_output_tokens"] += int(row.get("output_tokens", 0))
+                            summary["total_thinking_tokens"] += int(row.get("thinking_tokens", 0))
+                            phase = str(row.get("phase", "dev"))
+                            summary["by_phase"][phase] = round(
+                                float(summary["by_phase"].get(phase, 0.0)) + usd, 6
+                            )
+                            m_rec = summary["by_model"].setdefault(
+                                model,
+                                {
+                                    "usd": 0.0,
+                                    "calls": 0,
+                                    "input_tokens": 0,
+                                    "output_tokens": 0,
+                                    "thinking_tokens": 0,
+                                },
+                            )
+                            m_rec["usd"] = round(float(m_rec["usd"]) + usd, 6)
+                            m_rec["calls"] += 1
+                            m_rec["input_tokens"] += int(row.get("input_tokens", 0))
+                            m_rec["output_tokens"] += int(row.get("output_tokens", 0))
+                            m_rec["thinking_tokens"] += int(row.get("thinking_tokens", 0))
+                summary["remaining_credit_pool_usd"] = round(
+                    TOTAL_GEMINI_CREDIT_POOL_USD - summary["gemini_pool_usd"], 4
+                )
+                atomic_write_json(self.summary_file, summary)
+                return summary
 
 
 def send_monitor_email(subject: str, body: str, recipient: str = "gs06monitor@gmail.com") -> bool:

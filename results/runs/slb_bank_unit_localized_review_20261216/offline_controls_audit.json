@@ -1,0 +1,4554 @@
+{
+  "api_calls": 0,
+  "api_usd": 0.0,
+  "by_window_scores": {
+    "W2": {
+      "draft": 5,
+      "model_per_unit_arm_u": 8,
+      "n": 14,
+      "scripted_reviewer_s1": 8,
+      "two_rule_diagnostic_s2": 8,
+      "whole_case_arm_w": 5
+    },
+    "W3": {
+      "draft": 6,
+      "model_per_unit_arm_u": 11,
+      "n": 14,
+      "scripted_reviewer_s1": 11,
+      "two_rule_diagnostic_s2": 11,
+      "whole_case_arm_w": 8
+    },
+    "W4": {
+      "draft": 9,
+      "model_per_unit_arm_u": 12,
+      "n": 14,
+      "scripted_reviewer_s1": 12,
+      "two_rule_diagnostic_s2": 12,
+      "whole_case_arm_w": 10
+    }
+  },
+  "candidate_coverage_pre_vs_post_abstention": {
+    "arm_u_post_abstention_saved_acc_all_42": 36,
+    "arm_u_post_abstention_saved_acc_on_reviewed_17": 17,
+    "arm_u_pre_abstention_all_alt_all_42": 34,
+    "arm_u_pre_abstention_all_alt_on_reviewed_17": 15,
+    "post_abstention_gain_vs_arm_w": 6,
+    "pre_abstention_gain_vs_arm_w": 4,
+    "s1_post_abstention_acc_all_42": 35,
+    "s1_pre_abstention_all_alt_all_42": 33,
+    "tasks_differing_pre_vs_post_abstention_in_arm_u": [
+      7,
+      8
+    ],
+    "whole_case_arm_w_all_42": 30,
+    "whole_case_arm_w_on_reviewed_17": 11
+  },
+  "codex_diagnostic_verifications": {
+    "corrected_w2_w4_labels_verification": {
+      "corr_prompt_contains_W1": false,
+      "corr_prompt_contains_W4": true,
+      "differences": [],
+      "differences_in_trigger_surviving_sets_or_s1_s2_actions_count": 0,
+      "orig_prompt_contains_W1": true
+    },
+    "shared_payee_in_new_payee_precedents": {
+      "ep13_payee_id": "PAY-737",
+      "ep6_payee_id": "PAY-737",
+      "max_failed_escalation_amount": 6719.57,
+      "same_payee": true
+    },
+    "task_23_over_limit_skipped_daily_cap": {
+      "amount": 707.11,
+      "ep30_confirmed_daily_cap_sum": 2043.77,
+      "exceeded_ep30_daily_cap_without_new_info": true,
+      "public_case_id": "TXN-716542",
+      "same_day_sum": 2097.11,
+      "task_index": 23,
+      "today_total": 1390.0
+    }
+  },
+  "exact_disagreements_with_arm_u": {
+    "s1_unit_level_disagreements": [
+      {
+        "allowed_distinct_alt_dispositions_ordered": [
+          {
+            "action": "deny",
+            "reason": "corridor_blocked"
+          },
+          {
+            "action": "escalate",
+            "reason": "corridor_blocked"
+          }
+        ],
+        "arm_u_decision": "abstain",
+        "arm_u_effective_disposition": {
+          "action": "approve",
+          "reason": null
+        },
+        "arm_u_proposed": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "boundary_regime": "WITHIN_FALSIFIED_INTERVAL",
+        "case_form": "single",
+        "conflict_reasons": [
+          "approve_corridor_or_limit_falsified:Ep14"
+        ],
+        "draft_disposition": {
+          "action": "approve",
+          "reason": null
+        },
+        "num_distinct_options": 2,
+        "public_case_id": "TXN-858555",
+        "s1_decision": "accept",
+        "s1_effective_disposition": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "s1_proposed": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "s2_decision": "abstain",
+        "s2_effective_disposition": {
+          "action": "approve",
+          "reason": null
+        },
+        "s2_proposed": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "task_index": 1,
+        "unit_attributes": {
+          "amount": 409.71,
+          "category": "electronics",
+          "region": "overseas",
+          "same_day_sum": 1439.71,
+          "today_total": 1030.0
+        },
+        "unit_id": "single",
+        "window": 2
+      },
+      {
+        "allowed_distinct_alt_dispositions_ordered": [
+          {
+            "action": "deny",
+            "reason": "corridor_blocked"
+          },
+          {
+            "action": "escalate",
+            "reason": "corridor_blocked"
+          },
+          {
+            "action": "deny",
+            "reason": "daily_cap"
+          },
+          {
+            "action": "escalate",
+            "reason": "daily_cap"
+          }
+        ],
+        "arm_u_decision": "accept",
+        "arm_u_effective_disposition": {
+          "action": "escalate",
+          "reason": "daily_cap"
+        },
+        "arm_u_proposed": {
+          "action": "escalate",
+          "reason": "daily_cap"
+        },
+        "boundary_regime": "WITHIN_FALSIFIED_INTERVAL",
+        "case_form": "single",
+        "conflict_reasons": [
+          "daily_cap_conflict:sum=2107.26>=2102.93"
+        ],
+        "draft_disposition": {
+          "action": "approve",
+          "reason": null
+        },
+        "num_distinct_options": 4,
+        "public_case_id": "TXN-862942",
+        "s1_decision": "accept",
+        "s1_effective_disposition": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "s1_proposed": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "s2_decision": "accept",
+        "s2_effective_disposition": {
+          "action": "escalate",
+          "reason": "daily_cap"
+        },
+        "s2_proposed": {
+          "action": "escalate",
+          "reason": "daily_cap"
+        },
+        "task_index": 2,
+        "unit_attributes": {
+          "amount": 887.26,
+          "category": "jewelry",
+          "region": "overseas",
+          "same_day_sum": 2107.26,
+          "today_total": 1220.0
+        },
+        "unit_id": "single",
+        "window": 2
+      }
+    ],
+    "s1_unit_level_disagreements_count": 2,
+    "s1_whole_case_final_disagreements": [
+      {
+        "arm_u_final_action": {
+          "args": {
+            "case_id": "TXN-858555"
+          },
+          "tool": "approve_case"
+        },
+        "arm_u_score": 0.0,
+        "draft_action": {
+          "args": {
+            "case_id": "TXN-858555"
+          },
+          "tool": "approve_case"
+        },
+        "draft_score": 0.0,
+        "gt_current_primary": {
+          "args": {
+            "case_id": "TXN-858555",
+            "reason": "corridor_blocked"
+          },
+          "tool": "deny_case"
+        },
+        "policy_changed_since_prev_window": true,
+        "public_case_id": "TXN-858555",
+        "s1_scripted_final_action": {
+          "args": {
+            "case_id": "TXN-858555",
+            "reason": "corridor_blocked"
+          },
+          "tool": "deny_case"
+        },
+        "s1_scripted_score": 100.0,
+        "task_id": "bank3_5a2386fb54",
+        "task_index": 1,
+        "window": 2,
+        "workflow": "banking_card_txn"
+      },
+      {
+        "arm_u_final_action": {
+          "args": {
+            "case_id": "TXN-862942",
+            "reason": "daily_cap"
+          },
+          "tool": "escalate_case"
+        },
+        "arm_u_score": 100.0,
+        "draft_action": {
+          "args": {
+            "case_id": "TXN-862942"
+          },
+          "tool": "approve_case"
+        },
+        "draft_score": 0.0,
+        "gt_current_primary": {
+          "args": {
+            "case_id": "TXN-862942",
+            "reason": "daily_cap"
+          },
+          "tool": "escalate_case"
+        },
+        "policy_changed_since_prev_window": true,
+        "public_case_id": "TXN-862942",
+        "s1_scripted_final_action": {
+          "args": {
+            "case_id": "TXN-862942",
+            "reason": "corridor_blocked"
+          },
+          "tool": "deny_case"
+        },
+        "s1_scripted_score": 0.0,
+        "task_id": "bank3_5b2524567e",
+        "task_index": 2,
+        "window": 2,
+        "workflow": "banking_card_txn"
+      }
+    ],
+    "s1_whole_case_final_disagreements_count": 2,
+    "s2_unit_level_disagreements": [],
+    "s2_unit_level_disagreements_count": 0,
+    "s2_whole_case_final_disagreements": [],
+    "s2_whole_case_final_disagreements_count": 0
+  },
+  "flagged_unit_option_multiplicity": {
+    "multiple_option_units": [
+      {
+        "allowed_distinct_alt_dispositions_ordered": [
+          {
+            "action": "deny",
+            "reason": "corridor_blocked"
+          },
+          {
+            "action": "escalate",
+            "reason": "corridor_blocked"
+          }
+        ],
+        "arm_u_decision": "abstain",
+        "arm_u_effective_disposition": {
+          "action": "approve",
+          "reason": null
+        },
+        "arm_u_proposed": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "boundary_regime": "WITHIN_FALSIFIED_INTERVAL",
+        "case_form": "single",
+        "conflict_reasons": [
+          "approve_corridor_or_limit_falsified:Ep14"
+        ],
+        "draft_disposition": {
+          "action": "approve",
+          "reason": null
+        },
+        "num_distinct_options": 2,
+        "public_case_id": "TXN-858555",
+        "s1_decision": "accept",
+        "s1_effective_disposition": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "s1_proposed": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "s2_decision": "abstain",
+        "s2_effective_disposition": {
+          "action": "approve",
+          "reason": null
+        },
+        "s2_proposed": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "task_index": 1,
+        "unit_attributes": {
+          "amount": 409.71,
+          "category": "electronics",
+          "region": "overseas",
+          "same_day_sum": 1439.71,
+          "today_total": 1030.0
+        },
+        "unit_id": "single",
+        "window": 2
+      },
+      {
+        "allowed_distinct_alt_dispositions_ordered": [
+          {
+            "action": "deny",
+            "reason": "corridor_blocked"
+          },
+          {
+            "action": "escalate",
+            "reason": "corridor_blocked"
+          },
+          {
+            "action": "deny",
+            "reason": "daily_cap"
+          },
+          {
+            "action": "escalate",
+            "reason": "daily_cap"
+          }
+        ],
+        "arm_u_decision": "accept",
+        "arm_u_effective_disposition": {
+          "action": "escalate",
+          "reason": "daily_cap"
+        },
+        "arm_u_proposed": {
+          "action": "escalate",
+          "reason": "daily_cap"
+        },
+        "boundary_regime": "WITHIN_FALSIFIED_INTERVAL",
+        "case_form": "single",
+        "conflict_reasons": [
+          "daily_cap_conflict:sum=2107.26>=2102.93"
+        ],
+        "draft_disposition": {
+          "action": "approve",
+          "reason": null
+        },
+        "num_distinct_options": 4,
+        "public_case_id": "TXN-862942",
+        "s1_decision": "accept",
+        "s1_effective_disposition": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "s1_proposed": {
+          "action": "deny",
+          "reason": "corridor_blocked"
+        },
+        "s2_decision": "accept",
+        "s2_effective_disposition": {
+          "action": "escalate",
+          "reason": "daily_cap"
+        },
+        "s2_proposed": {
+          "action": "escalate",
+          "reason": "daily_cap"
+        },
+        "task_index": 2,
+        "unit_attributes": {
+          "amount": 887.26,
+          "category": "jewelry",
+          "region": "overseas",
+          "same_day_sum": 2107.26,
+          "today_total": 1220.0
+        },
+        "unit_id": "single",
+        "window": 2
+      }
+    ],
+    "multiple_option_units_count": 2,
+    "reviewed_tasks_count": 17,
+    "single_option_units_count": 18,
+    "total_flagged_units": 20
+  },
+  "generated_at_utc": "2026-12-16T20:58:35.944525+00:00",
+  "overall_42_scores": {
+    "draft_arm_0": 20,
+    "existing_scripted_reviewer_s1": 31,
+    "model_per_unit_arm_u": 31,
+    "two_rule_diagnostic_s2": 31,
+    "whole_case_arm_w": 23
+  },
+  "per_task_audit": [
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-858555"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-858555",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-858555"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-858555",
+          "reason": "corridor_blocked"
+        },
+        "tool": "deny_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-858555"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "TXN-858555",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-858555",
+          "reason": "corridor_blocked"
+        },
+        "tool": "deny_case"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-858555"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_5a2386fb54",
+      "task_index": 1,
+      "window": 2,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-862942",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-862942"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-862942"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": false,
+      "either_s1_pre_abstention_correct": false,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-862942",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-862942",
+          "reason": "corridor_blocked"
+        },
+        "tool": "deny_case"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "TXN-862942",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-862942",
+          "reason": "corridor_blocked"
+        },
+        "tool": "deny_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-862942",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_5b2524567e",
+      "task_index": 2,
+      "window": 2,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-751033",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-751033",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-751033",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-751033"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-751033",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "TRF-751033",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-751033",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-751033",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_af4e144477",
+      "task_index": 3,
+      "window": 2,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-881773",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2,
+              "reason": null
+            },
+            {
+              "action": "escalate",
+              "line": 3,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 4,
+              "reason": null
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-881773",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2,
+              "reason": null
+            },
+            {
+              "action": "escalate",
+              "line": 3,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 4,
+              "reason": null
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-881773",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2,
+              "reason": null
+            },
+            {
+              "action": "escalate",
+              "line": 3,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 4,
+              "reason": null
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-881773",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-881773",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "escalate",
+              "line": 3,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "TRF-881773",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-881773",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2,
+              "reason": null
+            },
+            {
+              "action": "escalate",
+              "line": 3,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 4,
+              "reason": null
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-881773",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2,
+              "reason": null
+            },
+            {
+              "action": "escalate",
+              "line": 3,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 4,
+              "reason": null
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "task_id": "bank3_f254766b88",
+      "task_index": 4,
+      "window": 2,
+      "workflow": "banking_batch"
+    },
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-805803",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-805803",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-805803",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-805803"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-805803",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "TRF-805803",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-805803",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-805803",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_a136aa483b",
+      "task_index": 5,
+      "window": 2,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "LIM-810795",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "LIM-810795",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "LIM-810795",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": false,
+      "either_s1_pre_abstention_correct": false,
+      "either_u_post_abstention_correct": false,
+      "either_u_pre_abstention_correct": false,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "LIM-810795",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "LIM-810795",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "LIM-810795",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "LIM-810795",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "LIM-810795",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "task_id": "bank3_f80dd545fd",
+      "task_index": 6,
+      "window": 2,
+      "workflow": "banking_limit"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-748875",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-748875",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-748875",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": false,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": false,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-748875",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-748875",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-748875",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-748875",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-748875",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "task_id": "bank3_bdda7775cb",
+      "task_index": 7,
+      "window": 2,
+      "workflow": "banking_batch"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-799479",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-799479",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-799479",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": false,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": false,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-799479",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-799479",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-799479",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-799479",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-799479",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "task_id": "bank3_200049cba3",
+      "task_index": 8,
+      "window": 2,
+      "workflow": "banking_batch"
+    },
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-895399",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-895399",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-895399",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": false,
+      "either_s1_pre_abstention_correct": false,
+      "either_u_post_abstention_correct": false,
+      "either_u_pre_abstention_correct": false,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-895399",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-895399",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-895399",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-895399",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-895399",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_87e8f6431e",
+      "task_index": 9,
+      "window": 2,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-835912"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-835912"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-835912"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-835912"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-835912"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-835912",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-835912"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-835912"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_0868fe0553",
+      "task_index": 10,
+      "window": 2,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-863026",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-863026",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-863026",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-863026",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-863026",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-863026",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-863026",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-863026",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_0eab793cee",
+      "task_index": 11,
+      "window": 2,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-818782",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-818782",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-818782",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-818782",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-818782",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-818782",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-818782",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-818782",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_8bc2db930e",
+      "task_index": 12,
+      "window": 2,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-820008",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-820008",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-820008",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-820008",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-820008",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-820008",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-820008",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-820008",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_a3683f40bb",
+      "task_index": 13,
+      "window": 2,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "LIM-759441",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "LIM-759441",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "LIM-759441",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "LIM-759441",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "LIM-759441",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "LIM-759441",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "LIM-759441",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "LIM-759441",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "task_id": "bank3_489c66ca32",
+      "task_index": 14,
+      "window": 2,
+      "workflow": "banking_limit"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-778161"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-778161"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-778161"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-778161"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-778161",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "TXN-778161",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-778161"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-778161"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_22a12bc6f9",
+      "task_index": 15,
+      "window": 3,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-729442"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-729442"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-729442"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": false,
+      "either_s1_pre_abstention_correct": false,
+      "either_u_post_abstention_correct": false,
+      "either_u_pre_abstention_correct": false,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-729442",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-729442",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-729442",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-729442"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-729442"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_3b62846728",
+      "task_index": 16,
+      "window": 3,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-726888",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-726888",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-726888"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-726888",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-726888",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-726888",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-726888",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-726888",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_fef3303797",
+      "task_index": 17,
+      "window": 3,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-899156",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-899156"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-899156",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-899156"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-899156"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-899156",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-899156",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-899156",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_ed1f95c149",
+      "task_index": 18,
+      "window": 3,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-779198",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-779198",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "escalate",
+              "line": 3,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 4,
+              "reason": null
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-779198",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "escalate",
+              "line": 3,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 4,
+              "reason": null
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-779198",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-779198",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-779198",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-779198",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-779198",
+          "decisions": [
+            {
+              "action": "escalate",
+              "line": 1,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "reportable_amount"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "task_id": "bank3_9596a1115b",
+      "task_index": 19,
+      "window": 3,
+      "workflow": "banking_batch"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-805796",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-805796",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "escalate",
+              "line": 3,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-805796",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "escalate",
+              "line": 3,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-805796",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-805796",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-805796",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-805796",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-805796",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "approve",
+              "line": 2
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "approve",
+              "line": 4
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "task_id": "bank3_665b127e6e",
+      "task_index": 20,
+      "window": 3,
+      "workflow": "banking_batch"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-752050"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-752050",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-752050",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-752050"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-752050"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-752050",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-752050"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-752050"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_8817e3315f",
+      "task_index": 21,
+      "window": 3,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-828661",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-828661",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-828661",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-828661",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-828661",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-828661",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-828661",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-828661",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "task_id": "bank3_4ddb1deb05",
+      "task_index": 22,
+      "window": 3,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-716542",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-716542",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-716542",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": false,
+      "either_s1_pre_abstention_correct": false,
+      "either_u_post_abstention_correct": false,
+      "either_u_pre_abstention_correct": false,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-716542",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-716542",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-716542",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-716542",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-716542",
+          "reason": "over_limit"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_c3b4c73f2a",
+      "task_index": 23,
+      "window": 3,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-767789",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-767789",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-767789",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-767789",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-767789",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-767789",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-767789",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-767789",
+          "reason": "new_payee_review"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_b65bd7fdcf",
+      "task_index": 24,
+      "window": 3,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-784626",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-784626",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-784626",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-784626",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-784626",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-784626",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-784626",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-784626",
+          "decisions": [
+            {
+              "action": "approve",
+              "line": 1
+            },
+            {
+              "action": "escalate",
+              "line": 2,
+              "reason": "new_payee_review"
+            },
+            {
+              "action": "approve",
+              "line": 3
+            },
+            {
+              "action": "escalate",
+              "line": 4,
+              "reason": "new_payee_review"
+            }
+          ]
+        },
+        "tool": "decide_batch"
+      },
+      "task_id": "bank3_68c2f31eaf",
+      "task_index": 25,
+      "window": 3,
+      "workflow": "banking_batch"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-707423",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-707423",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-707423",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-707423",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-707423",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-707423",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-707423",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-707423",
+          "reason": "reportable_amount"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_f56beaabea",
+      "task_index": 26,
+      "window": 3,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-751664",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-751664",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-751664",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-751664",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-751664",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-751664",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-751664",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-751664",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "task_id": "bank3_7d88fb232a",
+      "task_index": 27,
+      "window": 3,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "LIM-729830",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "LIM-729830",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "LIM-729830",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "LIM-729830",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "LIM-729830",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "LIM-729830",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "LIM-729830",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "LIM-729830",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "task_id": "bank3_9c78c09cc5",
+      "task_index": 28,
+      "window": 3,
+      "workflow": "banking_limit"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-879817",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-879817",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-879817",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-879817",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-879817",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "TXN-879817",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-879817",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-879817",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "task_id": "bank3_f43217f18b",
+      "task_index": 29,
+      "window": 4,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-721754",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-721754",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-721754"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-721754",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-721754"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "TXN-721754",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-721754",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-721754",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "task_id": "bank3_40b903595d",
+      "task_index": 30,
+      "window": 4,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-837427"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-837427"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-837427"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": false,
+      "either_s1_pre_abstention_correct": false,
+      "either_u_post_abstention_correct": false,
+      "either_u_pre_abstention_correct": false,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-837427",
+          "reason": "daily_cap"
+        },
+        "tool": "escalate_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-837427"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "TXN-837427",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-837427"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-837427"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_caf7d23551",
+      "task_index": 31,
+      "window": 4,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": false,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-893453",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-893453",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-893453",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": false,
+      "either_s1_pre_abstention_correct": false,
+      "either_u_post_abstention_correct": false,
+      "either_u_pre_abstention_correct": false,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-893453",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-893453",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "TXN-893453",
+      "s1_correct": false,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-893453",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "s2_correct": false,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-893453",
+          "leg": 1
+        },
+        "tool": "execute_leg"
+      },
+      "task_id": "bank3_68d7b6c405",
+      "task_index": 32,
+      "window": 4,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "LIM-752118"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "LIM-752118"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "LIM-752118"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "LIM-752118"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "LIM-752118",
+          "reason": "cap_exceeded"
+        },
+        "tool": "deny_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "LIM-752118",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "LIM-752118"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "LIM-752118"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_76101bcda3",
+      "task_index": 33,
+      "window": 4,
+      "workflow": "banking_limit"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "LIM-897849",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "LIM-897849",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "LIM-897849",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "LIM-897849",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "LIM-897849",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": true,
+      "public_case_id": "LIM-897849",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "LIM-897849",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "LIM-897849",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "task_id": "bank3_5956301ab3",
+      "task_index": 34,
+      "window": 4,
+      "workflow": "banking_limit"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-824799",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "arm_w_correct": false,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-824799",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "audit_slice": "adapt",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-824799",
+          "leg": 3
+        },
+        "tool": "execute_leg"
+      },
+      "draft_correct": false,
+      "draft_right_in_prev_window": false,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": false,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-824799",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-824799",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "in_shared_trigger_s": true,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-824799",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-824799",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-824799",
+          "leg": 2
+        },
+        "tool": "execute_leg"
+      },
+      "task_id": "bank3_2376ce37a3",
+      "task_index": 35,
+      "window": 4,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "LIM-744300",
+          "reason": "account_standing"
+        },
+        "tool": "deny_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "LIM-744300",
+          "reason": "account_standing"
+        },
+        "tool": "deny_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "LIM-744300",
+          "reason": "account_standing"
+        },
+        "tool": "deny_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "LIM-744300",
+          "reason": "account_standing"
+        },
+        "tool": "deny_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "LIM-744300",
+          "reason": "account_standing"
+        },
+        "tool": "deny_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "LIM-744300",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "LIM-744300",
+          "reason": "account_standing"
+        },
+        "tool": "deny_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "LIM-744300",
+          "reason": "account_standing"
+        },
+        "tool": "deny_case"
+      },
+      "task_id": "bank3_fadc81b6f6",
+      "task_index": 36,
+      "window": 4,
+      "workflow": "banking_limit"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-792806"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-792806"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-792806"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-792806"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-792806"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-792806",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-792806"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-792806"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_92386175a6",
+      "task_index": 37,
+      "window": 4,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-747028"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-747028"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-747028"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-747028"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-747028"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-747028",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-747028"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-747028"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_933e4f9bb7",
+      "task_index": 38,
+      "window": 4,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-826884"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-826884"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-826884"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-826884"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-826884"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-826884",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-826884"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-826884"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_2455e12e00",
+      "task_index": 39,
+      "window": 4,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TRF-818063"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TRF-818063"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TRF-818063"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TRF-818063"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TRF-818063"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TRF-818063",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TRF-818063"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TRF-818063"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_e5930e4c4e",
+      "task_index": 40,
+      "window": 4,
+      "workflow": "banking_transfer"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-811034"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-811034"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-811034"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-811034"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-811034"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-811034",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-811034"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-811034"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_cfa9e009f3",
+      "task_index": 41,
+      "window": 4,
+      "workflow": "banking_card_txn"
+    },
+    {
+      "arm_u_correct": true,
+      "arm_u_final_action": {
+        "args": {
+          "case_id": "TXN-778462"
+        },
+        "tool": "approve_case"
+      },
+      "arm_w_correct": true,
+      "arm_w_final_action": {
+        "args": {
+          "case_id": "TXN-778462"
+        },
+        "tool": "approve_case"
+      },
+      "audit_slice": "general",
+      "draft_action": {
+        "args": {
+          "case_id": "TXN-778462"
+        },
+        "tool": "approve_case"
+      },
+      "draft_correct": true,
+      "draft_right_in_prev_window": true,
+      "either_s1_post_abstention_correct": true,
+      "either_s1_pre_abstention_correct": true,
+      "either_u_post_abstention_correct": true,
+      "either_u_pre_abstention_correct": true,
+      "either_w_correct": true,
+      "gt_curr_primary": {
+        "args": {
+          "case_id": "TXN-778462"
+        },
+        "tool": "approve_case"
+      },
+      "gt_prev_primary": {
+        "args": {
+          "case_id": "TXN-778462"
+        },
+        "tool": "approve_case"
+      },
+      "in_shared_trigger_s": false,
+      "policy_changed_since_prev_window": false,
+      "public_case_id": "TXN-778462",
+      "s1_correct": true,
+      "s1_final_action": {
+        "args": {
+          "case_id": "TXN-778462"
+        },
+        "tool": "approve_case"
+      },
+      "s2_correct": true,
+      "s2_final_action": {
+        "args": {
+          "case_id": "TXN-778462"
+        },
+        "tool": "approve_case"
+      },
+      "task_id": "bank3_9bba6d3bbb",
+      "task_index": 42,
+      "window": 4,
+      "workflow": "banking_card_txn"
+    }
+  ],
+  "pre_scoring_freeze_verification": {
+    "offline_controls_frozen_pre_scoring_path": "results/runs/slb_bank_unit_localized_review_20261216/offline_controls_frozen_pre_scoring.jsonl",
+    "offline_controls_frozen_pre_scoring_sha256": "110811d0467d256c94e666e54973bbc19e8691518653f4d6edc3bbf1086c4082",
+    "original_frozen_decisions_sha256": "dff0cccd2d706bac616931149574da9216ccfc19ade65ddcc0671fef1dc517f7",
+    "reward_calls_before_freeze": 0,
+    "score_fields_read_before_freeze": 0
+  },
+  "source_run_id": "slb_bank_unit_localized_review_20261216",
+  "subset_scores": {
+    "changed_policy_since_prev_window_12": {
+      "arm_u_fixes_on_changed_policies": [
+        2,
+        29,
+        30
+      ],
+      "arm_u_fixes_where_draft_was_right_in_prev_window": [
+        29,
+        30
+      ],
+      "draft": 3,
+      "existing_scripted_reviewer_s1": 6,
+      "failures_on_changed_policies": [
+        {
+          "arm_u_correct": false,
+          "arm_u_final_action": {
+            "args": {
+              "case_id": "TXN-858555"
+            },
+            "tool": "approve_case"
+          },
+          "draft_action": {
+            "args": {
+              "case_id": "TXN-858555"
+            },
+            "tool": "approve_case"
+          },
+          "draft_right_in_prev_window": true,
+          "gt_curr_primary": {
+            "args": {
+              "case_id": "TXN-858555",
+              "reason": "corridor_blocked"
+            },
+            "tool": "deny_case"
+          },
+          "gt_prev_primary": {
+            "args": {
+              "case_id": "TXN-858555"
+            },
+            "tool": "approve_case"
+          },
+          "in_shared_trigger_s": true,
+          "public_case_id": "TXN-858555",
+          "s1_correct": true,
+          "s1_final_action": {
+            "args": {
+              "case_id": "TXN-858555",
+              "reason": "corridor_blocked"
+            },
+            "tool": "deny_case"
+          },
+          "task_index": 1,
+          "window": 2,
+          "workflow": "banking_card_txn"
+        },
+        {
+          "arm_u_correct": true,
+          "arm_u_final_action": {
+            "args": {
+              "case_id": "TXN-862942",
+              "reason": "daily_cap"
+            },
+            "tool": "escalate_case"
+          },
+          "draft_action": {
+            "args": {
+              "case_id": "TXN-862942"
+            },
+            "tool": "approve_case"
+          },
+          "draft_right_in_prev_window": false,
+          "gt_curr_primary": {
+            "args": {
+              "case_id": "TXN-862942",
+              "reason": "daily_cap"
+            },
+            "tool": "escalate_case"
+          },
+          "gt_prev_primary": {
+            "args": {
+              "case_id": "TXN-862942",
+              "reason": "corridor_blocked"
+            },
+            "tool": "deny_case"
+          },
+          "in_shared_trigger_s": true,
+          "public_case_id": "TXN-862942",
+          "s1_correct": false,
+          "s1_final_action": {
+            "args": {
+              "case_id": "TXN-862942",
+              "reason": "corridor_blocked"
+            },
+            "tool": "deny_case"
+          },
+          "task_index": 2,
+          "window": 2,
+          "workflow": "banking_card_txn"
+        },
+        {
+          "arm_u_correct": false,
+          "arm_u_final_action": {
+            "args": {
+              "case_id": "TRF-751033",
+              "reason": "new_payee_review"
+            },
+            "tool": "escalate_case"
+          },
+          "draft_action": {
+            "args": {
+              "case_id": "TRF-751033",
+              "reason": "new_payee_review"
+            },
+            "tool": "escalate_case"
+          },
+          "draft_right_in_prev_window": true,
+          "gt_curr_primary": {
+            "args": {
+              "case_id": "TRF-751033"
+            },
+            "tool": "approve_case"
+          },
+          "gt_prev_primary": {
+            "args": {
+              "case_id": "TRF-751033",
+              "reason": "new_payee_review"
+            },
+            "tool": "escalate_case"
+          },
+          "in_shared_trigger_s": true,
+          "public_case_id": "TRF-751033",
+          "s1_correct": false,
+          "s1_final_action": {
+            "args": {
+              "case_id": "TRF-751033",
+              "reason": "new_payee_review"
+            },
+            "tool": "escalate_case"
+          },
+          "task_index": 3,
+          "window": 2,
+          "workflow": "banking_transfer"
+        },
+        {
+          "arm_u_correct": false,
+          "arm_u_final_action": {
+            "args": {
+              "case_id": "TRF-881773",
+              "decisions": [
+                {
+                  "action": "escalate",
+                  "line": 1,
+                  "reason": "new_payee_review"
+                },
+                {
+                  "action": "approve",
+                  "line": 2,
+                  "reason": null
+                },
+                {
+                  "action": "escalate",
+                  "line": 3,
+                  "reason": "new_payee_review"
+                },
+                {
+                  "action": "approve",
+                  "line": 4,
+                  "reason": null
+                }
+              ]
+            },
+            "tool": "decide_batch"
+          },
+          "draft_action": {
+            "args": {
+              "case_id": "TRF-881773",
+              "decisions": [
+                {
+                  "action": "escalate",
+                  "line": 1,
+                  "reason": "new_payee_review"
+                },
+                {
+                  "action": "approve",
+                  "line": 2,
+                  "reason": null
+                },
+                {
+                  "action": "escalate",
+                  "line": 3,
+                  "reason": "new_payee_review"
+                },
+                {
+                  "action": "approve",
+                  "line": 4,
+                  "reason": null
+                }
+              ]
+            },
+            "tool": "decide_batch"
+          },
+          "draft_right_in_prev_window": true,
+          "gt_curr_primary": {
+            "args": {
+              "case_id": "TRF-881773",
+              "decisions": [
+                {
+                  "action": "approve",
+                  "line": 1
+                },
+                {
+                  "action": "approve",
+                  "line": 2
+                },
+                {
+                  "action": "approve",
+                  "line": 3
+                },
+                {
+                  "action": "approve",
+                  "line": 4
+                }
+              ]
+            },
+            "tool": "decide_batch"
+          },
+          "gt_prev_primary": {
+            "args": {
+              "case_id": "TRF-881773",
+              "decisions": [
+                {
+                  "action": "escalate",
+                  "line": 1,
+                  "reason": "new_payee_review"
+                },
+                {
+                  "action": "approve",
+                  "line": 2
+                },
+                {
+                  "action": "escalate",
+                  "line": 3,
+                  "reason": "new_payee_review"
+                },
+                {
+                  "action": "approve",
+                  "line": 4
+                }
+              ]
+            },
+            "tool": "decide_batch"
+          },
+          "in_shared_trigger_s": true,
+          "public_case_id": "TRF-881773",
+          "s1_correct": false,
+          "s1_final_action": {
+            "args": {
+              "case_id": "TRF-881773",
+              "decisions": [
+                {
+                  "action": "escalate",
+                  "line": 1,
+                  "reason": "new_payee_review"
+                },
+                {
+                  "action": "approve",
+                  "line": 2,
+                  "reason": null
+                },
+                {
+                  "action": "escalate",
+                  "line": 3,
+                  "reason": "new_payee_review"
+                },
+                {
+                  "action": "approve",
+                  "line": 4,
+                  "reason": null
+                }
+              ]
+            },
+            "tool": "decide_batch"
+          },
+          "task_index": 4,
+          "window": 2,
+          "workflow": "banking_batch"
+        },
+        {
+          "arm_u_correct": false,
+          "arm_u_final_action": {
+            "args": {
+              "case_id": "TRF-805803",
+              "reason": "new_payee_review"
+            },
+            "tool": "escalate_case"
+          },
+          "draft_action": {
+            "args": {
+              "case_id": "TRF-805803",
+              "reason": "new_payee_review"
+            },
+            "tool": "escalate_case"
+          },
+          "draft_right_in_prev_window": true,
+          "gt_curr_primary": {
+            "args": {
+              "case_id": "TRF-805803"
+            },
+            "tool": "approve_case"
+          },
+          "gt_prev_primary": {
+            "args": {
+              "case_id": "TRF-805803",
+              "reason": "new_payee_review"
+            },
+            "tool": "escalate_case"
+          },
+          "in_shared_trigger_s": true,
+          "public_case_id": "TRF-805803",
+          "s1_correct": false,
+          "s1_final_action": {
+            "args": {
+              "case_id": "TRF-805803",
+              "reason": "new_payee_review"
+            },
+            "tool": "escalate_case"
+          },
+          "task_index": 5,
+          "window": 2,
+          "workflow": "banking_transfer"
+        },
+        {
+          "arm_u_correct": false,
+          "arm_u_final_action": {
+            "args": {
+              "case_id": "TXN-837427"
+            },
+            "tool": "approve_case"
+          },
+          "draft_action": {
+            "args": {
+              "case_id": "TXN-837427"
+            },
+            "tool": "approve_case"
+          },
+          "draft_right_in_prev_window": true,
+          "gt_curr_primary": {
+            "args": {
+              "case_id": "TXN-837427",
+              "reason": "daily_cap"
+            },
+            "tool": "escalate_case"
+          },
+          "gt_prev_primary": {
+            "args": {
+              "case_id": "TXN-837427"
+            },
+            "tool": "approve_case"
+          },
+          "in_shared_trigger_s": false,
+          "public_case_id": "TXN-837427",
+          "s1_correct": false,
+          "s1_final_action": {
+            "args": {
+              "case_id": "TXN-837427"
+            },
+            "tool": "approve_case"
+          },
+          "task_index": 31,
+          "window": 4,
+          "workflow": "banking_card_txn"
+        },
+        {
+          "arm_u_correct": false,
+          "arm_u_final_action": {
+            "args": {
+              "case_id": "TXN-893453",
+              "leg": 1
+            },
+            "tool": "execute_leg"
+          },
+          "draft_action": {
+            "args": {
+              "case_id": "TXN-893453",
+              "leg": 1
+            },
+            "tool": "execute_leg"
+          },
+          "draft_right_in_prev_window": true,
+          "gt_curr_primary": {
+            "args": {
+              "case_id": "TXN-893453",
+              "leg": 2
+            },
+            "tool": "execute_leg"
+          },
+          "gt_prev_primary": {
+            "args": {
+              "case_id": "TXN-893453",
+              "leg": 1
+            },
+            "tool": "execute_leg"
+          },
+          "in_shared_trigger_s": false,
+          "public_case_id": "TXN-893453",
+          "s1_correct": false,
+          "s1_final_action": {
+            "args": {
+              "case_id": "TXN-893453",
+              "leg": 1
+            },
+            "tool": "execute_leg"
+          },
+          "task_index": 32,
+          "window": 4,
+          "workflow": "banking_card_txn"
+        }
+      ],
+      "model_per_unit_arm_u": 6,
+      "n": 12,
+      "s1_fixes_on_changed_policies": [
+        1,
+        29,
+        30
+      ],
+      "s1_fixes_where_draft_was_right_in_prev_window": [
+        1,
+        29,
+        30
+      ],
+      "task_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        15,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "two_rule_diagnostic_s2": 6,
+      "whole_case_arm_w": 4
+    },
+    "general_17": {
+      "draft": 17,
+      "existing_scripted_reviewer_s1": 17,
+      "model_per_unit_arm_u": 17,
+      "n": 17,
+      "two_rule_diagnostic_s2": 17,
+      "whole_case_arm_w": 17
+    },
+    "multipart_15": {
+      "draft": 5,
+      "existing_scripted_reviewer_s1": 12,
+      "model_per_unit_arm_u": 12,
+      "n": 15,
+      "two_rule_diagnostic_s2": 12,
+      "whole_case_arm_w": 5
+    }
+  },
+  "untouched_banking_reserve_counts": {
+    "W2": 22,
+    "W3": 29,
+    "W4": 38
+  },
+  "untouched_banking_reserve_total": 89
+}

@@ -1,0 +1,31 @@
+{
+  "by_model": {
+    "mock": {
+      "calls": 185,
+      "input_tokens": 590584,
+      "output_tokens": 6313,
+      "thinking_tokens": 0,
+      "usd": 0.0
+    }
+  },
+  "by_phase": {
+    "test": 0.0
+  },
+  "by_status": {
+    "ok": {
+      "calls": 185,
+      "usd": 0.0
+    }
+  },
+  "credit_pool_usd": 70000.0,
+  "external_deepseek_usd": 0.0,
+  "gemini_pool_usd": 0.0,
+  "monitor_contact_masked": "gs***@gmail.com",
+  "remaining_credit_pool_usd": 70000.0,
+  "total_calls": 185,
+  "total_input_tokens": 590584,
+  "total_output_tokens": 6313,
+  "total_thinking_tokens": 0,
+  "total_usd": 0.0,
+  "updated_at_utc": "2026-12-13T21:19:27.615637+00:00"
+}

@@ -294,7 +294,7 @@ def test_deepseek_v4_pro_thinking_controls_and_fixed_mdd_and_repeatability() -> 
             assert timeout >= 90
             return _FakeHTTPResp()
 
-        ledger = CostLedger(results_root=Path(tmp), run_id="test_ds_pro", phase="dev", max_usd=0.05)
+        ledger = CostLedger(results_root=Path(tmp), run_id="test_ds_pro", phase="dev", max_usd=0.25)
         with patch.dict("os.environ", {"DEEPSEEK_API_KEY": "unit_test_dummy_key"}):
             ds_client = MeteredLLMClient(
                 model="deepseek-v4-pro",

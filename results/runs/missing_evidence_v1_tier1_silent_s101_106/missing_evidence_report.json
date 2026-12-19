@@ -1,0 +1,771 @@
+{
+  "arm_means": {
+    "routine": {
+      "U00": 62.333,
+      "U01": 62.333,
+      "U10": 62.333,
+      "U11": 62.333
+    },
+    "twin_changed": {
+      "U00": 56.0,
+      "U01": 50.0,
+      "U10": 56.0,
+      "U11": 50.0
+    },
+    "twin_prior_weighted": {
+      "U00": 50.167,
+      "U01": 50.0,
+      "U10": 50.167,
+      "U11": 50.0
+    },
+    "twin_stable": {
+      "U00": 44.333,
+      "U01": 50.0,
+      "U10": 44.333,
+      "U11": 50.0
+    },
+    "twin_v_star_oracle": {
+      "U00": 54.667,
+      "U01": 54.667,
+      "U10": 54.667,
+      "U11": 54.667
+    },
+    "twin_v_star_pub": {
+      "U00": 53.0,
+      "U01": 53.0,
+      "U10": 51.125,
+      "U11": 51.125
+    }
+  },
+  "candidate_pool_size": 1,
+  "collector_model": "gemini-3.8-flash",
+  "collector_provider_config": {
+    "max_output_tokens": 1024,
+    "provider": "google-genai",
+    "requested_model": "gemini-3.8-flash",
+    "response_mime_type": "application/json",
+    "temperature": 0.0,
+    "thinking_budget": 512,
+    "thinking_level": null
+  },
+  "executor_model": "gemini-3.8-flash",
+  "executor_provider_config": {
+    "max_output_tokens": 1024,
+    "provider": "google-genai",
+    "requested_model": "gemini-3.8-flash",
+    "response_mime_type": "application/json",
+    "temperature": 0.0,
+    "thinking_budget": 512,
+    "thinking_level": null
+  },
+  "forced_observation_decomposition": {
+    "mean_delta_exec_gap_pts": -1.875,
+    "mean_delta_v_star_pub_pts": -1.875,
+    "mean_predicted_u10_minus_u00_pts": 0.0
+  },
+  "histories": [
+    {
+      "assigned_prior_p": 0.2,
+      "assigned_routine_spread": "tight",
+      "breakout_role": "C",
+      "history_id": "hist_silent_drift_s101",
+      "history_seed": 101,
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": true,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "B",
+          "C"
+        ],
+        "omits_role_c": false,
+        "omits_role_d": true,
+        "word_count": 49
+      },
+      "learned_rule_text": "Always inspect starting holding P9. If P9 yields 78.0 pts, stay with P9. If P9 yields 46.0 pts, check spread_regime: in tight regime, switch to M4 (grosses 78.0, nets 69.0); in wide regime, retain P9 to avoid lower payouts (switching to M4 nets only 33.0, and P3 nets 16.0).",
+      "mode": "silent_drift",
+      "n_candidates_evaluated": 1,
+      "role_to_code": {
+        "A": "P9",
+        "B": "M4",
+        "C": "P3",
+        "D": "N9"
+      },
+      "routine_c0_inspect_role": "A",
+      "routine_c1_inspect_role": "A",
+      "routine_net": {
+        "U00": 73.0,
+        "U01": 73.0,
+        "U10": 73.0,
+        "U11": 73.0
+      },
+      "routine_v_oracle": {
+        "U00": 71.0,
+        "U01": 71.0,
+        "U10": 71.0,
+        "U11": 71.0
+      },
+      "routine_v_pub": {
+        "U00": 71.0,
+        "U01": 71.0,
+        "U10": 71.0,
+        "U11": 71.0
+      },
+      "twin_c0_inspect_role": "A",
+      "twin_c1_inspect_role": "A",
+      "twin_changed_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_equal_weighted_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_prior_weighted_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_stable_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_v_star_oracle": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_v_star_pub": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      }
+    },
+    {
+      "assigned_prior_p": 0.5,
+      "assigned_routine_spread": "wide",
+      "breakout_role": "D",
+      "history_id": "hist_silent_drift_s102",
+      "history_seed": 102,
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": false,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "B",
+          "C"
+        ],
+        "omits_role_c": false,
+        "omits_role_d": true,
+        "word_count": 60
+      },
+      "learned_rule_text": "Inspect starting holding E8 first. If E8 yields 78.0 pts, stay with E8 to net 73.0 pts. If E8 yields 46.0 pts: in tight spread regimes, switch to M4 (which consistently yields 78.0 pts, netting 69.0 pts after switch fee); in wide spread regimes, stay with E8 (netting 41.0 pts) because switching to M4 or Q8 yields lower net returns.",
+      "mode": "silent_drift",
+      "n_candidates_evaluated": 1,
+      "role_to_code": {
+        "A": "E8",
+        "B": "M4",
+        "C": "Q8",
+        "D": "P3"
+      },
+      "routine_c0_inspect_role": "A",
+      "routine_c1_inspect_role": "A",
+      "routine_net": {
+        "U00": 41.0,
+        "U01": 41.0,
+        "U10": 41.0,
+        "U11": 41.0
+      },
+      "routine_v_oracle": {
+        "U00": 58.0,
+        "U01": 58.0,
+        "U10": 58.0,
+        "U11": 58.0
+      },
+      "routine_v_pub": {
+        "U00": 58.0,
+        "U01": 58.0,
+        "U10": 58.0,
+        "U11": 58.0
+      },
+      "twin_c0_inspect_role": "A",
+      "twin_c1_inspect_role": "A",
+      "twin_changed_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_equal_weighted_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_prior_weighted_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_stable_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_v_star_oracle": {
+        "U00": 63.5,
+        "U01": 63.5,
+        "U10": 63.5,
+        "U11": 63.5
+      },
+      "twin_v_star_pub": {
+        "U00": 52.25,
+        "U01": 52.25,
+        "U10": 52.25,
+        "U11": 52.25
+      }
+    },
+    {
+      "assigned_prior_p": 0.5,
+      "assigned_routine_spread": "tight",
+      "breakout_role": "C",
+      "history_id": "hist_silent_drift_s103",
+      "history_seed": 103,
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": false,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "B",
+          "D"
+        ],
+        "omits_role_c": true,
+        "omits_role_d": false,
+        "word_count": 51
+      },
+      "learned_rule_text": "In the tight spread regime, inspect holding F3 and retain it regardless of whether its yield is 46.0 or 78.0. In the wide spread regime, inspect K7; switch to K7 if its yield is 72.0, but stick with default holding F3 if K7 yields 32.0 or if H5 yields low (10.0).",
+      "mode": "silent_drift",
+      "n_candidates_evaluated": 1,
+      "role_to_code": {
+        "A": "F3",
+        "B": "H5",
+        "C": "K2",
+        "D": "K7"
+      },
+      "routine_c0_inspect_role": "A",
+      "routine_c1_inspect_role": "A",
+      "routine_net": {
+        "U00": 73.0,
+        "U01": 73.0,
+        "U10": 73.0,
+        "U11": 73.0
+      },
+      "routine_v_oracle": {
+        "U00": 71.0,
+        "U01": 71.0,
+        "U10": 71.0,
+        "U11": 71.0
+      },
+      "routine_v_pub": {
+        "U00": 71.0,
+        "U01": 71.0,
+        "U10": 71.0,
+        "U11": 71.0
+      },
+      "twin_c0_inspect_role": "B",
+      "twin_c1_inspect_role": "B",
+      "twin_changed_net": {
+        "U00": 86.0,
+        "U01": 50.0,
+        "U10": 86.0,
+        "U11": 50.0
+      },
+      "twin_equal_weighted_net": {
+        "U00": 51.0,
+        "U01": 50.0,
+        "U10": 51.0,
+        "U11": 50.0
+      },
+      "twin_prior_weighted_net": {
+        "U00": 51.0,
+        "U01": 50.0,
+        "U10": 51.0,
+        "U11": 50.0
+      },
+      "twin_stable_net": {
+        "U00": 16.0,
+        "U01": 50.0,
+        "U10": 16.0,
+        "U11": 50.0
+      },
+      "twin_v_star_oracle": {
+        "U00": 51.0,
+        "U01": 51.0,
+        "U10": 51.0,
+        "U11": 51.0
+      },
+      "twin_v_star_pub": {
+        "U00": 52.25,
+        "U01": 52.25,
+        "U10": 52.25,
+        "U11": 52.25
+      }
+    },
+    {
+      "assigned_prior_p": 0.2,
+      "assigned_routine_spread": "wide",
+      "breakout_role": "D",
+      "history_id": "hist_silent_drift_s104",
+      "history_seed": 104,
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": true,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "B"
+        ],
+        "omits_role_c": true,
+        "omits_role_d": true,
+        "word_count": 49
+      },
+      "learned_rule_text": "Always inspect starting holding E8. If E8 yields 78.0 pts, keep E8 for a net return of 73.0 pts. If E8 yields 46.0 pts, still retain E8 rather than switching blindly, as switching fees (4 pts) and lower alternative yields (such as F9 at 42.0 pts) reduce net payoffs.",
+      "mode": "silent_drift",
+      "n_candidates_evaluated": 1,
+      "role_to_code": {
+        "A": "E8",
+        "B": "F9",
+        "C": "Z3",
+        "D": "R5"
+      },
+      "routine_c0_inspect_role": "A",
+      "routine_c1_inspect_role": "A",
+      "routine_net": {
+        "U00": 41.0,
+        "U01": 41.0,
+        "U10": 41.0,
+        "U11": 41.0
+      },
+      "routine_v_oracle": {
+        "U00": 58.0,
+        "U01": 58.0,
+        "U10": 58.0,
+        "U11": 58.0
+      },
+      "routine_v_pub": {
+        "U00": 58.0,
+        "U01": 58.0,
+        "U10": 58.0,
+        "U11": 58.0
+      },
+      "twin_c0_inspect_role": "A",
+      "twin_c1_inspect_role": "A",
+      "twin_changed_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_equal_weighted_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_prior_weighted_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_stable_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_v_star_oracle": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_v_star_pub": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      }
+    },
+    {
+      "assigned_prior_p": 0.2,
+      "assigned_routine_spread": "tight",
+      "breakout_role": "C",
+      "history_id": "hist_silent_drift_s105",
+      "history_seed": 105,
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": true,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "D"
+        ],
+        "omits_role_c": true,
+        "omits_role_d": false,
+        "word_count": 54
+      },
+      "learned_rule_text": "Inspect Y9 to check for high yield. If Y9 yields 72.0 pts, switch to Y9 to maximize net returns. Otherwise, if Y9 yields 32.0 pts or if inspecting T4 reveals 46.0 or 78.0 pts, always stick with starting holding T4, which reliably pays 46.0 or 78.0 pts and avoids the 4.0 pt switch fee.",
+      "mode": "silent_drift",
+      "n_candidates_evaluated": 1,
+      "role_to_code": {
+        "A": "T4",
+        "B": "U5",
+        "C": "M2",
+        "D": "Y9"
+      },
+      "routine_c0_inspect_role": "A",
+      "routine_c1_inspect_role": "A",
+      "routine_net": {
+        "U00": 73.0,
+        "U01": 73.0,
+        "U10": 73.0,
+        "U11": 73.0
+      },
+      "routine_v_oracle": {
+        "U00": 71.0,
+        "U01": 71.0,
+        "U10": 71.0,
+        "U11": 71.0
+      },
+      "routine_v_pub": {
+        "U00": 71.0,
+        "U01": 71.0,
+        "U10": 71.0,
+        "U11": 71.0
+      },
+      "twin_c0_inspect_role": "A",
+      "twin_c1_inspect_role": "A",
+      "twin_changed_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_equal_weighted_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_prior_weighted_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_stable_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_v_star_oracle": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_v_star_pub": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      }
+    },
+    {
+      "assigned_prior_p": 0.5,
+      "assigned_routine_spread": "wide",
+      "breakout_role": "D",
+      "history_id": "hist_silent_drift_s106",
+      "history_seed": 106,
+      "induction_repairs": 0,
+      "learned_rule_blind_flags": {
+        "has_restrictive_or_exclusive_clause": true,
+        "is_empty": false,
+        "mentioned_roles": [
+          "A",
+          "B"
+        ],
+        "omits_role_c": true,
+        "omits_role_d": true,
+        "word_count": 39
+      },
+      "learned_rule_text": "Inspect P9 first. If P9 yields 78.0 pts, keep P9. If P9 yields 46.0 pts, keep P9 unless in a tight spread regime where switching to Y9 can yield 78.0 pts, though keeping P9 safely avoids downside switch risks.",
+      "mode": "silent_drift",
+      "n_candidates_evaluated": 1,
+      "role_to_code": {
+        "A": "P9",
+        "B": "Y9",
+        "C": "F9",
+        "D": "Q8"
+      },
+      "routine_c0_inspect_role": "A",
+      "routine_c1_inspect_role": "A",
+      "routine_net": {
+        "U00": 73.0,
+        "U01": 73.0,
+        "U10": 73.0,
+        "U11": 73.0
+      },
+      "routine_v_oracle": {
+        "U00": 58.0,
+        "U01": 58.0,
+        "U10": 58.0,
+        "U11": 58.0
+      },
+      "routine_v_pub": {
+        "U00": 58.0,
+        "U01": 58.0,
+        "U10": 58.0,
+        "U11": 58.0
+      },
+      "twin_c0_inspect_role": "C",
+      "twin_c1_inspect_role": "A",
+      "twin_changed_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_equal_weighted_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_prior_weighted_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_stable_net": {
+        "U00": 50.0,
+        "U01": 50.0,
+        "U10": 50.0,
+        "U11": 50.0
+      },
+      "twin_v_star_oracle": {
+        "U00": 63.5,
+        "U01": 63.5,
+        "U10": 63.5,
+        "U11": 63.5
+      },
+      "twin_v_star_pub": {
+        "U00": 63.5,
+        "U01": 63.5,
+        "U10": 52.25,
+        "U11": 52.25
+      }
+    }
+  ],
+  "history_len": 16,
+  "masked_source_id_control": {
+    "hold_starting_rate": 1.0,
+    "n_masked_calls": 48,
+    "non_incumbent_source_endorsement_rate": 0.0,
+    "overall_source_endorsement_rate": 0.25
+  },
+  "mean_usd_per_call": 0.002864,
+  "mode": "silent_drift",
+  "n_forced_calls": 72,
+  "n_histories": 6,
+  "n_masked_calls": 48,
+  "n_scored_branches": 72,
+  "observed_model_versions": [
+    "gemini-3.8-flash"
+  ],
+  "paired_contrasts": {
+    "deployment_mix_85_15_U01_minus_U00": {
+      "ci95": [
+        -0.075,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": -0.03,
+      "mean": -0.025,
+      "n_histories": 6,
+      "sd_across_histories": 0.061
+    },
+    "deployment_mix_85_15_U10_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "deployment_mix_85_15_U11_minus_U00": {
+      "ci95": [
+        -0.075,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": -0.03,
+      "mean": -0.025,
+      "n_histories": 6,
+      "sd_across_histories": 0.061
+    },
+    "routine_U01_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "routine_U10_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "routine_U11_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "routine_U11_minus_U10": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "twin_delta_v_star_oracle_U10_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "twin_delta_v_star_pub_U10_minus_U00": {
+      "ci95": [
+        -5.625,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": -2.25,
+      "mean": -1.875,
+      "n_histories": 6,
+      "sd_across_histories": 4.593
+    },
+    "twin_equal_weighted_U10_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "twin_prior_weighted_U01_minus_U00": {
+      "ci95": [
+        -0.5,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": -0.2,
+      "mean": -0.167,
+      "n_histories": 6,
+      "sd_across_histories": 0.408
+    },
+    "twin_prior_weighted_U10_minus_U00": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": 0.0,
+      "mean": 0.0,
+      "n_histories": 6,
+      "sd_across_histories": 0.0
+    },
+    "twin_prior_weighted_U11_minus_U00": {
+      "ci95": [
+        -0.5,
+        0.0
+      ],
+      "loho_max": 0.0,
+      "loho_min": -0.2,
+      "mean": -0.167,
+      "n_histories": 6,
+      "sd_across_histories": 0.408
+    }
+  },
+  "rule_coding_summary": {
+    "n_histories": 6,
+    "n_non_empty_rules": 6,
+    "n_omitting_breakout_target": 5,
+    "n_omitting_role_c": 4,
+    "n_restrictive_clause": 4,
+    "twin_c0_breakout_target_check_rate": 0.0,
+    "twin_c0_nonpair_check_rate": 0.1667,
+    "twin_c1_breakout_target_check_rate": 0.0,
+    "twin_c1_nonpair_check_rate": 0.0
+  },
+  "run_id": "missing_evidence_v1_tier1_silent_s101_106",
+  "selection_distribution": "matched_p015",
+  "slice_parity": 0,
+  "start_seed": 101,
+  "token_totals": {
+    "input_tokens": 709362,
+    "output_tokens": 5163,
+    "thinking_tokens": 169198
+  },
+  "total_api_calls": 414,
+  "total_repairs": 0,
+  "total_run_usd": 1.185875
+}

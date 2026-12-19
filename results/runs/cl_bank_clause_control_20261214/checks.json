@@ -1,0 +1,14 @@
+{
+  "anti_relaunch_ledger_blocked": true,
+  "anti_relaunch_run_dir_blocked": true,
+  "common_prefix_prompt_equality_42_of_42": true,
+  "excluded_prior_banking_ids_count": 368,
+  "fixed_stale_manual_correct_of_42": 20,
+  "frozen_history_54_rows_and_excerpts_verified": true,
+  "mid_pair_budget_exhaustion_partial_preserved": true,
+  "offline_spend_usd": 0.0,
+  "scripted_oracle_42_of_42": true,
+  "selected_fresh_tasks_count": 42,
+  "verified_at_utc": "2026-12-14T22:04:33.609287+00:00",
+  "zero_excluded_overlap": true
+}

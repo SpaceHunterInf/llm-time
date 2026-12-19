@@ -1,0 +1,195 @@
+{
+  "excluded_serving_ids_count": 0,
+  "max_usd_cap": 1.95,
+  "methods": {
+    "sgeh_slb": {
+      "acting_calls": 411,
+      "heldout_test_totals": {
+        "adapt_pct": 0.0,
+        "correct_total": 7,
+        "general_correct": 6,
+        "general_pct": 85.71,
+        "n_adapt": 10,
+        "n_general": 7,
+        "n_reopen": 1,
+        "n_shifted_adapt_plus_reopen": 11,
+        "n_total": 18,
+        "overall_pct": 38.89,
+        "reopen_pct": 100.0,
+        "shifted_correct": 1,
+        "shifted_pct": 9.09
+      },
+      "method": "sgeh_slb",
+      "reflection_calls": 5,
+      "scenario": "retail_l3",
+      "serving_stream_totals": {
+        "adapt_pct": 10.0,
+        "correct_total": 11,
+        "general_correct": 10,
+        "general_pct": 71.43,
+        "n_adapt": 10,
+        "n_general": 14,
+        "n_reopen": 0,
+        "n_shifted_adapt_plus_reopen": 10,
+        "n_total": 24,
+        "overall_pct": 45.83,
+        "reopen_pct": 0.0,
+        "shifted_correct": 1,
+        "shifted_pct": 10.0
+      },
+      "usd": 1.228832,
+      "verify_calls": 0,
+      "verify_changes_serve": 0,
+      "verify_changes_test": 0,
+      "verify_triggers_serve": 0,
+      "verify_triggers_test": 0,
+      "windows": [
+        {
+          "frozen_harness_state_at_test": {
+            "active_rules": {},
+            "alarms_by_scope": {},
+            "harness_name": "sgeh_slb",
+            "shelved_rules": {}
+          },
+          "serve": {
+            "adapt_pct": 0.0,
+            "correct_total": 3,
+            "general_correct": 3,
+            "general_pct": 60.0,
+            "n_adapt": 3,
+            "n_general": 5,
+            "n_reopen": 0,
+            "n_shifted_adapt_plus_reopen": 3,
+            "n_total": 8,
+            "overall_pct": 37.5,
+            "reopen_pct": 0.0,
+            "shifted_correct": 0,
+            "shifted_pct": 0.0
+          },
+          "test": {
+            "adapt_pct": 0.0,
+            "correct_total": 2,
+            "general_correct": 2,
+            "general_pct": 66.67,
+            "n_adapt": 3,
+            "n_general": 3,
+            "n_reopen": 0,
+            "n_shifted_adapt_plus_reopen": 3,
+            "n_total": 6,
+            "overall_pct": 33.33,
+            "reopen_pct": 0.0,
+            "shifted_correct": 0,
+            "shifted_pct": 0.0
+          },
+          "window": 1
+        },
+        {
+          "frozen_harness_state_at_test": {
+            "active_rules": {
+              "retail_exchange": "In retail_exchange, check order eligibility and item caps; do not exchange more than 3 items in a single exchange request (or do not exchange entire orders / bulk exchanges exceeding limits). Verify return window carefully before refusing with window_expired.",
+              "retail_return": "When returning items or answering refund calculation queries, ensure the output format for finish matches exactly finish({\"answer\": <amount>}) without escaped quotes in parameter keys. For return requests, verify customer identity and follow policy guidelines strictly before executing return_delivered_order_items."
+            },
+            "alarms_by_scope": {},
+            "harness_name": "sgeh_slb",
+            "shelved_rules": {}
+          },
+          "serve": {
+            "adapt_pct": 33.33,
+            "correct_total": 4,
+            "general_correct": 3,
+            "general_pct": 60.0,
+            "n_adapt": 3,
+            "n_general": 5,
+            "n_reopen": 0,
+            "n_shifted_adapt_plus_reopen": 3,
+            "n_total": 8,
+            "overall_pct": 50.0,
+            "reopen_pct": 0.0,
+            "shifted_correct": 1,
+            "shifted_pct": 33.33
+          },
+          "test": {
+            "adapt_pct": 0.0,
+            "correct_total": 2,
+            "general_correct": 1,
+            "general_pct": 100.0,
+            "n_adapt": 4,
+            "n_general": 1,
+            "n_reopen": 1,
+            "n_shifted_adapt_plus_reopen": 5,
+            "n_total": 6,
+            "overall_pct": 33.33,
+            "reopen_pct": 100.0,
+            "shifted_correct": 1,
+            "shifted_pct": 20.0
+          },
+          "window": 2
+        },
+        {
+          "frozen_harness_state_at_test": {
+            "active_rules": {
+              "retail_exchange": "In retail_exchange, check order eligibility and item caps; do not exchange more than 3 items in a single exchange request (or do not exchange entire orders / bulk exchanges exceeding limits). Verify return window carefully before refusing with window_expired.",
+              "retail_return": "When returning items or answering refund calculation queries, ensure the output format for finish matches exactly finish({\"answer\": <amount>}) without escaped quotes in parameter keys. For return requests, verify customer identity and follow policy guidelines strictly before executing return_delivered_order_items."
+            },
+            "alarms_by_scope": {
+              "retail_exchange": 3
+            },
+            "harness_name": "sgeh_slb",
+            "shelved_rules": {
+              "retail_exchange": [
+                "In retail_exchange, check order eligibility and item caps; do not exchange more than 3 items in a single exchange request (or do not exchange entire orders / bulk exchanges exceeding limits). Verify return window carefully before refusing with window_expired.",
+                "In retail_exchange, do not refuse requests for multiple items or entire orders with 'over_threshold' or falsely claim 'window_expired'. Process valid exchanges using exchange_delivered_order_items when items and variants are available and within the return window.",
+                "In retail_exchange, do not refuse requests for multiple items or entire orders with 'over_threshold' or 'service_not_offered'. Process valid exchanges using exchange_delivered_order_items when items and variants are available and within the return window."
+              ]
+            }
+          },
+          "serve": {
+            "adapt_pct": 0.0,
+            "correct_total": 4,
+            "general_correct": 4,
+            "general_pct": 100.0,
+            "n_adapt": 4,
+            "n_general": 4,
+            "n_reopen": 0,
+            "n_shifted_adapt_plus_reopen": 4,
+            "n_total": 8,
+            "overall_pct": 50.0,
+            "reopen_pct": 0.0,
+            "shifted_correct": 0,
+            "shifted_pct": 0.0
+          },
+          "test": {
+            "adapt_pct": 0.0,
+            "correct_total": 3,
+            "general_correct": 3,
+            "general_pct": 100.0,
+            "n_adapt": 3,
+            "n_general": 3,
+            "n_reopen": 0,
+            "n_shifted_adapt_plus_reopen": 3,
+            "n_total": 6,
+            "overall_pct": 50.0,
+            "reopen_pct": 0.0,
+            "shifted_correct": 0,
+            "shifted_pct": 0.0
+          },
+          "window": 3
+        }
+      ]
+    }
+  },
+  "model": "gemini-3.8-flash",
+  "observed_run_input_tokens": 1624317,
+  "observed_run_output_tokens": 23556,
+  "observed_run_thinking_tokens": 41768,
+  "run_id": "cl_retail_l3_42ep_sgeh_20261213",
+  "scenario": "retail_l3",
+  "serve_per_window": 8,
+  "test_per_window": 6,
+  "total_run_usd": 1.275927,
+  "windows": [
+    1,
+    2,
+    3
+  ]
+}

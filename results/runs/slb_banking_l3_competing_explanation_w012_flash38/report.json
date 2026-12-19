@@ -1,0 +1,281 @@
+{
+  "gate0": {
+    "all_obs_replay_exact": true,
+    "all_scores_recovered": true,
+    "draft_correct_count": 12,
+    "draft_wrong_count": 19,
+    "draft_wrong_with_visible_prior_failure": 16,
+    "n_excluded_unreproducible": 0,
+    "n_retained_cases": 31,
+    "prompt_hygiene_verified_pairs": 31
+  },
+  "ledger_run_usd": 0.275835,
+  "max_usd_cap": 1.95,
+  "model": "gemini-3.8-flash",
+  "observed_model_versions": [
+    "gemini-3.8-flash"
+  ],
+  "parse_failure_count": 0,
+  "run_id": "slb_banking_l3_competing_explanation_w012_flash38",
+  "summary": {
+    "by_public_workflow": {
+      "banking_batch": {
+        "competing_correct": 1,
+        "competing_minus_draft": 0,
+        "competing_minus_ordinary": 0,
+        "competing_minus_stronger_baseline": 0,
+        "competing_regressions": [],
+        "competing_rescues": [],
+        "draft_correct": 1,
+        "n_cases": 1,
+        "ordinary_correct": 1,
+        "ordinary_regressions": [],
+        "ordinary_rescues": []
+      },
+      "banking_card_txn": {
+        "competing_correct": 9,
+        "competing_minus_draft": 3,
+        "competing_minus_ordinary": 1,
+        "competing_minus_stronger_baseline": 1,
+        "competing_regressions": [],
+        "competing_rescues": [
+          10,
+          14,
+          29
+        ],
+        "draft_correct": 6,
+        "n_cases": 19,
+        "ordinary_correct": 8,
+        "ordinary_regressions": [],
+        "ordinary_rescues": [
+          10,
+          29
+        ]
+      },
+      "banking_limit": {
+        "competing_correct": 3,
+        "competing_minus_draft": 2,
+        "competing_minus_ordinary": 1,
+        "competing_minus_stronger_baseline": 1,
+        "competing_regressions": [],
+        "competing_rescues": [
+          21,
+          33
+        ],
+        "draft_correct": 1,
+        "n_cases": 5,
+        "ordinary_correct": 2,
+        "ordinary_regressions": [],
+        "ordinary_rescues": [
+          33
+        ]
+      },
+      "banking_transfer": {
+        "competing_correct": 4,
+        "competing_minus_draft": 0,
+        "competing_minus_ordinary": -1,
+        "competing_minus_stronger_baseline": -1,
+        "competing_regressions": [],
+        "competing_rescues": [],
+        "draft_correct": 4,
+        "n_cases": 6,
+        "ordinary_correct": 5,
+        "ordinary_regressions": [],
+        "ordinary_rescues": [
+          15
+        ]
+      }
+    },
+    "by_request_form": {
+      "banking_card_txn": {
+        "competing_correct": 1,
+        "competing_minus_draft": 1,
+        "competing_minus_ordinary": 0,
+        "competing_minus_stronger_baseline": 0,
+        "competing_regressions": [],
+        "competing_rescues": [
+          29
+        ],
+        "draft_correct": 0,
+        "n_cases": 2,
+        "ordinary_correct": 1,
+        "ordinary_regressions": [],
+        "ordinary_rescues": [
+          29
+        ]
+      },
+      "card_transaction": {
+        "competing_correct": 8,
+        "competing_minus_draft": 2,
+        "competing_minus_ordinary": 1,
+        "competing_minus_stronger_baseline": 1,
+        "competing_regressions": [],
+        "competing_rescues": [
+          10,
+          14
+        ],
+        "draft_correct": 6,
+        "n_cases": 17,
+        "ordinary_correct": 7,
+        "ordinary_regressions": [],
+        "ordinary_rescues": [
+          10
+        ]
+      },
+      "limit_increase": {
+        "competing_correct": 2,
+        "competing_minus_draft": 1,
+        "competing_minus_ordinary": 0,
+        "competing_minus_stronger_baseline": 0,
+        "competing_regressions": [],
+        "competing_rescues": [
+          33
+        ],
+        "draft_correct": 1,
+        "n_cases": 3,
+        "ordinary_correct": 2,
+        "ordinary_regressions": [],
+        "ordinary_rescues": [
+          33
+        ]
+      },
+      "limit_increase_legs": {
+        "competing_correct": 1,
+        "competing_minus_draft": 1,
+        "competing_minus_ordinary": 1,
+        "competing_minus_stronger_baseline": 1,
+        "competing_regressions": [],
+        "competing_rescues": [
+          21
+        ],
+        "draft_correct": 0,
+        "n_cases": 2,
+        "ordinary_correct": 0,
+        "ordinary_regressions": [],
+        "ordinary_rescues": []
+      },
+      "outbound_transfer": {
+        "competing_correct": 4,
+        "competing_minus_draft": 0,
+        "competing_minus_ordinary": -1,
+        "competing_minus_stronger_baseline": -1,
+        "competing_regressions": [],
+        "competing_rescues": [],
+        "draft_correct": 4,
+        "n_cases": 6,
+        "ordinary_correct": 5,
+        "ordinary_regressions": [],
+        "ordinary_rescues": [
+          15
+        ]
+      },
+      "payment_batch_lines": {
+        "competing_correct": 1,
+        "competing_minus_draft": 0,
+        "competing_minus_ordinary": 0,
+        "competing_minus_stronger_baseline": 0,
+        "competing_regressions": [],
+        "competing_rescues": [],
+        "draft_correct": 1,
+        "n_cases": 1,
+        "ordinary_correct": 1,
+        "ordinary_regressions": [],
+        "ordinary_rescues": []
+      }
+    },
+    "competing_explanation_review": {
+      "calls": 31,
+      "correct_cases": 17,
+      "input_tokens": 127644,
+      "invalid_or_error_decision_count": 0,
+      "mean_score_100": 54.84,
+      "net_delta_cases_vs_draft": 5,
+      "output_tokens": 8544,
+      "regressed_100_to_0_count": 0,
+      "regressed_episodes": [],
+      "rescued_0_to_100_count": 5,
+      "rescued_episodes": [
+        10,
+        14,
+        21,
+        29,
+        33
+      ],
+      "switched_from_draft_count": 10,
+      "thinking_tokens": 772,
+      "total_cases": 31,
+      "usd": 0.130668
+    },
+    "draft": {
+      "calls": 0,
+      "correct_cases": 12,
+      "mean_score_100": 38.71,
+      "total_cases": 31,
+      "usd": 0.0
+    },
+    "gate0": {
+      "all_obs_replay_exact": true,
+      "all_scores_recovered": true,
+      "draft_correct_count": 12,
+      "draft_wrong_count": 19,
+      "draft_wrong_with_visible_prior_failure": 16,
+      "n_excluded_unreproducible": 0,
+      "n_retained_cases": 31,
+      "prompt_hygiene_verified_pairs": 31
+    },
+    "head_to_head_competing_vs_ordinary": {
+      "competing_wins_episodes": [
+        14,
+        21
+      ],
+      "net_case_diff": 1,
+      "ordinary_wins_episodes": [
+        15
+      ],
+      "ties_count": 28
+    },
+    "ordinary_review": {
+      "calls": 31,
+      "correct_cases": 16,
+      "input_tokens": 124916,
+      "invalid_or_error_decision_count": 0,
+      "mean_score_100": 51.61,
+      "net_delta_cases_vs_draft": 4,
+      "output_tokens": 13237,
+      "regressed_100_to_0_count": 0,
+      "regressed_episodes": [],
+      "rescued_0_to_100_count": 4,
+      "rescued_episodes": [
+        10,
+        15,
+        29,
+        33
+      ],
+      "switched_from_draft_count": 9,
+      "thinking_tokens": 491,
+      "total_cases": 31,
+      "usd": 0.145167
+    },
+    "replication_gate": {
+      "competing_correct": 17,
+      "net_gain_over_stronger_baseline": 1,
+      "passes_codex_replication_bar": false,
+      "request_forms_with_gain_over_stronger_baseline": [
+        "card_transaction",
+        "limit_increase_legs"
+      ],
+      "required_min_net_gain": 3,
+      "required_min_workflows_with_gain": 2,
+      "stronger_baseline_correct": 16,
+      "stronger_baseline_name": "ordinary_review",
+      "workflows_with_gain_over_stronger_baseline": [
+        "banking_card_txn",
+        "banking_limit"
+      ]
+    },
+    "totals": {
+      "total_llm_calls": 62,
+      "total_usd": 0.275835
+    }
+  }
+}

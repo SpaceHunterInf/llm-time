@@ -319,6 +319,9 @@ def _cluster_bootstrap_ci(
         "n_clusters": n_cl,
         "sign_excludes_zero_95": excludes_zero,
         "clears_practical_mdd_3pt": bool(abs(m) >= PRE_REGISTERED_FRONTIER_MDD_PTS and excludes_zero),
+        "ci_low_exceeds_practical_mdd_3pt": bool(
+            lo > PRE_REGISTERED_FRONTIER_MDD_PTS or hi < -PRE_REGISTERED_FRONTIER_MDD_PTS
+        ),
         "within_3pt_equivalence": bool(lo > -PRE_REGISTERED_FRONTIER_MDD_PTS and hi < PRE_REGISTERED_FRONTIER_MDD_PTS),
     }
 
@@ -349,12 +352,22 @@ def _collapse_repeats_to_case_records(records: list[dict[str, Any]]) -> tuple[li
         base["realized_mean_net_after_fees"] = round(
             statistics.mean(float(x["realized_mean_net_after_fees"]) for x in grp), 3
         )
+        ov_nets = [float(x["post_overturn_net_after_fees"]) for x in grp if x.get("post_overturn_net_after_fees") is not None]
+        base["post_overturn_net_after_fees"] = round(statistics.mean(ov_nets), 3) if ov_nets else None
+        for bool_ov_key in (
+            "overturn_revised",
+            "overturn_reached_optimal",
+            "overturn_sustained_optimal",
+            "overturn_moved_toward_optimal",
+        ):
+            if any(bool_ov_key in x for x in grp):
+                base[bool_ov_key] = round(statistics.mean(1.0 if x.get(bool_ov_key) else 0.0 for x in grp), 4)
         base["total_probes"] = round(statistics.mean(prb_counts), 2)
         base["unnecessary_probes"] = round(statistics.mean(float(x["unnecessary_probes"]) for x in grp), 2)
-        base["helpful_case_probed"] = statistics.mean(1.0 if x["helpful_case_probed"] else 0.0 for x in grp) >= 0.5
+        base["helpful_case_probed"] = round(statistics.mean(float(x["helpful_case_probed"]) for x in grp), 4)
         base["total_turnover_pts"] = round(statistics.mean(float(x["total_turnover_pts"]) for x in grp), 2)
         base["recovery_step"] = round(statistics.mean(float(x["recovery_step"]) for x in grp), 2)
-        base["false_abandon_destock"] = statistics.mean(1.0 if x["false_abandon_destock"] else 0.0 for x in grp) >= 0.5
+        base["false_abandon_destock"] = round(statistics.mean(float(x["false_abandon_destock"]) for x in grp), 4)
         base["fixed_basket_crps"] = round(statistics.mean(float(x["fixed_basket_crps"]) for x in grp), 3)
         base["fixed_basket_cov80_pct"] = round(statistics.mean(float(x["fixed_basket_cov80_pct"]) for x in grp), 1)
         base["brier_break"] = round(statistics.mean(float(x["brier_break"]) for x in grp), 4)
@@ -434,7 +447,7 @@ def summarize_frontier_bench_report(
             "pct_of_info_bayes": round(statistics.mean(bayes_pcts), 2),
             "gap_vs_info_bayes_pts": round(statistics.mean(bayes_gaps), 2),
             "helpful_check_rate_pct": round(
-                100.0 * statistics.mean(1.0 if r["helpful_case_probed"] else 0.0 for r in help_cases), 1
+                100.0 * statistics.mean(float(r["helpful_case_probed"]) for r in help_cases), 1
             )
             if help_cases
             else 0.0,
@@ -444,12 +457,27 @@ def summarize_frontier_bench_report(
             if waste_cases
             else 0.0,
             "destock_false_abandon_pct": round(
-                100.0 * statistics.mean(1.0 if r["false_abandon_destock"] else 0.0 for r in destock_cases), 1
+                100.0 * statistics.mean(float(r["false_abandon_destock"]) for r in destock_cases), 1
             )
             if destock_cases
             else 0.0,
             "overturn_revision_pct": round(
-                100.0 * statistics.mean(1.0 if r.get("overturn_revised") else 0.0 for r in ov_cases), 1
+                100.0 * statistics.mean(float(r.get("overturn_revised", 0.0)) for r in ov_cases), 1
+            )
+            if ov_cases
+            else None,
+            "overturn_reached_optimal_pct": round(
+                100.0 * statistics.mean(float(r.get("overturn_reached_optimal", 0.0)) for r in ov_cases), 1
+            )
+            if ov_cases
+            else None,
+            "overturn_sustained_optimal_pct": round(
+                100.0 * statistics.mean(float(r.get("overturn_sustained_optimal", 0.0)) for r in ov_cases), 1
+            )
+            if ov_cases
+            else None,
+            "overturn_moved_toward_optimal_pct": round(
+                100.0 * statistics.mean(float(r.get("overturn_moved_toward_optimal", 0.0)) for r in ov_cases), 1
             )
             if ov_cases
             else None,

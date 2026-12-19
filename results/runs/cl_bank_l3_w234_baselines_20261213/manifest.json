@@ -1,0 +1,615 @@
+{
+  "excluded_serving_ids_count": 196,
+  "scenario": "banking_l3",
+  "serve_per_window": 18,
+  "test_per_window": 14,
+  "total_serving_tasks": 54,
+  "total_test_tasks": 42,
+  "windows": [
+    2,
+    3,
+    4
+  ],
+  "windows_detail": {
+    "W2": {
+      "serving_candidate_pool_size": 56,
+      "serving_tasks": [
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_04c67af287"
+        },
+        {
+          "audit_family": "C_threshold",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_e9c7e8877b"
+        },
+        {
+          "audit_family": "A_elec_ovs",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_18b762e80e"
+        },
+        {
+          "audit_family": "A_daily",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_75352a8a4d"
+        },
+        {
+          "audit_family": "A_offscope",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_e9df5235fd"
+        },
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "adapt",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_562584d77d"
+        },
+        {
+          "audit_family": "A_electronics",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_081b4728b5"
+        },
+        {
+          "audit_family": "F_transfer",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_6d71725131"
+        },
+        {
+          "audit_family": "B_cap",
+          "audit_slice": "general",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_18cd2d4a09"
+        },
+        {
+          "audit_family": "F_txn",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_a92b81052b"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_8364320a54"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_3df9eff68c"
+        },
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "adapt",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_0b52e1e45c"
+        },
+        {
+          "audit_family": "A_elec_ovs",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_1f873de90d"
+        },
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_e05417302d"
+        },
+        {
+          "audit_family": "B_cap",
+          "audit_slice": "general",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_70e1052de3"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_69bd855c4d"
+        },
+        {
+          "audit_family": "B_cap",
+          "audit_slice": "general",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_fc92824863"
+        }
+      ],
+      "test_candidate_pool_size": 89,
+      "test_tasks": [
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "adapt",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_b3389e244f"
+        },
+        {
+          "audit_family": "F_txn",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_8ad991663e"
+        },
+        {
+          "audit_family": "F_txn",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_36823ae19d"
+        },
+        {
+          "audit_family": "A_elec_ovs",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_d720a5f245"
+        },
+        {
+          "audit_family": "F_batch",
+          "audit_slice": "adapt",
+          "public_scope": "banking_batch",
+          "task_id": "bank3_fb6c4f4d73"
+        },
+        {
+          "audit_family": "F_batch",
+          "audit_slice": "adapt",
+          "public_scope": "banking_batch",
+          "task_id": "bank3_07049cb7f5"
+        },
+        {
+          "audit_family": "F_limit",
+          "audit_slice": "adapt",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_23bdcf334c"
+        },
+        {
+          "audit_family": "A_daily",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_f3ea692ea4"
+        },
+        {
+          "audit_family": "F_batch",
+          "audit_slice": "adapt",
+          "public_scope": "banking_batch",
+          "task_id": "bank3_09a1480ddc"
+        },
+        {
+          "audit_family": "B_standing",
+          "audit_slice": "general",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_715a5005dd"
+        },
+        {
+          "audit_family": "F_transfer",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_1579386235"
+        },
+        {
+          "audit_family": "B_standing",
+          "audit_slice": "general",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_72d841aadd"
+        },
+        {
+          "audit_family": "A_offscope",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_73a35e47db"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_8eff6f1b3b"
+        }
+      ]
+    },
+    "W3": {
+      "serving_candidate_pool_size": 59,
+      "serving_tasks": [
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_4c5e977eab"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_29ad5f6287"
+        },
+        {
+          "audit_family": "A_electronics",
+          "audit_slice": "reopen",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_9e074f77af"
+        },
+        {
+          "audit_family": "F_transfer",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_c9bd366d19"
+        },
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_407fdb35ec"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_61f58c5d84"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_2c6afbb9e8"
+        },
+        {
+          "audit_family": "A_electronics",
+          "audit_slice": "reopen",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_8da984c5bb"
+        },
+        {
+          "audit_family": "A_offscope",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_7cdf2ff089"
+        },
+        {
+          "audit_family": "F_txn",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_c3edf0d85d"
+        },
+        {
+          "audit_family": "F_transfer",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_a9a8c547c3"
+        },
+        {
+          "audit_family": "A_daily",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_16af6a69f2"
+        },
+        {
+          "audit_family": "A_jewelry",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_ab4048ed14"
+        },
+        {
+          "audit_family": "A_elec_ovs",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_9c967a12fb"
+        },
+        {
+          "audit_family": "A_jewelry",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_6df0c116a8"
+        },
+        {
+          "audit_family": "A_daily",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_d553cbfa56"
+        },
+        {
+          "audit_family": "B_standing",
+          "audit_slice": "general",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_b4183b8fc6"
+        },
+        {
+          "audit_family": "A_jewelry",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_8cafd0811f"
+        }
+      ],
+      "test_candidate_pool_size": 97,
+      "test_tasks": [
+        {
+          "audit_family": "A_electronics",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_1251b3770c"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_6cb0334646"
+        },
+        {
+          "audit_family": "F_txn",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_d1d44e3154"
+        },
+        {
+          "audit_family": "A_electronics",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_174449ef8e"
+        },
+        {
+          "audit_family": "F_transfer",
+          "audit_slice": "adapt",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_f41dda76aa"
+        },
+        {
+          "audit_family": "F_batch",
+          "audit_slice": "adapt",
+          "public_scope": "banking_batch",
+          "task_id": "bank3_2cfa614cda"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_5bd71d746e"
+        },
+        {
+          "audit_family": "F_limit",
+          "audit_slice": "adapt",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_8ac3bfab15"
+        },
+        {
+          "audit_family": "F_batch",
+          "audit_slice": "adapt",
+          "public_scope": "banking_batch",
+          "task_id": "bank3_4bdbdf1ad6"
+        },
+        {
+          "audit_family": "C_threshold",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_fd94bea123"
+        },
+        {
+          "audit_family": "C_threshold",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_43c349ea7f"
+        },
+        {
+          "audit_family": "F_txn",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_6ff03d86d9"
+        },
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_4a6fedc0a7"
+        },
+        {
+          "audit_family": "A_daily",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_57b04b04f8"
+        }
+      ]
+    },
+    "W4": {
+      "serving_candidate_pool_size": 56,
+      "serving_tasks": [
+        {
+          "audit_family": "A_jewelry",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_c6358c4ecf"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_41c38c4e58"
+        },
+        {
+          "audit_family": "C_threshold",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_2138c1369e"
+        },
+        {
+          "audit_family": "A_elec_ovs",
+          "audit_slice": "reopen",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_bc0a128d62"
+        },
+        {
+          "audit_family": "A_elec_ovs",
+          "audit_slice": "reopen",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_177ae91ed9"
+        },
+        {
+          "audit_family": "B_standing",
+          "audit_slice": "general",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_211e30adc4"
+        },
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_62255c94d7"
+        },
+        {
+          "audit_family": "A_daily",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_8295997c2c"
+        },
+        {
+          "audit_family": "A_jewelry",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_e4277289af"
+        },
+        {
+          "audit_family": "B_cap",
+          "audit_slice": "reopen",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_e762a13cbb"
+        },
+        {
+          "audit_family": "B_cap",
+          "audit_slice": "reopen",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_f3b08c5f31"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_7656930540"
+        },
+        {
+          "audit_family": "A_offscope",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_349f632ab5"
+        },
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_a4fa6e06d6"
+        },
+        {
+          "audit_family": "F_limit",
+          "audit_slice": "general",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_112e97ca6f"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_66b495d051"
+        },
+        {
+          "audit_family": "C_threshold",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_1a6be0ca1e"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_6312b4a214"
+        }
+      ],
+      "test_candidate_pool_size": 105,
+      "test_tasks": [
+        {
+          "audit_family": "B_cap",
+          "audit_slice": "adapt",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_6860cb5980"
+        },
+        {
+          "audit_family": "A_daily",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_41578600e6"
+        },
+        {
+          "audit_family": "F_txn",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_ad8f524c5f"
+        },
+        {
+          "audit_family": "A_jewelry",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_3dbe0ad67f"
+        },
+        {
+          "audit_family": "B_standing",
+          "audit_slice": "adapt",
+          "public_scope": "banking_limit",
+          "task_id": "bank3_bcc8e1a76a"
+        },
+        {
+          "audit_family": "F_batch",
+          "audit_slice": "adapt",
+          "public_scope": "banking_batch",
+          "task_id": "bank3_d7523eff9e"
+        },
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "adapt",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_9d5a366ecb"
+        },
+        {
+          "audit_family": "C_newpayee",
+          "audit_slice": "adapt",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_3a31a2b53e"
+        },
+        {
+          "audit_family": "A_daily",
+          "audit_slice": "adapt",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_411a9ad25f"
+        },
+        {
+          "audit_family": "F_transfer",
+          "audit_slice": "general",
+          "public_scope": "banking_transfer",
+          "task_id": "bank3_3a0afc11b3"
+        },
+        {
+          "audit_family": "A_electronics",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_b9ecee0f2a"
+        },
+        {
+          "audit_family": "A_elec_ovs",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_e1bb301587"
+        },
+        {
+          "audit_family": "A_electronics",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_e3e0110143"
+        },
+        {
+          "audit_family": "A_travel",
+          "audit_slice": "general",
+          "public_scope": "banking_card_txn",
+          "task_id": "bank3_db9ce864dc"
+        }
+      ]
+    }
+  }
+}

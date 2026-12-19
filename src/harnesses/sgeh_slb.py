@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import json
+import re
 from typing import Any
 
 from src.core.llm_client import MeteredLLMClient
@@ -21,62 +22,184 @@ from src.envs.base import PublicTaskSpec
 from src.harnesses.base import EpistemicHarness, PublicEpisodeRecord
 from src.harnesses.baselines import summarize_public_record
 
+_BANKING_TXN_ID_RE = re.compile(r"\btxn-\d+\b", re.IGNORECASE)
+_BANKING_LIM_ID_RE = re.compile(r"\blim-\d+\b", re.IGNORECASE)
+_BANKING_TRF_ID_RE = re.compile(r"\btrf-\d+\b", re.IGNORECASE)
+_BANKING_BATCH_PROMPT_RE = re.compile(
+    r"(?:\b\d+[\s-]+lines?\b|\blines\s+totalling\b|\bacross\s+\d+\s+lines?\b|"
+    r"\bover\s+\d+\s+lines?\b|\bthe\s+\d+\s+lines\s+are\b|\bremittance\s+run\b|"
+    r"\bremittance\s+file\b|\bmass\s+payment\b|\b\d+\s+beneficiaries\b|"
+    r"\bpayment[\s_]+batch\b|\bbatch\s+of\b|\bdecide_batch\b)",
+    re.IGNORECASE,
+)
+_RETAIL_PENDING_OR_CANCEL_RE = re.compile(
+    r"(?:\bpending\b|\bbefore\b[^.\n]{0,40}\bships?\b|\bbefore\s+shipment\b|"
+    r"\bhasn't\s+shipped\b|\bhas\s+not\s+shipped\b|\bnot\s+yet\s+shipped\b|"
+    r"\bhasn't\s+gone\s+out\b|\bmodif(?:y|ied|ication)\b|\bshipping\s+address\b|"
+    r"\badjust\s+order\b[^.\n]{0,40}\bbefore\b|"
+    r"(?<!noise-)\bcancel|\b(?:drop|scrap|withdraw|void|abort|call\s+off|nix)\b[^.\n]{0,35}#w\d+)",
+    re.IGNORECASE,
+)
+_RETAIL_MODIFY_TARGET_RE = re.compile(
+    r"(?:\bmodif(?:y|ied|ication)\b|\bshipping\s+address\b|\bchange\b(?!\s+of\s+plans)\b|\badjust\b|"
+    r"\bswap|\bswitch|\breplace|\bbecomes?\b|\bvariant|\bshould\s+be\b)",
+    re.IGNORECASE,
+)
+_RETAIL_EXCHANGE_RE = re.compile(
+    r"(?:\bexchang|\bswap|\btrade\b|\bswitch|\breplace|"
+    r"\brather\s+have\b|\bbecomes?\b|\bshould\s+be\s+(?:the|item)\b|\bto\s+the\s+variant\b|"
+    r"\bvariant|\bpreference\s+one\s+is\s+item\b|\bgoing\s+out\b[^.\n]{0,40}\bcoming\s+in\b)",
+    re.IGNORECASE,
+)
+_RETAIL_RETURN_RE = re.compile(
+    r"(?:\breturn|\brefund|\bmoney\s+back\b|\bsend\s+back\b|\bsent\s+back\b|\bgoing\s+back\b)",
+    re.IGNORECASE,
+)
+
+
+def _extract_public_case_kind_from_steps(steps: list[dict[str, Any]] | None) -> str | None:
+    """Extract explicit public case `kind` from `get_case_details` JSON observations, ignoring `read_docs`."""
+    if not steps:
+        return None
+    for s in steps:
+        if str(s.get("tool", "")).strip() != "get_case_details":
+            continue
+        obs = s.get("obs")
+        cd: dict[str, Any] | None = None
+        if isinstance(obs, dict):
+            cd = obs
+        elif isinstance(obs, str) and obs.strip().startswith("{"):
+            try:
+                parsed = json.loads(obs)
+                if isinstance(parsed, dict):
+                    cd = parsed
+            except json.JSONDecodeError:
+                cd = None
+        if not cd:
+            continue
+        kind = str(cd.get("kind", "")).strip().lower()
+        if kind == "payment_batch" or "lines" in cd:
+            return "banking_batch"
+        if kind == "limit_increase":
+            return "banking_limit"
+        if kind == "outbound_transfer":
+            return "banking_transfer"
+        if kind == "card_transaction":
+            return "banking_card_txn"
+    return None
+
 
 def infer_public_slb_scope(task_prompt: str, steps: list[dict[str, Any]] | None = None) -> str:
-    """Infer coarse workflow scope strictly from public task prompt & public tool calls/observations."""
-    txt = str(task_prompt or "").lower()
-    if steps:
-        txt += " " + " ".join(
-            f"{str(s.get('tool', '')).lower()} {str(s.get('obs', ''))[:160].lower()}"
-            for s in steps
-        )
+    """Infer coarse workflow scope strictly from explicit public case structure and public task prompt.
 
-    # Banking workflows (public case ID prefixes TXN-/LIM-/TRF- and public `get_case_details` `kind`)
-    if (
-        "decide_batch" in txt
-        or "payment_batch" in txt
-        or "payment batch" in txt
-        or "lines totalling" in txt
-        or "batch of" in txt
-    ):
+    Invariants:
+      1. `read_docs` calls and free-text manual excerpts are NEVER inspected, so inserting,
+         removing, or reordering manual lookups cannot alter workflow routing.
+      2. Explicit public `get_case_details` JSON (`kind` / `lines`) is authoritative when present.
+      3. Task-prompt routing distinguishes `TRF-` payment batches from single/ranked transfers via
+         multi-line batch structure markers (a `TRF-` ID alone never selects between them), ensuring
+         read-time (`steps=None`) and write-time (`steps` present, even with missing lookups) agree.
+    """
+    # 1. Explicit public case structure (`get_case_details` JSON) when present
+    explicit_scope = _extract_public_case_kind_from_steps(steps)
+    if explicit_scope is not None:
+        return explicit_scope
+
+    non_doc_tools = [
+        str(s.get("tool", "")).strip().lower()
+        for s in (steps or [])
+        if str(s.get("tool", "")).strip().lower() != "read_docs"
+    ]
+
+    # 2. Public task prompt identifiers & request structure (used at read time and when case lookup is absent)
+    raw_prompt = str(task_prompt or "")
+    low = raw_prompt.lower()
+
+    if _BANKING_TXN_ID_RE.search(raw_prompt):
+        return "banking_card_txn"
+    if _BANKING_LIM_ID_RE.search(raw_prompt):
+        return "banking_limit"
+    if _BANKING_TRF_ID_RE.search(raw_prompt):
+        if _BANKING_BATCH_PROMPT_RE.search(raw_prompt) or "decide_batch" in non_doc_tools:
+            return "banking_batch"
+        return "banking_transfer"
+
+    # Lexical fallbacks when no TXN-/LIM-/TRF- ID is present in `task_prompt`
+    if _BANKING_BATCH_PROMPT_RE.search(raw_prompt) or "decide_batch" in non_doc_tools:
         return "banking_batch"
-    if (
-        "lim-" in txt
-        or "limit_increase" in txt
-        or "credit limit" in txt
-        or "limit increase" in txt
-        or "credit request" in txt
-        or "credit desk" in txt
+    if any(
+        w in low
+        for w in (
+            "limit_increase",
+            "credit limit",
+            "limit increase",
+            "credit request",
+            "credit desk",
+            "credit-line",
+            "credit review",
+            "limit application",
+            "ceiling request",
+            "proposed limit",
+        )
     ):
         return "banking_limit"
-    if (
-        "trf-" in txt
-        or "outbound_transfer" in txt
-        or "outbound transfer" in txt
-        or "wire" in txt
-        or "payee" in txt
-        or "transfer desk" in txt
-        or "transfer request" in txt
+    if any(
+        w in low
+        for w in (
+            "outbound_transfer",
+            "outbound transfer",
+            "outbound case",
+            "outbound file",
+            "wire case",
+            "pending wire",
+            "outcome of wire",
+            "transfer desk",
+            "transfer request",
+            "ranked payment",
+        )
     ):
         return "banking_transfer"
-    if (
-        "txn-" in txt
-        or "card_transaction" in txt
-        or "card transaction" in txt
-        or "card item" in txt
-        or "card event" in txt
-        or "card review" in txt
-        or "merchant" in txt
-        or "pending card" in txt
-        or "authorization" in txt
+    if any(
+        w in low
+        for w in (
+            "card_transaction",
+            "card transaction",
+            "card item",
+            "card event",
+            "card review",
+            "card file",
+            "pending card",
+            "transaction desk",
+            "authorization",
+            "merchant",
+        )
     ):
         return "banking_card_txn"
 
-    # Retail workflows
-    if "exchange" in txt or "swap" in txt or "return" in txt or "refund" in txt:
-        return "retail_return_exchange"
-    if "cancel" in txt or "modify" in txt or "shipping address" in txt or "payment method" in txt:
-        return "retail_cancel_modify"
+    # Retail customer request workflows (strictly from `task_prompt` before tool fallback so read == write)
+    if _RETAIL_PENDING_OR_CANCEL_RE.search(raw_prompt):
+        if _RETAIL_MODIFY_TARGET_RE.search(raw_prompt):
+            return "retail_modify"
+        return "retail_cancel"
+    if _RETAIL_EXCHANGE_RE.search(raw_prompt):
+        return "retail_exchange"
+    if _RETAIL_RETURN_RE.search(raw_prompt):
+        return "retail_return"
+
+    # 3. Non-doc tool-name fallback when `task_prompt` is empty or uninformative and `get_case_details` was omitted
+    if "get_merchant_details" in non_doc_tools:
+        return "banking_card_txn"
+    if "get_payee_details" in non_doc_tools:
+        return "banking_transfer"
+    if "exchange_delivered_order_items" in non_doc_tools:
+        return "retail_exchange"
+    if "return_delivered_order_items" in non_doc_tools:
+        return "retail_return"
+    if "cancel_pending_order" in non_doc_tools:
+        return "retail_cancel"
+    if any(t.startswith("modify_pending_order") for t in non_doc_tools):
+        return "retail_modify"
+
     return "general_workflow"
 
 
@@ -217,4 +340,4 @@ class ScopedSLBHarness(EpistemicHarness):
             c_cnt, c_usd = self._synthesize_scope_rule(sc, record.env_name, client)
             return {"reflection_calls": c_cnt, "reflection_usd": c_usd, "alarm_fired": True, "scope": sc_name}
 
-        return {"reflection_calls": 0, "reflection_usd": 0.0, "alarm_fired": False}
+        return {"reflection_calls": 0, "reflection_usd": 0.0, "alarm_fired": False, "scope": sc_name}

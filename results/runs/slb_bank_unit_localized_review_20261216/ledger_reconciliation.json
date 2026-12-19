@@ -1,0 +1,43 @@
+{
+  "abs_diff_usd": 6e-06,
+  "by_method": {
+    "arm_0_draft_cache_only": {
+      "calls": 317,
+      "input_tokens": 657333,
+      "output_tokens": 17600,
+      "thinking_tokens": 11232,
+      "usd": 0.601129
+    },
+    "arm_u_unit_localized_reviewer": {
+      "calls": 17,
+      "input_tokens": 67993,
+      "output_tokens": 5720,
+      "thinking_tokens": 0,
+      "usd": 0.072444
+    },
+    "arm_w_whole_case_reviewer": {
+      "calls": 17,
+      "input_tokens": 63606,
+      "output_tokens": 5395,
+      "thinking_tokens": 0,
+      "usd": 0.067935
+    }
+  },
+  "by_status": {
+    "ok": {
+      "calls": 351,
+      "usd": 0.74151
+    }
+  },
+  "component_sum_usd": 0.741506,
+  "error_calls": 0,
+  "first_ledger_row": 123643,
+  "last_ledger_row": 123993,
+  "ledger_row_count": 351,
+  "ledger_sum_usd": 0.7415,
+  "ok_ledger_usd": 0.74151,
+  "reconciled_within_0_0005": true,
+  "retry_calls": 0,
+  "retry_ledger_usd": 0.0,
+  "run_id": "slb_bank_unit_localized_review_20261216"
+}

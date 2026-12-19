@@ -1,0 +1,17 @@
+{
+  "alternating_arm_w_arm_u_order_verified": true,
+  "anti_relaunch_ledger_blocked": true,
+  "anti_relaunch_run_dir_blocked": true,
+  "causal_cutoff_invariance_verified": true,
+  "excluded_prior_banking_ids_count": 452,
+  "gate0_scripted_unit_ceiling_of_42": 35,
+  "gate0_shared_review_budget_k_on_stale_manual": 17,
+  "gate0_stale_manual_draft_correct_of_42": 20,
+  "mid_run_budget_exhaustion_partial_preserved": true,
+  "offline_spend_usd": 0.0,
+  "out_of_surviving_set_forced_abstention_verified": true,
+  "pre_feedback_freeze_before_reward_verified": true,
+  "selected_fresh_tasks_count": 42,
+  "verified_at_utc": "2026-12-16T00:01:22.299329+00:00",
+  "zero_overlap_with_dev1_and_dev2_84_cases": true
+}

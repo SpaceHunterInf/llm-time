@@ -200,7 +200,7 @@ def run_single_slb_task(
         "public_score": score_100,
         "calls": calls,
         "usd": usd,
-        "instruction": str(task.instruction)[:350],
+        "instruction": str(task.instruction),
         "steps": steps,
     }
 

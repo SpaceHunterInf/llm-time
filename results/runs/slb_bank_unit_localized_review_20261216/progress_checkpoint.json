@@ -1,0 +1,10 @@
+{
+  "cumulative_ledger_usd": 0.7415,
+  "drafted_tasks": 42,
+  "interruption_reason": null,
+  "phase": "phase3_paired_review",
+  "planned_shared_reviews_k": 17,
+  "reviewed_pairs_completed": 17,
+  "total_planned_tasks": 42,
+  "updated_at_utc": "2026-12-16T00:14:12.949842+00:00"
+}

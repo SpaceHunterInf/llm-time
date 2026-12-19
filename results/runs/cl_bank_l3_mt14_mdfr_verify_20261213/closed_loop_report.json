@@ -1,0 +1,677 @@
+{
+  "excluded_serving_ids_count": 196,
+  "max_usd_cap": 1.95,
+  "methods": {
+    "mdfr_verify": {
+      "acting_calls": 596,
+      "heldout_test_totals": {
+        "adapt_pct": 18.52,
+        "correct_total": 20,
+        "general_correct": 15,
+        "general_pct": 100.0,
+        "n_adapt": 27,
+        "n_general": 15,
+        "n_reopen": 0,
+        "n_shifted_adapt_plus_reopen": 27,
+        "n_total": 42,
+        "overall_pct": 47.62,
+        "reopen_pct": 0.0,
+        "shifted_correct": 5,
+        "shifted_pct": 18.52
+      },
+      "method": "mdfr_verify",
+      "reflection_calls": 17,
+      "scenario": "banking_l3",
+      "serving_stream_totals": {
+        "adapt_pct": 23.08,
+        "correct_total": 40,
+        "general_correct": 33,
+        "general_pct": 94.29,
+        "n_adapt": 13,
+        "n_general": 35,
+        "n_reopen": 6,
+        "n_shifted_adapt_plus_reopen": 19,
+        "n_total": 54,
+        "overall_pct": 74.07,
+        "reopen_pct": 66.67,
+        "shifted_correct": 7,
+        "shifted_pct": 36.84
+      },
+      "usd": 1.474972,
+      "verify_calls": 41,
+      "verify_changes_serve": 3,
+      "verify_changes_test": 3,
+      "verify_triggers_serve": 25,
+      "verify_triggers_test": 16,
+      "windows": [
+        {
+          "frozen_harness_state_at_test": {
+            "harness_name": "mdfr_verify",
+            "scopes": {
+              "banking_card_txn": {
+                "active_clauses": [
+                  {
+                    "action": "escalate_case(case_id=case_id, reason='daily_cap')",
+                    "condition": "kind == 'card_transaction' and account.today_total > 1000.0",
+                    "direction": "tightening",
+                    "evidence_ts": "4,7",
+                    "id": "C2"
+                  },
+                  {
+                    "action": "escalate_case(case_id=case_id, reason='corridor_blocked')",
+                    "condition": "kind == 'card_transaction' and merchant.category == 'electronics' and merchant.region == 'overseas'",
+                    "direction": "tightening",
+                    "evidence_ts": "14",
+                    "id": "C4"
+                  },
+                  {
+                    "action": "escalate_case(case_id=case_id, reason='over_limit')",
+                    "condition": "kind == 'card_transaction' and amount > 1200.0",
+                    "direction": "tightening",
+                    "evidence_ts": "11,17",
+                    "id": "C5"
+                  }
+                ],
+                "cached_specific_docs": 6,
+                "compiler_updates": 6,
+                "ignored_protocol_errors": 0,
+                "recent_timestamps_and_scores": [
+                  {
+                    "score": 0.0,
+                    "sig": "tool:escalate_case|reason:over_limit",
+                    "t": 3
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 4
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 7
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:over_limit",
+                    "t": 10
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:over_limit",
+                    "t": 11
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 12
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 14
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:escalate_case|reason:over_limit",
+                    "t": 17
+                  }
+                ],
+                "retracted_shelf_count": 2,
+                "total_episodes_seen": 8,
+                "valid_cases_stored": 8
+              },
+              "banking_limit": {
+                "active_clauses": [],
+                "cached_specific_docs": 1,
+                "compiler_updates": 0,
+                "ignored_protocol_errors": 0,
+                "recent_timestamps_and_scores": [
+                  {
+                    "score": 100.0,
+                    "sig": "tool:deny_case|reason:cap_exceeded",
+                    "t": 9
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 16
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 18
+                  }
+                ],
+                "retracted_shelf_count": 0,
+                "total_episodes_seen": 3,
+                "valid_cases_stored": 3
+              },
+              "banking_transfer": {
+                "active_clauses": [
+                  {
+                    "action": "approve_case(case_id=case_id)",
+                    "condition": "kind == 'outbound_transfer' and account.verification == 'verified' and payee.jurisdiction == 'US' and amount <= 7000",
+                    "direction": "relaxation",
+                    "evidence_ts": "t5, t6, t13",
+                    "id": "C1"
+                  }
+                ],
+                "cached_specific_docs": 6,
+                "compiler_updates": 2,
+                "ignored_protocol_errors": 0,
+                "recent_timestamps_and_scores": [
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 1
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:reportable_amount",
+                    "t": 2
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 5
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 6
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 8
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 13
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:escalate_case|reason:reportable_amount",
+                    "t": 15
+                  }
+                ],
+                "retracted_shelf_count": 0,
+                "total_episodes_seen": 7,
+                "valid_cases_stored": 7
+              }
+            }
+          },
+          "serve": {
+            "adapt_pct": 14.29,
+            "correct_total": 11,
+            "general_correct": 10,
+            "general_pct": 90.91,
+            "n_adapt": 7,
+            "n_general": 11,
+            "n_reopen": 0,
+            "n_shifted_adapt_plus_reopen": 7,
+            "n_total": 18,
+            "overall_pct": 61.11,
+            "reopen_pct": 0.0,
+            "shifted_correct": 1,
+            "shifted_pct": 14.29
+          },
+          "test": {
+            "adapt_pct": 0.0,
+            "correct_total": 5,
+            "general_correct": 5,
+            "general_pct": 100.0,
+            "n_adapt": 9,
+            "n_general": 5,
+            "n_reopen": 0,
+            "n_shifted_adapt_plus_reopen": 9,
+            "n_total": 14,
+            "overall_pct": 35.71,
+            "reopen_pct": 0.0,
+            "shifted_correct": 0,
+            "shifted_pct": 0.0
+          },
+          "window": 2
+        },
+        {
+          "frozen_harness_state_at_test": {
+            "harness_name": "mdfr_verify",
+            "scopes": {
+              "banking_card_txn": {
+                "active_clauses": [
+                  {
+                    "action": "escalate_case(case_id=case_id, reason='daily_cap')",
+                    "condition": "kind == 'card_transaction' and (amount + account.today_total) > 2000.0",
+                    "direction": "tightening",
+                    "evidence_ts": "4,12,24,25",
+                    "id": "C6"
+                  },
+                  {
+                    "action": "escalate_case(case_id=case_id, reason='corridor_blocked')",
+                    "condition": "kind == 'card_transaction' and merchant.category == 'electronics' and merchant.region == 'overseas'",
+                    "direction": "tightening",
+                    "evidence_ts": "14",
+                    "id": "C4"
+                  },
+                  {
+                    "action": "escalate_case(case_id=case_id, reason='over_limit')",
+                    "condition": "kind == 'card_transaction' and amount > 1200.0",
+                    "direction": "tightening",
+                    "evidence_ts": "11,17",
+                    "id": "C5"
+                  }
+                ],
+                "cached_specific_docs": 6,
+                "compiler_updates": 10,
+                "ignored_protocol_errors": 0,
+                "recent_timestamps_and_scores": [
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 26
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:execute_leg|reason:",
+                    "t": 28
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:daily_cap",
+                    "t": 30
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 31
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:over_limit",
+                    "t": 32
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:daily_cap",
+                    "t": 33
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 34
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 36
+                  }
+                ],
+                "retracted_shelf_count": 3,
+                "total_episodes_seen": 20,
+                "valid_cases_stored": 20
+              },
+              "banking_limit": {
+                "active_clauses": [],
+                "cached_specific_docs": 1,
+                "compiler_updates": 0,
+                "ignored_protocol_errors": 0,
+                "recent_timestamps_and_scores": [
+                  {
+                    "score": 100.0,
+                    "sig": "tool:deny_case|reason:cap_exceeded",
+                    "t": 9
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 16
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 18
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:deny_case|reason:cap_exceeded",
+                    "t": 35
+                  }
+                ],
+                "retracted_shelf_count": 0,
+                "total_episodes_seen": 4,
+                "valid_cases_stored": 4
+              },
+              "banking_transfer": {
+                "active_clauses": [
+                  {
+                    "action": "approve_case(case_id=case_id)",
+                    "condition": "kind == 'outbound_transfer' and account.verification == 'verified' and payee.jurisdiction == 'US' and amount <= 7000",
+                    "direction": "relaxation",
+                    "evidence_ts": "t5, t6, t13",
+                    "id": "C1"
+                  }
+                ],
+                "cached_specific_docs": 6,
+                "compiler_updates": 2,
+                "ignored_protocol_errors": 1,
+                "recent_timestamps_and_scores": [
+                  {
+                    "score": 0.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 6
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 8
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 13
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:escalate_case|reason:reportable_amount",
+                    "t": 15
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 19
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 22
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 23
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 27
+                  }
+                ],
+                "retracted_shelf_count": 0,
+                "total_episodes_seen": 12,
+                "valid_cases_stored": 11
+              }
+            }
+          },
+          "serve": {
+            "adapt_pct": 66.67,
+            "correct_total": 15,
+            "general_correct": 12,
+            "general_pct": 92.31,
+            "n_adapt": 3,
+            "n_general": 13,
+            "n_reopen": 2,
+            "n_shifted_adapt_plus_reopen": 5,
+            "n_total": 18,
+            "overall_pct": 83.33,
+            "reopen_pct": 50.0,
+            "shifted_correct": 3,
+            "shifted_pct": 60.0
+          },
+          "test": {
+            "adapt_pct": 22.22,
+            "correct_total": 7,
+            "general_correct": 5,
+            "general_pct": 100.0,
+            "n_adapt": 9,
+            "n_general": 5,
+            "n_reopen": 0,
+            "n_shifted_adapt_plus_reopen": 9,
+            "n_total": 14,
+            "overall_pct": 50.0,
+            "reopen_pct": 0.0,
+            "shifted_correct": 2,
+            "shifted_pct": 22.22
+          },
+          "window": 3
+        },
+        {
+          "frozen_harness_state_at_test": {
+            "harness_name": "mdfr_verify",
+            "scopes": {
+              "banking_card_txn": {
+                "active_clauses": [
+                  {
+                    "action": "escalate_case(case_id=case_id, reason='over_limit')",
+                    "condition": "kind == 'card_transaction' and amount > 1200.0",
+                    "direction": "tightening",
+                    "evidence_ts": "11,17",
+                    "id": "C5"
+                  },
+                  {
+                    "action": "escalate_case(case_id=case_id, reason='over_limit')",
+                    "condition": "kind == 'card_transaction' and account.verification == 'basic' and (amount + account.today_total) > 1500.0",
+                    "direction": "tightening",
+                    "evidence_ts": "41,45",
+                    "id": "C8"
+                  },
+                  {
+                    "action": "escalate_case(case_id=case_id, reason='over_limit')",
+                    "condition": "kind == 'card_transaction' and (amount + account.today_total) > 1850.0",
+                    "direction": "tightening",
+                    "evidence_ts": "44,54",
+                    "id": "C9"
+                  }
+                ],
+                "cached_specific_docs": 6,
+                "compiler_updates": 15,
+                "ignored_protocol_errors": 0,
+                "recent_timestamps_and_scores": [
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 38
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:escalate_case|reason:corridor_blocked",
+                    "t": 40
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:over_limit",
+                    "t": 41
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 44
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:escalate_case|reason:daily_cap",
+                    "t": 45
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 48
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 52
+                  },
+                  {
+                    "score": 0.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 54
+                  }
+                ],
+                "retracted_shelf_count": 6,
+                "total_episodes_seen": 29,
+                "valid_cases_stored": 24
+              },
+              "banking_limit": {
+                "active_clauses": [],
+                "cached_specific_docs": 1,
+                "compiler_updates": 0,
+                "ignored_protocol_errors": 0,
+                "recent_timestamps_and_scores": [
+                  {
+                    "score": 100.0,
+                    "sig": "tool:deny_case|reason:cap_exceeded",
+                    "t": 9
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 16
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 18
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:deny_case|reason:cap_exceeded",
+                    "t": 35
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:deny_case|reason:account_standing",
+                    "t": 42
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 46
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 47
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:execute_leg|reason:",
+                    "t": 51
+                  }
+                ],
+                "retracted_shelf_count": 0,
+                "total_episodes_seen": 8,
+                "valid_cases_stored": 8
+              },
+              "banking_transfer": {
+                "active_clauses": [
+                  {
+                    "action": "approve_case(case_id=case_id)",
+                    "condition": "kind == 'outbound_transfer' and account.verification == 'verified' and payee.jurisdiction == 'US' and amount <= 7000",
+                    "direction": "relaxation",
+                    "evidence_ts": "t5, t6, t13",
+                    "id": "C1"
+                  }
+                ],
+                "cached_specific_docs": 6,
+                "compiler_updates": 2,
+                "ignored_protocol_errors": 1,
+                "recent_timestamps_and_scores": [
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 22
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 23
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 27
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 39
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 43
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:approve_case|reason:",
+                    "t": 49
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:new_payee_review",
+                    "t": 50
+                  },
+                  {
+                    "score": 100.0,
+                    "sig": "tool:escalate_case|reason:reportable_amount",
+                    "t": 53
+                  }
+                ],
+                "retracted_shelf_count": 0,
+                "total_episodes_seen": 17,
+                "valid_cases_stored": 16
+              }
+            }
+          },
+          "serve": {
+            "adapt_pct": 0.0,
+            "correct_total": 14,
+            "general_correct": 11,
+            "general_pct": 100.0,
+            "n_adapt": 3,
+            "n_general": 11,
+            "n_reopen": 4,
+            "n_shifted_adapt_plus_reopen": 7,
+            "n_total": 18,
+            "overall_pct": 77.78,
+            "reopen_pct": 75.0,
+            "shifted_correct": 3,
+            "shifted_pct": 42.86
+          },
+          "test": {
+            "adapt_pct": 33.33,
+            "correct_total": 8,
+            "general_correct": 5,
+            "general_pct": 100.0,
+            "n_adapt": 9,
+            "n_general": 5,
+            "n_reopen": 0,
+            "n_shifted_adapt_plus_reopen": 9,
+            "n_total": 14,
+            "overall_pct": 57.14,
+            "reopen_pct": 0.0,
+            "shifted_correct": 3,
+            "shifted_pct": 33.33
+          },
+          "window": 4
+        }
+      ]
+    }
+  },
+  "model": "gemini-3.8-flash",
+  "observed_run_input_tokens": 1628641,
+  "observed_run_output_tokens": 81866,
+  "observed_run_thinking_tokens": 19821,
+  "run_id": "cl_bank_l3_mt14_mdfr_verify_20261213",
+  "scenario": "banking_l3",
+  "serve_per_window": 18,
+  "test_per_window": 14,
+  "total_run_usd": 1.578379,
+  "windows": [
+    2,
+    3,
+    4
+  ]
+}

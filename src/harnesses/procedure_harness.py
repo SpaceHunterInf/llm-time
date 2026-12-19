@@ -795,12 +795,13 @@ class SLBFactualLogHarness(EpistemicHarness):
         req_scope = infer_public_slb_scope(spec.task_prompt) if spec.task_prompt else ""
         # When acting on a concrete task (`req_scope` known), inject ONLY that workflow scope's recent factual cases
         # so unrelated workflow logs neither bloat multi-turn acting tokens nor cause cross-scope confusion!
-        if req_scope and req_scope in self.scope_logs:
-            target_scopes = [req_scope]
-        elif req_scope:
-            return ""
+        if req_scope and req_scope != "general_workflow":
+            if req_scope in self.scope_logs:
+                target_scopes = [req_scope]
+            else:
+                return ""
         else:
-            target_scopes = sorted(self.scope_logs.keys())[:4]
+            target_scopes = sorted(self.scope_logs.keys())
 
         blocks: list[str] = [
             "FACTUAL SERVING OUTCOME LOG (chronological public serving cases observed so far; `M_0 = empty`):"
@@ -861,6 +862,7 @@ class SLBTransferredProcedureHarness(EpistemicHarness):
             "frozen_transferred_procedure": self.frozen_procedure,
             "notebook_version": self.notebook_version,
             "active_empirical_notebook": self.empirical_notebook,
+            "factual_scope_counts": dict(self.factual.snapshot_state()["scope_counts"]),
         }
 
     def build_context(self, spec: PublicTaskSpec) -> str:
@@ -884,10 +886,11 @@ class SLBTransferredProcedureHarness(EpistemicHarness):
         return "\n" + "\n\n".join(parts) + "\n"
 
     def on_episode_complete(self, record: PublicEpisodeRecord, client: MeteredLLMClient) -> dict[str, Any]:
-        self.factual.on_episode_complete(record, client)
+        f_meta = self.factual.on_episode_complete(record, client)
+        routed_scope = str(f_meta.get("scope", ""))
         self._seen += 1
         if self._seen % self.review_every != 0:
-            return {"reflection_calls": 0, "reflection_usd": 0.0, "alarm_fired": False}
+            return {"reflection_calls": 0, "reflection_usd": 0.0, "alarm_fired": False, "scope": routed_scope}
 
         fact_dump = self.factual.build_context(
             PublicTaskSpec(
@@ -932,6 +935,7 @@ class SLBTransferredProcedureHarness(EpistemicHarness):
             "reflection_calls": 1,
             "reflection_usd": resp.usd,
             "alarm_fired": False,
+            "scope": routed_scope,
             "notebook_version": self.notebook_version,
             "active_empirical_notebook": self.empirical_notebook,
         }
