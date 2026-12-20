@@ -29,11 +29,11 @@
       "usd": 0.364239
     },
     "gemini-3.8-flash": {
-      "calls": 109816,
-      "input_tokens": 218284321,
-      "output_tokens": 10765897,
-      "thinking_tokens": 8020483,
-      "usd": 232.056902
+      "calls": 110164,
+      "input_tokens": 218570535,
+      "output_tokens": 10780322,
+      "thinking_tokens": 8057228,
+      "usd": 232.463453
     },
     "gemini-4-carbon": {
       "calls": 1456,
@@ -72,34 +72,34 @@
     }
   },
   "by_phase": {
-    "dev": 286.268997,
+    "dev": 286.675552,
     "final_eval": 45.675359,
     "tier1_dev_retail_transfer_pilot": 1.476613,
     "tier1_mcp_feasibility": 0.780979
   },
   "by_status": {
     "error": {
-      "calls": 110,
-      "usd": 0.674042
+      "calls": 124,
+      "usd": 0.696024
     },
     "ok": {
-      "calls": 123991,
-      "usd": 326.192481
+      "calls": 124229,
+      "usd": 326.426342
     },
     "retry": {
-      "calls": 925,
-      "usd": 7.335508
+      "calls": 1021,
+      "usd": 7.486215
     }
   },
   "credit_pool_usd": 70000.0,
   "external_deepseek_usd": 6.121213,
-  "gemini_pool_usd": 328.080743,
+  "gemini_pool_usd": 328.487302,
   "monitor_contact_masked": "gs***@gmail.com",
-  "remaining_credit_pool_usd": 69671.9193,
-  "total_calls": 125026,
-  "total_input_tokens": 246616714,
-  "total_output_tokens": 12926542,
-  "total_thinking_tokens": 14987342,
-  "total_usd": 334.201945,
-  "updated_at_utc": "2026-12-19T22:22:00.860359+00:00"
+  "remaining_credit_pool_usd": 69671.5127,
+  "total_calls": 125374,
+  "total_input_tokens": 246902928,
+  "total_output_tokens": 12940967,
+  "total_thinking_tokens": 15024087,
+  "total_usd": 334.608498,
+  "updated_at_utc": "2026-12-20T09:02:34.629569+00:00"
 }

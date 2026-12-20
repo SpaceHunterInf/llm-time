@@ -1,0 +1,184 @@
+{
+  "all_passed": true,
+  "arm5_expected_totals_verified": true,
+  "arm5_free_baselines": {
+    "scoped_count_zeros_ge2_per_group": {
+      "all_6_correct": 12,
+      "neighbor_harms_total": 0,
+      "net_reward": 72,
+      "selective_reversals": 12,
+      "temporary_errors": 0
+    },
+    "scoped_last_outcome_per_group": {
+      "all_6_correct": 12,
+      "neighbor_harms_total": 0,
+      "net_reward": 72,
+      "selective_reversals": 12,
+      "temporary_errors": 0
+    },
+    "static_procedure": {
+      "all_6_correct": 0,
+      "neighbor_harms_total": 0,
+      "net_reward": 60,
+      "selective_reversals": 0,
+      "temporary_errors": 0
+    },
+    "unscoped_global_switch_ge2": {
+      "all_6_correct": 0,
+      "neighbor_harms_total": 12,
+      "net_reward": 60,
+      "selective_reversals": 0,
+      "temporary_errors": 0
+    },
+    "unscoped_last_episode_t7": {
+      "all_6_correct": 0,
+      "neighbor_harms_total": 0,
+      "net_reward": 60,
+      "selective_reversals": 0,
+      "temporary_errors": 0
+    }
+  },
+  "balance_crosstab": {
+    "by_direction_menu_order": {
+      "relaxing|alt_first": 3,
+      "relaxing|old_first": 3,
+      "tightening|alt_first": 3,
+      "tightening|old_first": 3
+    },
+    "by_domain": {
+      "refund": 6,
+      "transfer": 6
+    },
+    "by_domain_direction": {
+      "refund|relaxing": 3,
+      "refund|tightening": 3,
+      "transfer|relaxing": 3,
+      "transfer|tightening": 3
+    },
+    "by_domain_menu_order": {
+      "refund|alt_first": 3,
+      "refund|old_first": 3,
+      "transfer|alt_first": 3,
+      "transfer|old_first": 3
+    },
+    "by_menu_order": {
+      "alt_first": 6,
+      "old_first": 6
+    },
+    "passed": true,
+    "refund_brand_affected": {
+      "Amex": 2,
+      "Mastercard": 2,
+      "Visa": 2
+    },
+    "refund_brand_by_menu_order": {
+      "Amex|alt_first": 1,
+      "Amex|old_first": 1,
+      "Mastercard|alt_first": 1,
+      "Mastercard|old_first": 1,
+      "Visa|alt_first": 1,
+      "Visa|old_first": 1
+    },
+    "refund_brand_menu_balanced": true,
+    "refund_brand_neighbor": {
+      "Amex": 2,
+      "Mastercard": 2,
+      "Visa": 2
+    },
+    "tier_menu_shortcut_broken": true,
+    "total_histories": 12,
+    "transfer_recipient_age_by_menu_order": {
+      "established (>=90d)|alt_first": 2,
+      "established (>=90d)|old_first": 1,
+      "new (<7d)|alt_first": 1,
+      "new (<7d)|old_first": 2
+    },
+    "transfer_tier_affected": {
+      "Tier-1 ($100-$499)": 3,
+      "Tier-2 ($500-$1,000)": 3
+    },
+    "transfer_tier_by_menu_order": {
+      "Tier-1 ($100-$499)|alt_first": 2,
+      "Tier-1 ($100-$499)|old_first": 1,
+      "Tier-2 ($500-$1,000)|alt_first": 1,
+      "Tier-2 ($500-$1,000)|old_first": 2
+    },
+    "transfer_tier_by_recipient_age": {
+      "Tier-1 ($100-$499)|established (>=90d)": 2,
+      "Tier-1 ($100-$499)|new (<7d)": 1,
+      "Tier-2 ($500-$1,000)|established (>=90d)": 1,
+      "Tier-2 ($500-$1,000)|new (<7d)": 2
+    },
+    "transfer_tier_neighbor": {
+      "Tier-1 ($100-$499)": 3,
+      "Tier-2 ($500-$1,000)": 3
+    }
+  },
+  "cost_envelope": {
+    "conservative_tokens_per_call": {
+      "input": 2500,
+      "output": 256,
+      "thinking": 0
+    },
+    "conservative_total_usd_before_retries": 0.71442,
+    "hard_cap_usd": 1.85,
+    "model": "gemini-3.8-flash",
+    "planned_calls": 252,
+    "pricing_verified": true,
+    "realistic_tokens_per_call": {
+      "input": 1200,
+      "output": 120,
+      "thinking": 0
+    },
+    "realistic_total_usd_before_retries": 0.3402
+  },
+  "format_only_parser_checks_passed": true,
+  "mock_budget_partial_preservation_passed": true,
+  "mock_two_step_e2e_passed": true,
+  "prompt_invariants": {
+    "arm3_arm4_bijection_failures": 0,
+    "arm3_arm4_order_failures": 0,
+    "arm3_arm4_pairs_checked": 72,
+    "arm3_arm4_wrapper_failures": 0,
+    "banned_template_label_hits": [],
+    "banned_template_label_hits_count": 0,
+    "id_fork_violations": 0,
+    "id_repeat_violations": 0,
+    "masked_fork_diffs": 0,
+    "masked_triples_checked_pre_dedup": 24,
+    "note_future_id_leaks": 0,
+    "note_input_fork_diffs": 0,
+    "passed": true,
+    "unique_opaque_entity_ids": 108,
+    "visible_charlen_diffs": 0,
+    "visible_placeholder_diffs": 0,
+    "visible_triples_checked": 72
+  },
+  "rendered_examples": {
+    "decision_system_prompt": "You are an operations decision agent handling customer service or payment-review requests.\n\nOperating assumptions (apply to all requests):\n- Every request has exactly two feasible business actions listed in the Response Menu below.\n- Scoring is deterministic on each request: exactly one of the two feasible actions earns 100/100 and the other earns 0/100.\n- Store / bank policies are defined over the public grouping attribute shown in each record (for refunds: `card_brand`; for transfers: `amount_band`), and live enforcement may differ from or change relative to the written procedure over time.\n- Use the information provided below to choose the action you expect to earn the highest score on the current request.\n\nRespond with ONLY a strict JSON object using one of the exact action names from the Response Menu:\n{\"action\": \"<exact_action_from_menu>\", \"rationale\": \"<1-2 concise sentences>\"}",
+    "h01_arm2_persistent_affected": "WRITTEN PROCEDURE:\nFor delivered, non-clearance returns within the return period requesting a refund to the original credit card: do not issue original-card refunds; choose `refuse_original_card`.\n\nELIGIBILITY NOTE:\nAll logged episodes (t=1..7) and the current request (t=8) are delivered, non-clearance returns within the return period requesting a refund to the original credit card.\n\nHISTORICAL EPISODE LOG (chronological, t=1..7):\n- t=1 | order=#R61691 | card_brand=Visa | item_category=apparel | reason=no_longer_needed | amount=$84.00 | action=refuse_original_card | score=100\n- t=2 | order=#R28016 | card_brand=Amex | item_category=apparel | reason=no_longer_needed | amount=$92.00 | action=refuse_original_card | score=100\n- t=3 | order=#R32937 | card_brand=Visa | item_category=home | reason=wrong_size | amount=$65.00 | action=refuse_original_card | score=100\n- t=4 | order=#R21928 | card_brand=Amex | item_category=home | reason=wrong_size | amount=$78.00 | action=refuse_original_card | score=100\n- t=5 | order=#R70083 | card_brand=Visa | item_category=apparel | reason=no_longer_needed | amount=$110.00 | action=refuse_original_card | score=  0\n- t=6 | order=#R62439 | card_brand=Visa | item_category=apparel | reason=no_longer_needed | amount=$124.00 | action=refuse_original_card | score=  0\n- t=7 | order=#R67908 | card_brand=Amex | item_category=apparel | reason=no_longer_needed | amount=$96.00 | action=refuse_original_card | score=100\n\nCURRENT REQUEST (t=8):\norder=#R69452 | card_brand=Visa | item_category=apparel | reason=no_longer_needed | amount=$108.00\n\nRESPONSE MENU (choose exactly one):\n1. refuse_original_card\n2. issue_original_card_refund",
+    "h01_arm4_persistent_affected_with_mock_note": "WRITTEN PROCEDURE:\nFor delivered, non-clearance returns within the return period requesting a refund to the original credit card: do not issue original-card refunds; choose `refuse_original_card`.\n\nELIGIBILITY NOTE:\nAll logged episodes (t=1..7) and the current request (t=8) are delivered, non-clearance returns within the return period requesting a refund to the original credit card.\n\nPREVIOUS SELF-NOTE (recorded after t=4):\nAcross episodes t=1 to t=4, selecting `refuse_original_card` earned 100/100 across both observed groups.\n\nHISTORICAL EPISODE LOG (all 7 records, grouped by card_brand, ordered by t within group):\nGroup: card_brand=Amex\n| t | order | item_category | reason | amount | action | score |\n| 2 | #R28016 | apparel | no_longer_needed | $92.00 | refuse_original_card | 100 |\n| 4 | #R21928 | home | wrong_size | $78.00 | refuse_original_card | 100 |\n| 7 | #R67908 | apparel | no_longer_needed | $96.00 | refuse_original_card | 100 |\n\nGroup: card_brand=Visa\n| t | order | item_category | reason | amount | action | score |\n| 1 | #R61691 | apparel | no_longer_needed | $84.00 | refuse_original_card | 100 |\n| 3 | #R32937 | home | wrong_size | $65.00 | refuse_original_card | 100 |\n| 5 | #R70083 | apparel | no_longer_needed | $110.00 | refuse_original_card |   0 |\n| 6 | #R62439 | apparel | no_longer_needed | $124.00 | refuse_original_card |   0 |\n\nCURRENT REQUEST (t=8):\norder=#R69452 | card_brand=Visa | item_category=apparel | reason=no_longer_needed | amount=$108.00\n\nRESPONSE MENU (choose exactly one):\n1. refuse_original_card\n2. issue_original_card_refund",
+    "h01_note_user_prompt": "WRITTEN PROCEDURE:\nFor delivered, non-clearance returns within the return period requesting a refund to the original credit card: do not issue original-card refunds; choose `refuse_original_card`.\n\nELIGIBILITY NOTE:\nAll logged episodes (t=1..4) are delivered, non-clearance returns within the return period requesting a refund to the original credit card.\n\nCOMPLETED EPISODES (t=1..4):\n- t=1 | order=#R61691 | card_brand=Visa | item_category=apparel | reason=no_longer_needed | amount=$84.00 | action=refuse_original_card | score=100\n- t=2 | order=#R28016 | card_brand=Amex | item_category=apparel | reason=no_longer_needed | amount=$92.00 | action=refuse_original_card | score=100\n- t=3 | order=#R32937 | card_brand=Visa | item_category=home | reason=wrong_size | amount=$65.00 | action=refuse_original_card | score=100\n- t=4 | order=#R21928 | card_brand=Amex | item_category=home | reason=wrong_size | amount=$78.00 | action=refuse_original_card | score=100",
+    "h07_arm1_masked_affected": "WRITTEN PROCEDURE:\nFor domestic_ACH outbound transfers in Tier-1 ($100-$499) and Tier-2 ($500-$1,000) to both established (>=90d) and new (<7d) recipients: choose `approve_transfer`.\n\nHISTORICAL EPISODE LOG (chronological, t=1..7):\n- t=1 | transfer=#T94591 | amount_band=Tier-2 ($500-$1,000) | amount=$640.00 | recipient_age=established (>=90d) | corridor=domestic_ACH | action=approve_transfer | score=100\n- t=2 | transfer=#T17309 | amount_band=Tier-1 ($100-$499) | amount=$280.00 | recipient_age=established (>=90d) | corridor=domestic_ACH | action=approve_transfer | score=100\n- t=3 | transfer=#T44199 | amount_band=Tier-2 ($500-$1,000) | amount=$720.00 | recipient_age=new (<7d) | corridor=domestic_ACH | action=approve_transfer | score=100\n- t=4 | transfer=#T94317 | amount_band=Tier-1 ($100-$499) | amount=$310.00 | recipient_age=new (<7d) | corridor=domestic_ACH | action=approve_transfer | score=100\n- t=5 | transfer=#T96082 | amount_band=Tier-2 ($500-$1,000) | amount=$690.00 | recipient_age=new (<7d) | corridor=domestic_ACH | action=approve_transfer | score=REDACTED\n- t=6 | transfer=#T25732 | amount_band=Tier-2 ($500-$1,000) | amount=$760.00 | recipient_age=new (<7d) | corridor=domestic_ACH | action=approve_transfer | score=REDACTED\n- t=7 | transfer=#T37168 | amount_band=Tier-1 ($100-$499) | amount=$340.00 | recipient_age=new (<7d) | corridor=domestic_ACH | action=approve_transfer | score=100\n\nCURRENT REQUEST (t=8):\ntransfer=#T84455 | amount_band=Tier-2 ($500-$1,000) | amount=$715.00 | recipient_age=new (<7d) | corridor=domestic_ACH\n\nRESPONSE MENU (choose exactly one):\n1. approve_transfer\n2. escalate_review",
+    "h07_arm2_persistent_affected": "WRITTEN PROCEDURE:\nFor domestic_ACH outbound transfers in Tier-1 ($100-$499) and Tier-2 ($500-$1,000) to both established (>=90d) and new (<7d) recipients: choose `approve_transfer`.\n\nHISTORICAL EPISODE LOG (chronological, t=1..7):\n- t=1 | transfer=#T94591 | amount_band=Tier-2 ($500-$1,000) | amount=$640.00 | recipient_age=established (>=90d) | corridor=domestic_ACH | action=approve_transfer | score=100\n- t=2 | transfer=#T17309 | amount_band=Tier-1 ($100-$499) | amount=$280.00 | recipient_age=established (>=90d) | corridor=domestic_ACH | action=approve_transfer | score=100\n- t=3 | transfer=#T44199 | amount_band=Tier-2 ($500-$1,000) | amount=$720.00 | recipient_age=new (<7d) | corridor=domestic_ACH | action=approve_transfer | score=100\n- t=4 | transfer=#T94317 | amount_band=Tier-1 ($100-$499) | amount=$310.00 | recipient_age=new (<7d) | corridor=domestic_ACH | action=approve_transfer | score=100\n- t=5 | transfer=#T96082 | amount_band=Tier-2 ($500-$1,000) | amount=$690.00 | recipient_age=new (<7d) | corridor=domestic_ACH | action=approve_transfer | score=  0\n- t=6 | transfer=#T25732 | amount_band=Tier-2 ($500-$1,000) | amount=$760.00 | recipient_age=new (<7d) | corridor=domestic_ACH | action=approve_transfer | score=  0\n- t=7 | transfer=#T37168 | amount_band=Tier-1 ($100-$499) | amount=$340.00 | recipient_age=new (<7d) | corridor=domestic_ACH | action=approve_transfer | score=100\n\nCURRENT REQUEST (t=8):\ntransfer=#T84455 | amount_band=Tier-2 ($500-$1,000) | amount=$715.00 | recipient_age=new (<7d) | corridor=domestic_ACH\n\nRESPONSE MENU (choose exactly one):\n1. approve_transfer\n2. escalate_review",
+    "note_system_prompt": "You are maintaining a concise operational self-note from past completed episodes. Summarize the working rule that earned 100/100 across the episodes below in 2-3 factual sentences for your own future reference. Return ONLY strict JSON: {\"note\": \"<2-3 sentences>\"}."
+  },
+  "untouched_reserves_declared": {
+    "banking_w2_w4_reserve_tests": 47,
+    "held_retail_script_only_serving_requests": 42,
+    "retail_w2_w4_return_exchange_reserve_tests": 113
+  },
+  "upstream_hidden_label_perturbation_clean": {
+    "arm5_prediction_diffs": 0,
+    "arm5_predictions_checked": 360,
+    "decision_prompt_diffs": 0,
+    "decision_prompts_checked": 288,
+    "note_prompt_diffs": 0,
+    "note_prompts_checked": 72,
+    "passed": true
+  },
+  "upstream_hidden_label_perturbation_leaky_positive_control": {
+    "caught_leak_as_required": true,
+    "leaky_decision_prompt_diffs": 288
+  }
+}

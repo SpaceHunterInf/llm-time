@@ -1,0 +1,44 @@
+{
+  "completed_utc": "2026-12-20T09:02:34.668475+00:00",
+  "experiment_label": "controlled_synthetic_reward_history_separate_from_official_servelearnbench",
+  "immutability_verified_post_run": true,
+  "max_usd": 1.85,
+  "model": "gemini-3.8-flash",
+  "observed_model_versions": [
+    "gemini-3.8-flash"
+  ],
+  "post_note_prompt_invariants": {
+    "arm3_arm4_bijection_failures": 0,
+    "arm3_arm4_order_failures": 0,
+    "arm3_arm4_pairs_checked": 72,
+    "arm3_arm4_wrapper_failures": 0,
+    "banned_template_label_hits": [],
+    "banned_template_label_hits_count": 0,
+    "id_fork_violations": 0,
+    "id_repeat_violations": 0,
+    "masked_fork_diffs": 0,
+    "masked_triples_checked_pre_dedup": 24,
+    "note_future_id_leaks": 0,
+    "note_input_fork_diffs": 0,
+    "passed": true,
+    "unique_opaque_entity_ids": 108,
+    "visible_charlen_diffs": 0,
+    "visible_placeholder_diffs": 0,
+    "visible_triples_checked": 72
+  },
+  "run_calls": 348,
+  "run_id": "slb_phase_b1_reward_history_20261220",
+  "run_usd": 0.406548,
+  "schema_version": "phase_b1_manifest_v1",
+  "status": "complete",
+  "step1_frozen_fixtures_and_note_inputs_sha256": "6103b9762140f72a8db495f2acd7c7e6635639aea6820698f7dbc4532519c0dc",
+  "step2_frozen_decision_prompts_sha256": "6c27919f4cb0cb41a61f32b35c2e982833c6ebd5278517509299c8e262b8c828",
+  "step2_generated_notes_sha256": "b895f7d6a9edb29386d0264d46e7bcc1d7718ebf8189c939dc1c7bde0581b7a6",
+  "stop_reason": null,
+  "tier0_checks_sha256": "8da0c675f987aee5a9285bb3d758b110c602c420e80616d0bded388c2ed23d72",
+  "untouched_reserves_declared": {
+    "banking_w2_w4_reserve_tests": 47,
+    "held_retail_script_only_serving_requests": 42,
+    "retail_w2_w4_return_exchange_reserve_tests": 113
+  }
+}

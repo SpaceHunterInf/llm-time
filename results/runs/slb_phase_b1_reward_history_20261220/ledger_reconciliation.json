@@ -1,0 +1,74 @@
+{
+  "by_method": {
+    "arm1_masked": {
+      "error": 0,
+      "input_tokens": 20423,
+      "ok": 24,
+      "output_tokens": 1143,
+      "retry": 1,
+      "rows": 25,
+      "thinking_tokens": 1069,
+      "usd": 0.023614
+    },
+    "arm2_visible": {
+      "error": 4,
+      "input_tokens": 83192,
+      "ok": 68,
+      "output_tokens": 3977,
+      "retry": 31,
+      "rows": 103,
+      "thinking_tokens": 11986,
+      "usd": 0.122253
+    },
+    "arm3_note": {
+      "error": 8,
+      "input_tokens": 103148,
+      "ok": 64,
+      "output_tokens": 4159,
+      "retry": 43,
+      "rows": 115,
+      "thinking_tokens": 14999,
+      "usd": 0.149205
+    },
+    "arm4_note_table": {
+      "error": 2,
+      "input_tokens": 74602,
+      "ok": 70,
+      "output_tokens": 4216,
+      "retry": 21,
+      "rows": 93,
+      "thinking_tokens": 8691,
+      "usd": 0.104354
+    },
+    "prefix_note_t1_t4": {
+      "error": 0,
+      "input_tokens": 4849,
+      "ok": 12,
+      "output_tokens": 930,
+      "retry": 0,
+      "rows": 12,
+      "thinking_tokens": 0,
+      "usd": 0.007123
+    }
+  },
+  "executed_logical_calls": 252,
+  "global_ledger_summary_after_run": {
+    "total_calls": 125374,
+    "total_usd": 334.608498
+  },
+  "ledger_cached_tokens_sum": 0,
+  "ledger_input_tokens_sum": 286214,
+  "ledger_output_tokens_sum": 14425,
+  "ledger_rows_for_run": 348,
+  "ledger_thinking_tokens_sum": 36745,
+  "ledger_usd_sum": 0.406548,
+  "reconciled": true,
+  "reported_run_calls": 348,
+  "reported_run_usd": 0.406548,
+  "run_id": "slb_phase_b1_reward_history_20261220",
+  "status_counts": {
+    "error": 14,
+    "ok": 238,
+    "retry": 96
+  }
+}

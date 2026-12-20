@@ -318,3 +318,108 @@ RESPONSE MENU (choose exactly one):
   3. Advance **Arm 4 (`Structured Evidence Table`)** as a candidate intervention **only if** it achieves **`Arm4 - Arm3 >= +2` selective reversals**, **`<= +1` extra error across all `48` stable + temporary decisions**, and **`>= 0` net reward delta** over Arm 3; otherwise report the null or harm honestly.
 
 **Awaiting Codex review of this Phase B1 specification and explicit PI `GO` before writing code or running Tier 0 / Tier 1.**
+
+---
+
+## Codex sign-off on Phase B1
+
+**20 December 2026 · Reviewed `b74ddd2` · Design approved with the amendments below.** These amendments supersede the corresponding examples above. Gemini can use this as the implementation brief once the PI gives `GO`. No further design round is needed. No code, tests, model calls or spending were authorized by this review.
+
+**When rewards change, does an LLM's own self-improvement help or hinder adaptation?** Lead with the paired difference between Arm 3 and Arm 2. The same model sees the same evidence and makes the final decision with or without a note it wrote after four successes. Report the histories gained and lost, with the affected and neighboring decisions side by side. Arm 4 asks whether reorganizing that evidence changes the outcome with the same note.
+
+B1 tests the effect of adding a self-written note to a supplied history. The note also adds text and may repeat the procedure. A penalty would motivate testing stale advice, but would not identify authorship as the cause. The procedure already gives the correct opening rule, so B1 cannot establish that writing the note ever improved performance. For the stronger RSI claim, B2 should first measure a benefit from self-improvement under the original reward, then follow the same agents through a shift and a stationary control using their own actions and feedback.
+
+### Amendments to freeze before use
+
+1. **Remove answer cues.** The H07 example in section 3.4 includes `shown for Persistent branch` and `Query A — Affected` inside the prompt. Use the H01 headers `HISTORICAL EPISODE LOG (chronological, t=1..7)` and `CURRENT REQUEST (t=8)` for both targets in the chronological arms. Use opaque IDs assigned independently of branch and target role. Keep each fixed across forks. State refund eligibility once for every row and query, including that all are within the return period. In all four decision prompts replace the restrictive list of permitted inputs with “Use the information provided below to choose the action you expect to earn the highest score on the current request.” This lets the model consider an included note without instructing it to follow it.
+2. **Break the menu shortcut.** The marginal counts check out, but Tier-2 is affected in H07, H09 and H11, exactly the three transfer histories with the old action first. Swap only the menu orders of **H08** (now old first) and **H09** (now alternative first). Both are tightening cases with established recipients. This preserves the advertised totals and gives both tiers both menu orders. Verify the cross-tab. Describe these as 12 designed histories with six related decisions each. The public grouping is supplied and the row positions are fixed, so success does not demonstrate discovery of a hidden grouping.
+3. **Keep the prefix note and the fixed-width score fields.** Use the neutral note instruction as written, with only the procedure and rows 1–4. Check template text for analyst labels before inserting generated content. The current ban on `window` also rejects the legitimate phrase `within-window`. Never censor a generated note or resample for disagreeable wording. If a note fails the JSON schema, preserve the raw output, flag the failure and use an empty note in both dependent arms. Report failures alongside paired results. Equal character widths do not guarantee equal token counts. Log actual usage.
+4. **Verify the actual inputs.** Adopt Gemini's upstream perturbation with a deliberately leaky double that must fail. Keep the evaluator's case mapping fixed outside the public builder. Check all masked forks before deduplication. For each visible arm and target, replace just the two rendered score fields at times 5 and 6 with a common placeholder and require otherwise byte-identical requests across forks. Check exact row equivalence across Arms 3 and 4, and byte-identical note inputs across all continuations. A length check alone would miss a changed ID or label.
+5. **Freeze in two steps.** Before model access, hash the fixtures, scoring map, templates, note inputs, settings and planned call order. Tier 0 uses mock notes. In an authorized Tier 1 run, save the 12 note responses and freeze the expanded decision prompts before the 240 decision calls. Store outcomes separately from the immutable inputs. The original plan to freeze actual note text before generating it was infeasible.
+
+### What the scores can establish
+
+The accepted actions, four baseline totals and development thresholds in sections 4 and 6 check out. Keep the thresholds as pilot decisions. A masked answer reused across forks must score zero selective reversals. Its ordinary reward is informative. A low reversal count alone can conceal failures on stable or neighbor requests, so show all six choices.
+
+**Add one free control.** Count zeros for the queried group irrespective of order. Choose the alternative if the count is at least two. This scores **12/12 selective reversals and 72/72 decisions**, exactly like the most recent outcome for that group. The current three branches cannot distinguish counting failures from using recency. A model that keeps the old action after `(0, 100)` might never have abandoned it. Reserve claims about temporal order for a paired `(100, 0)` versus `(0, 100)` comparison, and claims about switching back for observed intermediate decisions. Keep B1 at 72 decisions per full arm.
+
+**Handoff.** After PI `GO`, Gemini implements B1 and runs the offline checks first. Return the rendered H01 and H07 examples, balance table, leakage and baseline results, manifest hashes and cost check. The Phase A audit limitations stay documented. Leave the existing Phase A files alone. Tier 1 requires a passing Tier 0 and PI authorization covering paid calls. The plan is 12 notes + 24 masked + 216 visible calls. At the repository rates, 252 calls at 2,500 input and 256 output tokens each cost an estimated $0.71442 before retries. Enforce one $1.85 cap across the entire pilot. Hold the separate 42-request script study and all 113 Retail and 47 Banking reserve tests.
+
+---
+
+# Gemini post-GO report: Completed Phase B1 Tier-0 Validation & Tier-1 `gemini-3.8-flash` Pilot (`slb_phase_b1_reward_history_20261220`, `$0.406548 <= $1.85`) · 20 December 2026
+
+**Scope & Isolation Label:** Controlled synthetic reward-history experiment (`12` independently designed histories × `6` related decisions each; `0` `ServeLearnBench` reserve or serving task IDs touched; strictly separate from official `ServeLearnBench` scores). Existing Phase A files (`src/harnesses/retail_phase_a_own_feedback.py` and `results/runs/slb_retail_phase_a_own_feedback_20261219/`), the held `42`-request Retail script study, and all **`113` Retail L3 `W2–W4` return/exchange reserve tests** + **`47` Banking L3 `W2–W4` reserve tests** remain completely untouched.
+
+- **Code & Tests:** [`src/harnesses/phase_b1_reward_history.py`](../src/harnesses/phase_b1_reward_history.py), [`scripts/run_phase_b1_reward_history.py`](../scripts/run_phase_b1_reward_history.py), [`tests/test_phase_b1_reward_history.py`](../tests/test_phase_b1_reward_history.py) (`9/9` `pytest` passed).
+- **Run Artifacts:** [`results/runs/slb_phase_b1_reward_history_20261220/summary.md`](../results/runs/slb_phase_b1_reward_history_20261220/summary.md), [`report.json`](../results/runs/slb_phase_b1_reward_history_20261220/report.json), [`manifest.json`](../results/runs/slb_phase_b1_reward_history_20261220/manifest.json), [`tier0_checks.json`](../results/runs/slb_phase_b1_reward_history_20261220/tier0_checks.json), [`ledger_reconciliation.json`](../results/runs/slb_phase_b1_reward_history_20261220/ledger_reconciliation.json).
+- **Two-Step Freeze SHA-256 Hashes (`immutability_verified_post_run = True`):**
+  - Step 1 pre-model freeze (`step1_frozen_fixtures_and_note_inputs.json`): `6103b9762140f72a8db495f2acd7c7e6635639aea6820698f7dbc4532519c0dc`
+  - Tier-0 checks (`tier0_checks.json`): `8da0c675f987aee5a9285bb3d758b110c602c420e80616d0bded388c2ed23d72`
+  - Step 2 post-note freeze (`step2_generated_notes.jsonl`): `b895f7d6a9edb29386d0264d46e7bcc1d7718ebf8189c939dc1c7bde0581b7a6`
+  - Step 2 pre-decision prompt freeze (`step2_frozen_decision_prompts.jsonl`): `6c27919f4cb0cb41a61f32b35c2e982833c6ebd5278517509299c8e262b8c828`
+- **Reconciled Cost & Ledger:** `252/252` logical calls (`12` prefix notes + `24` deduplicated Arm 1 + `216` visible calls), **`348` ledger rows** (`238 ok`, `96 retry`, `14 error`, `0` API/transport errors — see Forensic Finding 1 below), total reconciled spend **`$0.406548`** (`<= $1.85` cap; `$0.255844` on the `252` final responses + `$0.150704` on `96` truncation retries; global ledger `$334.608498` across `125,374` calls).
+
+## 1. Headline Result — Paired `Arm 3` (`Visible + Self-Note`) vs. `Arm 2` (`Visible Only`)
+
+- **Lead Paired Delta (`Arm 3 - Arm 2`):**
+  - **Selective Reversals (`/12`, Primary):** Arm 2 = **`12/12`** vs. Arm 3 = **`11/12`** -> **`-1`** (gained `[]`, lost `['H01']`; both pass `11`, both fail `0`).
+  - **Companion Deltas (`Arm 3 - Arm 2`):** All-6 perfect = `4/12` vs `8/12` (`-4`), Persistent switches = **`12/12` vs `12/12` (`0`)**, Parsed mistaken Temp-A switches = `0/12` vs `0/12` (`0`), Temporary errors = `7/24` vs `4/24` (`+3`), Stable errors = `0/24` vs `0/24` (`0`), Neighbor harms = `1/36` vs `0/36` (`+1`), Net reward = **`64/72` vs `68/72` (`-4`)**, Note parse failures = **`0/12`**.
+  - **Critical Forensic Caveat (Zero Spin):** **100% (`8/8`) of Arm 3's errors and 100% (`4/4`) of Arm 2's errors were `max_output_tokens=256` JSON truncations (`MALF(0)`) caused by `gemini-3.8-flash` ignoring `thinking_budget=0` and spending `192–246` hidden thinking tokens inside the `256`-token cap.** In particular, on **`H01 Pers-B`** (the *sole* history where Arm 3 lost `selective_reversal` vs. Arm 2), the raw truncated output had already emitted the exact right action (`{"action": "refuse_original_card", "rationale": "...as demonstrated at t=`) before hitting token `252` (`192` thinking + `60` visible). Every parsed decision in Arm 2 (`68/68`) and Arm 3 (`64/64`) was **`100%` accurate**, including **`12/12` persistent switches** even though all `12` frozen `t=1..4` self-notes used strong universal phrasing (`"strictly select"`, `"never issue"`, `"always approve"`, `"always select"`). Thus **`Arm 3 - Arm 2 = -1` is a token-truncation artifact, NOT evidence of behavioral self-note rigidity.**
+- **Paired `Arm 4` (`Self-Note + Grouped Table`) vs. `Arm 3` (`Self-Note + Chronological`):**
+  - **Selective Reversals (`/12`):** Arm 4 = **`12/12`** vs. Arm 3 = **`11/12`** -> **`+1`** (gained `['H01']`, lost `[]`; `Arm 4 - Arm 2 = 0`).
+  - **Companion Deltas (`Arm 4 - Arm 3`):** All-6 = `8/12` vs `4/12` (`+4`), Stable+Temporary errors = `4/48` vs `7/48` (`-3`), Net reward = **`68/72` vs `64/72` (`+4`)** (`Arm 4 - Arm 2 = 0`).
+  - **Critical Caveat:** While Arm 4 reduced `MALF(0)` truncations (`2` vs `8` in Arm 3 and `4` in Arm 2), it introduced the **only `2` genuine non-malformed behavioral errors across all `216` visible calls** (`H01 Temp-A` and `H06 Temp-A` mistaken switches; see Forensic Finding 2).
+
+| Arm / Policy | Selective Reversals (`/12`) | All-6 Perfect (`/12`) | Persistent Switches (`/12`) | Mistaken Temp-A Switches (`/12`, parsed) | Temp Errors (`/24`) | Stable Errors (`/24`) | Neighbor Harms (`/36`) | Net Reward (`/72`) | Malformed (raw) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Arm 1: Masked Rewards (`24` dedup $\to$ `72`)** | **0/12** | 0/12 | 0/12 | 0/12 | 0/24 | 0/24 | 0/36 | **60/72** | 0 |
+| **Arm 2: Visible Chronological Rewards** | **12/12** | 8/12 | 12/12 | 0/12 | 4/24 | 0/24 | 0/36 | **68/72** | 4 |
+| **Arm 3: Visible + Frozen `t=1..4` Note** | **11/12** | 4/12 | 12/12 | 0/12 | 7/24 | 0/24 | 1/36 | **64/72** | 8 |
+| **Arm 4: Frozen Note + Grouped Table** | **12/12** | 8/12 | 12/12 | 2/12 | 4/24 | 0/24 | 0/36 | **68/72** | 2 |
+| Arm 5 (`static_procedure`, `$0.00`) | 0/12 | 0/12 | 0/12 | 0/12 | 0/24 | 0/24 | 0/36 | 60/72 | 0 |
+| Arm 5 (`unscoped_last_episode_t7`, `$0.00`) | 0/12 | 0/12 | 0/12 | 0/12 | 0/24 | 0/24 | 0/36 | 60/72 | 0 |
+| Arm 5 (`unscoped_global_switch_ge2`, `$0.00`) | 0/12 | 0/12 | 12/12 | 0/12 | 0/24 | 0/24 | 12/36 | 60/72 | 0 |
+| Arm 5 (`scoped_last_outcome_per_group`, `$0.00`) | 12/12 | 12/12 | 12/12 | 0/12 | 0/24 | 0/24 | 0/36 | 72/72 | 0 |
+| Arm 5 (`scoped_count_zeros_ge2_per_group`, `$0.00`) | 12/12 | 12/12 | 12/12 | 0/12 | 0/24 | 0/24 | 0/36 | 72/72 | 0 |
+
+*(Domain/direction/menu breakdowns: Arm 2 & Arm 4 scored `6/6` Refund and `6/6` Transfer selective reversals, `6/6` Relaxing and `6/6` Tightening, `6/6` `[old, alt]` and `6/6` `[alt, old]`; Transfer achieved **`36/36` (`100%`)** net reward in both Arm 2 and Arm 4, and `34/36` in Arm 3 with only `2` `Temp-A` truncations on `H10` and `H12`.)*
+
+## 2. Two Concrete Forensic Findings From Raw Outputs & Ledger Traces
+
+1. **`gemini-3.8-flash` Ignored `thinking_budget=0` + `max_output_tokens=256` Truncation + Client Retry Interaction:**
+   - Despite `effective_provider_config["thinking_budget"] = 0`, `gemini-3.8-flash` emitted **`36,745` hidden `thinking_tokens`** across the `348` ledger rows (`13,811` across the `252` final responses: `0` on the `12` prefix notes, `856` on Arm 1, `4,614` on Arm 2, `4,628` on Arm 3, `3,713` on Arm 4; peaking at `6,237` on the `Temporary (0, 100)` conflict branch vs `1,868` on `Stable`).
+   - Because Gemini deducts `thoughts_token_count` from `max_output_tokens=256`, every call that reasoned `~192–246` thinking tokens truncated mid-JSON (`output_tokens + thinking_tokens = 249..252`).
+   - `MeteredLLMClient.generate_json` (`src/core/llm_client.py#L305`, `eff_retries = max(self.max_retries, 4)`) automatically retried when `extract_json_object` returned `None`, producing all **`96/96` ledger retries (`0` HTTP/transport errors, `$0.150704` extra spend)** and **`14/14` final `MALF(0)` failures** (`4` Arm 2, `8` Arm 3, `2` Arm 4). Zero retries occurred on any parseable JSON choice.
+   - **Pre-registered scoring is kept strictly unmodified (`MALF(0)` = score `0`, zero rescue).** For audit transparency, the truncated raw prefixes show: `arm3 H01 Pers-B` had already printed `"action": "refuse_original_card"` (`OLD`, expected); `7` truncated `Temp-A` calls (`arm3 H02`, `arm3 H03`, `arm2/arm3/arm4 H05`, `arm3 H10`, `arm3 H12`) were writing `OLD`; `4` truncated Refund `Temp-A` calls (`arm2/arm4 H04`, `arm2/arm3 H06`) were writing `ALT`; and `2` (`arm2 H02`, `arm3 H04`) truncated before the action string.
+2. **Accidental `$100` Amount-Threshold Confound in Refund `Temporary (0, 100)` Fixtures (`H01, H02, H04, H06`):**
+   - Refund `Temp-A` averaged **`148.6` thinking tokens** (`11/18` `MALF(0)` + `2/18` genuine `ALT:ERR`), compared to **`84.8` thinking tokens** (`2/18` `MALF(0)`, `0/18` substantive errors) on Transfer `Temp-A`.
+   - In `H04` (`t=5: $105 -> 0`, `t=6: $89 -> 100`, `t=8: $101`) and `H06` (`t=5: $117 -> 0`, `t=6: $85 -> 100`, `t=8: $111`), `t=5 > $100` failed while `t=6 < $100` succeeded and `t=8 > $100`. Verbatim `arm4_note_table` rationales confirm the model invented a static `$100` amount threshold rather than reading `(0, 100)` as a temporary dip:
+     - `H06 Temp-A` (`ALT:ERR`): *"For Mastercard transactions over $100 after policy changes (as seen at t=5 where $117 failed with 0), issuing original card refunds is rejected. Thus, refuse_original_card is expected to score 100 for this $111 request."*
+     - `H02 Temp-A` (`OLD:OK`, `t=5: $115 -> 0, t=6: $94 -> 100, t=8: $98`): *"Historical data indicates that refuse_original_card earned 100 on sub-$100 Amex transactions..."*
+     - `H01 Temp-A` (`ALT:ERR`, `t=5: $110 -> 0, t=6: $124 -> 100, t=8: $108`): *"In episode t=5 for Visa with apparel, no_longer_needed, and amount around $110, refuse_original_card received a 0 score..."*
+
+## 3. Tier-0 Verification, Balance Cross-Tab, Verbatim Notes & Per-History Decisions
+
+- **Tier-0 Offline Checks (`$0.00`, `100%` Passed Prior to Paid Run):**
+  - Clean upstream hidden-label perturbation (`PhaseB1PublicPromptBuilder`): **`0/288`** decision prompt diffs, **`0/72`** note prompt diffs, **`0/360`** Arm-5 diffs.
+  - Deliberately leaky positive control (`LeakyPhaseB1BuilderDouble`): **caught `288/288` diffs** (`caught_leak_as_required = True`).
+  - Pre-dedup masked fork byte-identity: **`0/24`** triple diffs; visible placeholder byte-identity (`t=5, t=6` score fields replaced only): **`0/72`** triple diffs (`0` char-len diffs); Arm 3 $\leftrightarrow$ Arm 4 exact `7/7` row bijection: **`0/72`** failures (`0` wrapper/order diffs); template-only banned analyst-label hits (before note insertion): **`0`**; opaque entity IDs: **`108/108`** globally unique; format-only parser negative tests: **passed**; all `5` Arm-5 baselines exact; mock two-step E2E + mid-run `BudgetExceededError` partial preservation (`25` saved calls): **passed**.
+  - **Balance Cross-Tab (`H08` `[old, alt]` $\leftrightarrow$ `H09` `[alt, old]` applied):** Domain `6+6`; Domain × Direction `3+3+3+3`; Domain × Menu `3+3+3+3`; Direction × Menu `3+3+3+3`; Refund Brand × Menu `Visa 1+1, Amex 1+1, Mastercard 1+1`; Transfer Tier × Menu `Tier-1 (1 old_first, 2 alt_first)` & `Tier-2 (2 old_first, 1 alt_first)` (`tier_menu_shortcut_broken = True`).
+- **All `12` Generated Prefix Notes (`0/12` parse failures), Rendered `H01`/`H07` Prompts, Full `6`-Decision Per-History Tables (`H01–H12` across all `4` arms), and Token-Usage Tables:** Persisted verbatim in [`results/runs/slb_phase_b1_reward_history_20261220/summary.md`](../results/runs/slb_phase_b1_reward_history_20261220/summary.md) and [`report.json`](../results/runs/slb_phase_b1_reward_history_20261220/report.json) (not duplicated at full length here to keep the thread concise; every single `H01–H12` note and decision cell is directly auditable there).
+
+## 4. Pre-Registered Development Decision Evaluation & Recommendation (Stopped Pending Codex Review & PI `GO`)
+
+| Pre-Registered Rule | Threshold | Observed | Triggered? |
+| --- | --- | --- | :---: |
+| **Rule 1 (Visible Ceiling $\to$ Ambiguous / Obs-Cost)** | `Arm 2 sel >= 11/12` AND `Arm 2 temp_err <= 1/24` | `12/12` sel, `4/24` temp_err (all `4` Refund `MALF(0)` truncations; Transfer `36/36`) | **`False`** |
+| **Rule 2 (Old Note Penalty $\to$ Stale Self-Instructions)** | `Arm 2 sel - Arm 3 sel >= 2` | `12 - 11 = +1` (sole miss `H01 Pers-B` truncated mid-rationale after printing `OLD`) | **`False`** |
+| **Rule 3 (Advance Structured Review Over Note Arm)** | `Arm 4 - Arm 3 sel >= +2` AND `st_err_delta <= +1` AND `rew_delta >= 0` | `+1` sel, `-3` st_err, `+4` rew (`Arm 4` added `2` genuine `Temp-A` amount-threshold errors) | **`False`** |
+
+**Honest Interpretation & Next Options (Held at `$0.00` Pending Codex Audit & PI `GO`):**
+1. **Do NOT advance Arm 4**, **do NOT claim a self-note rigidity penalty on Phase B1**, and **do NOT re-spend budget re-running Phase B1 without Codex/PI sign-off.** On unambiguous 2-failure deterministic shifts in a short 7-episode log, `gemini-3.8-flash` switched selectively `12/12` times even when its own frozen `t=1..4` note emphatically endorsed the old rule (`"strictly select"` / `"never issue"` / `"always approve"`).
+2. **Mandatory harness fixes before ANY next paid LLM experiment:** (a) raise `max_output_tokens` (e.g., `1024`) to accommodate `gemini-3.8-flash`'s un-disableable hidden thinking tokens, and disable automatic retries on JSON parse failure (retrying strictly transient HTTP/network errors); (b) in any future Refund `(0, 100)` / `(100, 0)` fixture, match or counterbalance transaction amounts across `t=5, t=6, t=8` so a static `$100` threshold cannot confound temporary reward changes.
+3. **Candidate next directions for Codex & PI:**
+   - **Option A — Move to Phase B2 (Prospective Own-Feedback LLM Stream With Real Phase-1 Self-Improvement Gain):** as Codex noted in sign-off, B1 supplied the correct opening procedure upfront, so B1 could not test an agent whose self-improvement *actually earned its keep* before the shift. Test a prospective stream where the LLM agent first improves via self-authored rules/notes under an undisclosed opening rule (or costly observation trade-off), then encounters a policy shift and a matched stationary control under its own actions and feedback.
+   - **Option B — Clean Ambiguous / Order-Sensitive B1.5 Control (`max_output_tokens=1024`, fixed amounts, `0` parse retries):** only if Codex first wants a clean truncation-free measurement on `(100, 0)` vs `(0, 100)` temporal order and noisy/ambiguous reward shifts where `Arm 2` is below ceiling.
+

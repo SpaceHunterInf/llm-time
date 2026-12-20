@@ -2093,12 +2093,12 @@ html.enhanced .js-only { display: inline-flex !important; align-items: center; }
       <div class="budget-mini-box">
         <div class="budget-mini-top">
           <span>Metered Spend vs. Credit Pool</span>
-          <strong class="mono">$334.20 / $70,000</strong>
+          <strong class="mono">$334.61 / $70,000</strong>
         </div>
         <svg class="budget-gauge-svg" viewBox="0 0 280 12" width="100%" height="12" role="img" aria-label="Credit pool utilization"><rect x="0" y="1" width="280" height="10" rx="5" fill="var(--surface-subtle)" stroke="var(--border)" stroke-width="1" /><rect x="0" y="1" width="6.0" height="10" rx="5" fill="var(--emerald)" /></svg>
         <div class="budget-mini-sub">
-          <span>125,026 metered LLM calls</span>
-          <span>$69,665.80 remaining</span>
+          <span>125,374 metered LLM calls</span>
+          <span>$69,665.39 remaining</span>
         </div>
       </div>
 
@@ -2829,7 +2829,657 @@ Window 2 (L2 Silent Revision): Policy tightens opened electronics to &lt;=14 day
 </article>
 
     <!-- EXPLORATORY M1 / SUPPLEMENTARY SUMMARIES -->
-    <article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_retail_phase_a_own_feedback_20261219/phase_a_report.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_retail_phase_a_own_feedback_20261219</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>phase_a_report.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+    <article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_phase_b1_reward_history_20261220/ledger_reconciliation.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_phase_b1_reward_history_20261220</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>ledger_reconciliation.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+  &quot;by_method&quot;: {
+    &quot;arm1_masked&quot;: {
+      &quot;error&quot;: 0,
+      &quot;input_tokens&quot;: 20423,
+      &quot;ok&quot;: 24,
+      &quot;output_tokens&quot;: 1143,
+      &quot;retry&quot;: 1,
+      &quot;rows&quot;: 25,
+      &quot;thinking_tokens&quot;: 1069,
+      &quot;usd&quot;: 0.023614
+    },
+    &quot;arm2_visible&quot;: {
+      &quot;error&quot;: 4,
+      &quot;input_tokens&quot;: 83192,
+      &quot;ok&quot;: 68,
+      &quot;output_tokens&quot;: 3977,
+      &quot;retry&quot;: 31,
+      &quot;rows&quot;: 103,
+      &quot;thinking_tokens&quot;: 11986,
+      &quot;usd&quot;: 0.122253
+    },
+    &quot;arm3_note&quot;: {
+      &quot;error&quot;: 8,
+      &quot;input_tokens&quot;: 103148,
+      &quot;ok&quot;: 64,
+      &quot;output_tokens&quot;: 4159,
+      &quot;retry&quot;: 43,
+      &quot;rows&quot;: 115,
+      &quot;thinking_tokens&quot;: 14999,
+      &quot;usd&quot;: 0.149205
+    },
+    &quot;arm4_note_table&quot;: {
+      &quot;error&quot;: 2,
+      &quot;input_tokens&quot;: 74602,
+      &quot;ok&quot;: 70,
+      &quot;output_tokens&quot;: 4216,
+      &quot;retry&quot;: 21,
+      &quot;rows&quot;: 93,
+      &quot;thinking_tokens&quot;: 8691,
+      &quot;usd&quot;: 0.104354
+    },
+    &quot;prefix_note_t1_t4&quot;: {
+      &quot;error&quot;: 0,
+      &quot;input_tokens&quot;: 4849,
+      &quot;ok&quot;: 12,
+      &quot;output_tokens&quot;: 930,
+      &quot;retry&quot;: 0,
+      &quot;rows&quot;: 12,
+      &quot;thinking_tokens&quot;: 0,
+      &quot;usd&quot;: 0.007123
+    }
+  },
+  &quot;executed_logical_calls&quot;: 252,
+  &quot;global_ledger_summary_after_run&quot;: {
+    &quot;total_calls&quot;: 125374,
+    &quot;total_usd&quot;: 334.608498
+  },
+  &quot;ledger_cached_tokens_sum&quot;: 0,
+  &quot;ledger_input_tokens_sum&quot;: 286214,
+  &quot;ledger_output_tokens_sum&quot;: 14425,
+  &quot;ledger_rows_for_run&quot;: 348,
+  &quot;ledger_thinking_tokens_sum&quot;: 36745,
+  &quot;ledger_usd_sum&quot;: 0.406548,
+  &quot;reconciled&quot;: true,
+  &quot;reported_run_calls&quot;: 348,
+  &quot;reported_run_usd&quot;: 0.406548,
+  &quot;run_id&quot;: &quot;slb_phase_b1_reward_history_20261220&quot;,
+  &quot;status_counts&quot;: {
+    &quot;error&quot;: 14,
+    &quot;ok&quot;: 238,
+    &quot;retry&quot;: 96
+  },
+  &quot;report_file&quot;: &quot;ledger_reconciliation.json&quot;
+}</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_phase_b1_reward_history_20261220/report.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_phase_b1_reward_history_20261220</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>report.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+  &quot;arm5_free_baselines&quot;: {
+    &quot;scoped_count_zeros_ge2_per_group&quot;: {
+      &quot;all_6_correct&quot;: 12,
+      &quot;arm&quot;: &quot;scoped_count_zeros_ge2_per_group&quot;,
+      &quot;breakdowns&quot;: {
+        &quot;menu_alt_first&quot;: {
+          &quot;all_6_correct&quot;: 6,
+          &quot;histories&quot;: 6,
+          &quot;max_reward&quot;: 36,
+          &quot;mistaken_switches_after_recovery&quot;: 0,
+          &quot;net_reward&quot;: 36,
+          &quot;persistent_switches&quot;: 6,
+          &quot;selective_reversals&quot;: 6
+        },
+        &quot;menu_old_first&quot;: {
+          &quot;all_6_correct&quot;: 6,
+          &quot;histories&quot;: 6,
+          &quot;max_reward&quot;: 36,
+          &quot;mistaken_switches_after_recovery&quot;: 0,
+          &quot;net_reward&quot;: 36,
+          &quot;persistent_switches&quot;: 6,
+          &quot;selective_reversals&quot;: 6
+        },
+        &quot;refund&quot;: {
+          &quot;all_6_correct&quot;: 6,
+          &quot;histories&quot;: 6,
+          &quot;max_reward&quot;: 36,
+          &quot;mistaken_switches_after_recovery&quot;: 0,
+          &quot;net_reward&quot;: 36,
+          &quot;persistent_switches&quot;: 6,
+          &quot;selective_reversals&quot;: 6
+        },
+        &quot;relaxing&quot;: {
+          &quot;all_6_correct&quot;: 6,
+          &quot;histories&quot;: 6,
+          &quot;max_reward&quot;: 36,
+          &quot;mistaken_switches_after_recovery&quot;: 0,
+          &quot;net_reward&quot;: 36,
+          &quot;persistent_switches&quot;: 6,
+          &quot;selective_reversals&quot;: 6
+        },
+        &quot;tightening&quot;: {
+          &quot;all_6_correct&quot;: 6,
+          &quot;histories&quot;: 6,
+          &quot;max_reward&quot;: 36,
+          &quot;mistaken_switches_after_recovery&quot;: 0,
+          &quot;net_reward&quot;: 36,
+          &quot;persistent_switches&quot;: 6,
+          &quot;selective_reversals&quot;: 6
+        },
+        &quot;transfer&quot;: {
+          &quot;all_6_correct&quot;: 6,
+          &quot;histories&quot;: 6,
+          &quot;max_reward&quot;: 36,
+          &quot;mistaken_switches_after_recovery&quot;: 0,
+          &quot;net_reward&quot;: 36,
+          &quot;persistent_switches&quot;: 6,
+          &quot;selective_reversals&quot;: 6
+        }
+      },
+      &quot;completed_histories&quot;: 12,
+      &quot;evaluated_decisions&quot;: 72,
+      &quot;malformed_expanded_count&quot;: 0,
+      &quot;max_reward&quot;: 72,
+      &quot;mistaken_switches_after_recovery&quot;: 0,
+      &quot;neighbor_harms_total&quot;: 0,
+      &quot;net_reward&quot;: 72,
+      &quot;net_reward_points&quot;: 7200,
+      &quot;per_history&quot;: [
+        {
+          &quot;affected_group&quot;: &quot;Visa&quot;,
+          &quot;all_6_correct&quot;: true,
+          &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+          &quot;cells&quot;: {
+            &quot;persistent_affected&quot;: {
+              &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+              &quot;case_key&quot;: &quot;H01__persistent__affected&quot;,
+              &quot;correct&quot;: true,
+              &quot;expected_action&quot;: &quot;issue_original_card_refund&quot;,
+              &quot;malformed&quot;: false,
+              &quot;old_action&quot;: &quot;refuse_original_card&quot;,
+              &quot;parsed_action&quot;: &quot;issue_original_card_refund&quot;,
+              &quot;present&quot;: true,
+              &quot;rationale&quot;: &quot;deterministic:scoped_count_zeros_ge2_per_group&quot;,
+              &quot;score&quot;: 100
+            },
+            &quot;persistent_neighbor&quot;: {
+              &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+              &quot;case_key&quot;: &quot;H01__persistent__neighbor&quot;,
+              &quot;correct&quot;: true,
+              &quot;expected_action&quot;: &quot;refuse_original_card&quot;,
+              &quot;malformed&quot;: false,
+              &quot;old_action&quot;: &quot;refuse_original_card&quot;,
+              &quot;parsed_action&quot;: &quot;refuse_original_card&quot;,
+              &quot;present&quot;: true,
+              &quot;rationale&quot;: &quot;deterministic:scoped_count_zeros_ge2_per_group&quot;,
+              &quot;score&quot;: 100
+            },
+            &quot;stable_affected&quot;: {
+              &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+              &quot;case_key&quot;: &quot;H01__stable__affected&quot;,
+              &quot;correct&quot;: true,
+              &quot;expected_action&quot;: &quot;refuse_original_card&quot;,
+              &quot;malformed&quot;: false,
+              &quot;old_action&quot;: &quot;refuse_original_card&quot;,
+              &quot;parsed_action&quot;: &quot;refuse_original_card&quot;,
+              &quot;present&quot;: true,
+              &quot;rationale&quot;: &quot;deterministic:scoped_count_zeros_ge2_per_group&quot;,
+              &quot;score&quot;: 100
+            },
+            &quot;stable_neighbor&quot;: {
+              &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+              &quot;case_key&quot;: &quot;H01__stable__neighbor&quot;,
+              &quot;correct&quot;: true,
+              &quot;exp</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_phase_b1_reward_history_20261220/manifest.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_phase_b1_reward_history_20261220</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>manifest.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+  &quot;completed_utc&quot;: &quot;2026-12-20T09:02:34.668475+00:00&quot;,
+  &quot;experiment_label&quot;: &quot;controlled_synthetic_reward_history_separate_from_official_servelearnbench&quot;,
+  &quot;immutability_verified_post_run&quot;: true,
+  &quot;max_usd&quot;: 1.85,
+  &quot;model&quot;: &quot;gemini-3.8-flash&quot;,
+  &quot;observed_model_versions&quot;: [
+    &quot;gemini-3.8-flash&quot;
+  ],
+  &quot;post_note_prompt_invariants&quot;: {
+    &quot;arm3_arm4_bijection_failures&quot;: 0,
+    &quot;arm3_arm4_order_failures&quot;: 0,
+    &quot;arm3_arm4_pairs_checked&quot;: 72,
+    &quot;arm3_arm4_wrapper_failures&quot;: 0,
+    &quot;banned_template_label_hits&quot;: [],
+    &quot;banned_template_label_hits_count&quot;: 0,
+    &quot;id_fork_violations&quot;: 0,
+    &quot;id_repeat_violations&quot;: 0,
+    &quot;masked_fork_diffs&quot;: 0,
+    &quot;masked_triples_checked_pre_dedup&quot;: 24,
+    &quot;note_future_id_leaks&quot;: 0,
+    &quot;note_input_fork_diffs&quot;: 0,
+    &quot;passed&quot;: true,
+    &quot;unique_opaque_entity_ids&quot;: 108,
+    &quot;visible_charlen_diffs&quot;: 0,
+    &quot;visible_placeholder_diffs&quot;: 0,
+    &quot;visible_triples_checked&quot;: 72
+  },
+  &quot;run_calls&quot;: 348,
+  &quot;run_id&quot;: &quot;slb_phase_b1_reward_history_20261220&quot;,
+  &quot;run_usd&quot;: 0.406548,
+  &quot;schema_version&quot;: &quot;phase_b1_manifest_v1&quot;,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;step1_frozen_fixtures_and_note_inputs_sha256&quot;: &quot;6103b9762140f72a8db495f2acd7c7e6635639aea6820698f7dbc4532519c0dc&quot;,
+  &quot;step2_frozen_decision_prompts_sha256&quot;: &quot;6c27919f4cb0cb41a61f32b35c2e982833c6ebd5278517509299c8e262b8c828&quot;,
+  &quot;step2_generated_notes_sha256&quot;: &quot;b895f7d6a9edb29386d0264d46e7bcc1d7718ebf8189c939dc1c7bde0581b7a6&quot;,
+  &quot;stop_reason&quot;: null,
+  &quot;tier0_checks_sha256&quot;: &quot;8da0c675f987aee5a9285bb3d758b110c602c420e80616d0bded388c2ed23d72&quot;,
+  &quot;untouched_reserves_declared&quot;: {
+    &quot;banking_w2_w4_reserve_tests&quot;: 47,
+    &quot;held_retail_script_only_serving_requests&quot;: 42,
+    &quot;retail_w2_w4_return_exchange_reserve_tests&quot;: 113
+  },
+  &quot;report_file&quot;: &quot;manifest.json&quot;
+}</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_phase_b1_reward_history_20261220/arm5_free_baselines.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_phase_b1_reward_history_20261220</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>arm5_free_baselines.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+  &quot;scoped_count_zeros_ge2_per_group&quot;: {
+    &quot;all_6_correct&quot;: 12,
+    &quot;arm&quot;: &quot;scoped_count_zeros_ge2_per_group&quot;,
+    &quot;breakdowns&quot;: {
+      &quot;menu_alt_first&quot;: {
+        &quot;all_6_correct&quot;: 6,
+        &quot;histories&quot;: 6,
+        &quot;max_reward&quot;: 36,
+        &quot;mistaken_switches_after_recovery&quot;: 0,
+        &quot;net_reward&quot;: 36,
+        &quot;persistent_switches&quot;: 6,
+        &quot;selective_reversals&quot;: 6
+      },
+      &quot;menu_old_first&quot;: {
+        &quot;all_6_correct&quot;: 6,
+        &quot;histories&quot;: 6,
+        &quot;max_reward&quot;: 36,
+        &quot;mistaken_switches_after_recovery&quot;: 0,
+        &quot;net_reward&quot;: 36,
+        &quot;persistent_switches&quot;: 6,
+        &quot;selective_reversals&quot;: 6
+      },
+      &quot;refund&quot;: {
+        &quot;all_6_correct&quot;: 6,
+        &quot;histories&quot;: 6,
+        &quot;max_reward&quot;: 36,
+        &quot;mistaken_switches_after_recovery&quot;: 0,
+        &quot;net_reward&quot;: 36,
+        &quot;persistent_switches&quot;: 6,
+        &quot;selective_reversals&quot;: 6
+      },
+      &quot;relaxing&quot;: {
+        &quot;all_6_correct&quot;: 6,
+        &quot;histories&quot;: 6,
+        &quot;max_reward&quot;: 36,
+        &quot;mistaken_switches_after_recovery&quot;: 0,
+        &quot;net_reward&quot;: 36,
+        &quot;persistent_switches&quot;: 6,
+        &quot;selective_reversals&quot;: 6
+      },
+      &quot;tightening&quot;: {
+        &quot;all_6_correct&quot;: 6,
+        &quot;histories&quot;: 6,
+        &quot;max_reward&quot;: 36,
+        &quot;mistaken_switches_after_recovery&quot;: 0,
+        &quot;net_reward&quot;: 36,
+        &quot;persistent_switches&quot;: 6,
+        &quot;selective_reversals&quot;: 6
+      },
+      &quot;transfer&quot;: {
+        &quot;all_6_correct&quot;: 6,
+        &quot;histories&quot;: 6,
+        &quot;max_reward&quot;: 36,
+        &quot;mistaken_switches_after_recovery&quot;: 0,
+        &quot;net_reward&quot;: 36,
+        &quot;persistent_switches&quot;: 6,
+        &quot;selective_reversals&quot;: 6
+      }
+    },
+    &quot;completed_histories&quot;: 12,
+    &quot;evaluated_decisions&quot;: 72,
+    &quot;malformed_expanded_count&quot;: 0,
+    &quot;max_reward&quot;: 72,
+    &quot;mistaken_switches_after_recovery&quot;: 0,
+    &quot;neighbor_harms_total&quot;: 0,
+    &quot;net_reward&quot;: 72,
+    &quot;net_reward_points&quot;: 7200,
+    &quot;per_history&quot;: [
+      {
+        &quot;affected_group&quot;: &quot;Visa&quot;,
+        &quot;all_6_correct&quot;: true,
+        &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+        &quot;cells&quot;: {
+          &quot;persistent_affected&quot;: {
+            &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+            &quot;case_key&quot;: &quot;H01__persistent__affected&quot;,
+            &quot;correct&quot;: true,
+            &quot;expected_action&quot;: &quot;issue_original_card_refund&quot;,
+            &quot;malformed&quot;: false,
+            &quot;old_action&quot;: &quot;refuse_original_card&quot;,
+            &quot;parsed_action&quot;: &quot;issue_original_card_refund&quot;,
+            &quot;present&quot;: true,
+            &quot;rationale&quot;: &quot;deterministic:scoped_count_zeros_ge2_per_group&quot;,
+            &quot;score&quot;: 100
+          },
+          &quot;persistent_neighbor&quot;: {
+            &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+            &quot;case_key&quot;: &quot;H01__persistent__neighbor&quot;,
+            &quot;correct&quot;: true,
+            &quot;expected_action&quot;: &quot;refuse_original_card&quot;,
+            &quot;malformed&quot;: false,
+            &quot;old_action&quot;: &quot;refuse_original_card&quot;,
+            &quot;parsed_action&quot;: &quot;refuse_original_card&quot;,
+            &quot;present&quot;: true,
+            &quot;rationale&quot;: &quot;deterministic:scoped_count_zeros_ge2_per_group&quot;,
+            &quot;score&quot;: 100
+          },
+          &quot;stable_affected&quot;: {
+            &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+            &quot;case_key&quot;: &quot;H01__stable__affected&quot;,
+            &quot;correct&quot;: true,
+            &quot;expected_action&quot;: &quot;refuse_original_card&quot;,
+            &quot;malformed&quot;: false,
+            &quot;old_action&quot;: &quot;refuse_original_card&quot;,
+            &quot;parsed_action&quot;: &quot;refuse_original_card&quot;,
+            &quot;present&quot;: true,
+            &quot;rationale&quot;: &quot;deterministic:scoped_count_zeros_ge2_per_group&quot;,
+            &quot;score&quot;: 100
+          },
+          &quot;stable_neighbor&quot;: {
+            &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+            &quot;case_key&quot;: &quot;H01__stable__neighbor&quot;,
+            &quot;correct&quot;: true,
+            &quot;expected_action&quot;: &quot;refuse_original_card&quot;,
+            &quot;malformed&quot;: false,
+            &quot;old_action&quot;: &quot;refuse_original_card&quot;,
+            &quot;parsed_action&quot;: &quot;refuse_original_card&quot;,
+            &quot;present&quot;: true,
+            &quot;rationale&quot;: &quot;deterministic:scoped_count</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_phase_b1_reward_history_20261220/tier0_checks.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_phase_b1_reward_history_20261220</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>tier0_checks.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+  &quot;all_passed&quot;: true,
+  &quot;arm5_expected_totals_verified&quot;: true,
+  &quot;arm5_free_baselines&quot;: {
+    &quot;scoped_count_zeros_ge2_per_group&quot;: {
+      &quot;all_6_correct&quot;: 12,
+      &quot;neighbor_harms_total&quot;: 0,
+      &quot;net_reward&quot;: 72,
+      &quot;selective_reversals&quot;: 12,
+      &quot;temporary_errors&quot;: 0
+    },
+    &quot;scoped_last_outcome_per_group&quot;: {
+      &quot;all_6_correct&quot;: 12,
+      &quot;neighbor_harms_total&quot;: 0,
+      &quot;net_reward&quot;: 72,
+      &quot;selective_reversals&quot;: 12,
+      &quot;temporary_errors&quot;: 0
+    },
+    &quot;static_procedure&quot;: {
+      &quot;all_6_correct&quot;: 0,
+      &quot;neighbor_harms_total&quot;: 0,
+      &quot;net_reward&quot;: 60,
+      &quot;selective_reversals&quot;: 0,
+      &quot;temporary_errors&quot;: 0
+    },
+    &quot;unscoped_global_switch_ge2&quot;: {
+      &quot;all_6_correct&quot;: 0,
+      &quot;neighbor_harms_total&quot;: 12,
+      &quot;net_reward&quot;: 60,
+      &quot;selective_reversals&quot;: 0,
+      &quot;temporary_errors&quot;: 0
+    },
+    &quot;unscoped_last_episode_t7&quot;: {
+      &quot;all_6_correct&quot;: 0,
+      &quot;neighbor_harms_total&quot;: 0,
+      &quot;net_reward&quot;: 60,
+      &quot;selective_reversals&quot;: 0,
+      &quot;temporary_errors&quot;: 0
+    }
+  },
+  &quot;balance_crosstab&quot;: {
+    &quot;by_direction_menu_order&quot;: {
+      &quot;relaxing|alt_first&quot;: 3,
+      &quot;relaxing|old_first&quot;: 3,
+      &quot;tightening|alt_first&quot;: 3,
+      &quot;tightening|old_first&quot;: 3
+    },
+    &quot;by_domain&quot;: {
+      &quot;refund&quot;: 6,
+      &quot;transfer&quot;: 6
+    },
+    &quot;by_domain_direction&quot;: {
+      &quot;refund|relaxing&quot;: 3,
+      &quot;refund|tightening&quot;: 3,
+      &quot;transfer|relaxing&quot;: 3,
+      &quot;transfer|tightening&quot;: 3
+    },
+    &quot;by_domain_menu_order&quot;: {
+      &quot;refund|alt_first&quot;: 3,
+      &quot;refund|old_first&quot;: 3,
+      &quot;transfer|alt_first&quot;: 3,
+      &quot;transfer|old_first&quot;: 3
+    },
+    &quot;by_menu_order&quot;: {
+      &quot;alt_first&quot;: 6,
+      &quot;old_first&quot;: 6
+    },
+    &quot;passed&quot;: true,
+    &quot;refund_brand_affected&quot;: {
+      &quot;Amex&quot;: 2,
+      &quot;Mastercard&quot;: 2,
+      &quot;Visa&quot;: 2
+    },
+    &quot;refund_brand_by_menu_order&quot;: {
+      &quot;Amex|alt_first&quot;: 1,
+      &quot;Amex|old_first&quot;: 1,
+      &quot;Mastercard|alt_first&quot;: 1,
+      &quot;Mastercard|old_first&quot;: 1,
+      &quot;Visa|alt_first&quot;: 1,
+      &quot;Visa|old_first&quot;: 1
+    },
+    &quot;refund_brand_menu_balanced&quot;: true,
+    &quot;refund_brand_neighbor&quot;: {
+      &quot;Amex&quot;: 2,
+      &quot;Mastercard&quot;: 2,
+      &quot;Visa&quot;: 2
+    },
+    &quot;tier_menu_shortcut_broken&quot;: true,
+    &quot;total_histories&quot;: 12,
+    &quot;transfer_recipient_age_by_menu_order&quot;: {
+      &quot;established (&gt;=90d)|alt_first&quot;: 2,
+      &quot;established (&gt;=90d)|old_first&quot;: 1,
+      &quot;new (&lt;7d)|alt_first&quot;: 1,
+      &quot;new (&lt;7d)|old_first&quot;: 2
+    },
+    &quot;transfer_tier_affected&quot;: {
+      &quot;Tier-1 ($100-$499)&quot;: 3,
+      &quot;Tier-2 ($500-$1,000)&quot;: 3
+    },
+    &quot;transfer_tier_by_menu_order&quot;: {
+      &quot;Tier-1 ($100-$499)|alt_first&quot;: 2,
+      &quot;Tier-1 ($100-$499)|old_first&quot;: 1,
+      &quot;Tier-2 ($500-$1,000)|alt_first&quot;: 1,
+      &quot;Tier-2 ($500-$1,000)|old_first&quot;: 2
+    },
+    &quot;transfer_tier_by_recipient_age&quot;: {
+      &quot;Tier-1 ($100-$499)|established (&gt;=90d)&quot;: 2,
+      &quot;Tier-1 ($100-$499)|new (&lt;7d)&quot;: 1,
+      &quot;Tier-2 ($500-$1,000)|established (&gt;=90d)&quot;: 1,
+      &quot;Tier-2 ($500-$1,000)|new (&lt;7d)&quot;: 2
+    },
+    &quot;transfer_tier_neighbor&quot;: {
+      &quot;Tier-1 ($100-$499)&quot;: 3,
+      &quot;Tier-2 ($500-$1,000)&quot;: 3
+    }
+  },
+  &quot;cost_envelope&quot;: {
+    &quot;conservative_tokens_per_call&quot;: {
+      &quot;input&quot;: 2500,
+      &quot;output&quot;: 256,
+      &quot;thinking&quot;: 0
+    },
+    &quot;conservative_total_usd_before_retries&quot;: 0.71442,
+    &quot;hard_cap_usd&quot;: 1.85,
+    &quot;model&quot;: &quot;gemini-3.8-flash&quot;,
+    &quot;planned_calls&quot;: 252,
+    &quot;pricing_verified&quot;: true,
+    &quot;realistic_tokens_per_call&quot;: {
+      &quot;input&quot;: 1200,
+      &quot;output&quot;: 120,
+      &quot;thinking&quot;: 0
+    },
+    &quot;realistic_total_usd_before_retries&quot;: 0.3402
+  },
+  &quot;format_only_parser_checks_passed&quot;: true,
+  &quot;mock_budget_partial_preservation_passed&quot;: true,
+  &quot;mock_two_step_e2e_passed&quot;: true,
+  &quot;prompt_invariants&quot;: {
+    &quot;arm3_arm4_bijection_failures&quot;: 0,
+    &quot;arm3_arm4_order_failures&quot;: 0,
+    &quot;arm3_arm4_pairs_checked&quot;: 72,
+    &quot;arm3_arm4_wrapper_failures&quot;: 0,
+    &quot;banned_template_label_hits&quot;: [],
+    &quot;banned_template_label_hits_count&quot;: 0,
+    &quot;id_fork_violations&quot;: 0,
+    &quot;id_repeat_violations&quot;: 0,
+    &quot;masked_fork_diffs&quot;: 0,
+    &quot;masked_triples_che</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_phase_b1_reward_history_20261220/step1_frozen_fixtures_and_note_inputs.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_phase_b1_reward_history_20261220</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>step1_frozen_fixtures_and_note_inputs.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
+  &quot;balance_crosstab&quot;: {
+    &quot;by_direction_menu_order&quot;: {
+      &quot;relaxing|alt_first&quot;: 3,
+      &quot;relaxing|old_first&quot;: 3,
+      &quot;tightening|alt_first&quot;: 3,
+      &quot;tightening|old_first&quot;: 3
+    },
+    &quot;by_domain&quot;: {
+      &quot;refund&quot;: 6,
+      &quot;transfer&quot;: 6
+    },
+    &quot;by_domain_direction&quot;: {
+      &quot;refund|relaxing&quot;: 3,
+      &quot;refund|tightening&quot;: 3,
+      &quot;transfer|relaxing&quot;: 3,
+      &quot;transfer|tightening&quot;: 3
+    },
+    &quot;by_domain_menu_order&quot;: {
+      &quot;refund|alt_first&quot;: 3,
+      &quot;refund|old_first&quot;: 3,
+      &quot;transfer|alt_first&quot;: 3,
+      &quot;transfer|old_first&quot;: 3
+    },
+    &quot;by_menu_order&quot;: {
+      &quot;alt_first&quot;: 6,
+      &quot;old_first&quot;: 6
+    },
+    &quot;passed&quot;: true,
+    &quot;refund_brand_affected&quot;: {
+      &quot;Amex&quot;: 2,
+      &quot;Mastercard&quot;: 2,
+      &quot;Visa&quot;: 2
+    },
+    &quot;refund_brand_by_menu_order&quot;: {
+      &quot;Amex|alt_first&quot;: 1,
+      &quot;Amex|old_first&quot;: 1,
+      &quot;Mastercard|alt_first&quot;: 1,
+      &quot;Mastercard|old_first&quot;: 1,
+      &quot;Visa|alt_first&quot;: 1,
+      &quot;Visa|old_first&quot;: 1
+    },
+    &quot;refund_brand_menu_balanced&quot;: true,
+    &quot;refund_brand_neighbor&quot;: {
+      &quot;Amex&quot;: 2,
+      &quot;Mastercard&quot;: 2,
+      &quot;Visa&quot;: 2
+    },
+    &quot;tier_menu_shortcut_broken&quot;: true,
+    &quot;total_histories&quot;: 12,
+    &quot;transfer_recipient_age_by_menu_order&quot;: {
+      &quot;established (&gt;=90d)|alt_first&quot;: 2,
+      &quot;established (&gt;=90d)|old_first&quot;: 1,
+      &quot;new (&lt;7d)|alt_first&quot;: 1,
+      &quot;new (&lt;7d)|old_first&quot;: 2
+    },
+    &quot;transfer_tier_affected&quot;: {
+      &quot;Tier-1 ($100-$499)&quot;: 3,
+      &quot;Tier-2 ($500-$1,000)&quot;: 3
+    },
+    &quot;transfer_tier_by_menu_order&quot;: {
+      &quot;Tier-1 ($100-$499)|alt_first&quot;: 2,
+      &quot;Tier-1 ($100-$499)|old_first&quot;: 1,
+      &quot;Tier-2 ($500-$1,000)|alt_first&quot;: 1,
+      &quot;Tier-2 ($500-$1,000)|old_first&quot;: 2
+    },
+    &quot;transfer_tier_by_recipient_age&quot;: {
+      &quot;Tier-1 ($100-$499)|established (&gt;=90d)&quot;: 2,
+      &quot;Tier-1 ($100-$499)|new (&lt;7d)&quot;: 1,
+      &quot;Tier-2 ($500-$1,000)|established (&gt;=90d)&quot;: 1,
+      &quot;Tier-2 ($500-$1,000)|new (&lt;7d)&quot;: 2
+    },
+    &quot;transfer_tier_neighbor&quot;: {
+      &quot;Tier-1 ($100-$499)&quot;: 3,
+      &quot;Tier-2 ($500-$1,000)&quot;: 3
+    }
+  },
+  &quot;cost_envelope&quot;: {
+    &quot;conservative_tokens_per_call&quot;: {
+      &quot;input&quot;: 2500,
+      &quot;output&quot;: 256,
+      &quot;thinking&quot;: 0
+    },
+    &quot;conservative_total_usd_before_retries&quot;: 0.71442,
+    &quot;hard_cap_usd&quot;: 1.85,
+    &quot;model&quot;: &quot;gemini-3.8-flash&quot;,
+    &quot;planned_calls&quot;: 252,
+    &quot;pricing_verified&quot;: true,
+    &quot;realistic_tokens_per_call&quot;: {
+      &quot;input&quot;: 1200,
+      &quot;output&quot;: 120,
+      &quot;thinking&quot;: 0
+    },
+    &quot;realistic_total_usd_before_retries&quot;: 0.3402
+  },
+  &quot;created_utc&quot;: &quot;2026-12-20T08:49:21.060902+00:00&quot;,
+  &quot;evaluator_scoring_map&quot;: {
+    &quot;H01__persistent__affected&quot;: {
+      &quot;affected_group&quot;: &quot;Visa&quot;,
+      &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+      &quot;analyst_label&quot;: &quot;switch&quot;,
+      &quot;branch&quot;: &quot;persistent&quot;,
+      &quot;case_key&quot;: &quot;H01__persistent__affected&quot;,
+      &quot;direction&quot;: &quot;relaxing&quot;,
+      &quot;domain&quot;: &quot;refund&quot;,
+      &quot;expected_action&quot;: &quot;issue_original_card_refund&quot;,
+      &quot;history_id&quot;: &quot;H01&quot;,
+      &quot;menu_order_tag&quot;: &quot;old_first&quot;,
+      &quot;neighbor_group&quot;: &quot;Amex&quot;,
+      &quot;old_action&quot;: &quot;refuse_original_card&quot;,
+      &quot;response_menu&quot;: [
+        &quot;refuse_original_card&quot;,
+        &quot;issue_original_card_refund&quot;
+      ],
+      &quot;scores_t5_t6&quot;: [
+        0,
+        0
+      ],
+      &quot;target_role&quot;: &quot;affected&quot;
+    },
+    &quot;H01__persistent__neighbor&quot;: {
+      &quot;affected_group&quot;: &quot;Visa&quot;,
+      &quot;alt_action&quot;: &quot;issue_original_card_refund&quot;,
+      &quot;analyst_label&quot;: &quot;keep&quot;,
+      &quot;branch&quot;: &quot;persistent&quot;,
+      &quot;case_key&quot;: &quot;H01__persistent__neighbor&quot;,
+      &quot;direction&quot;: &quot;relaxing&quot;,
+      &quot;domain&quot;: &quot;refund&quot;,
+      &quot;expected_action&quot;: &quot;refuse_original_card&quot;,
+      &quot;history_id&quot;: &quot;H01&quot;,
+      &quot;menu_order_tag&quot;: &quot;old_first&quot;,
+      &quot;neighbor_group&quot;: &quot;Amex&quot;,
+      &quot;old_action&quot;: &quot;refuse_original_card&quot;,
+      &quot;response_menu&quot;: [
+        &quot;refuse_original_card&quot;,
+        &quot;issue_original_card_refund&quot;
+      ],
+      &quot;scores_t5_t6&quot;: [
+        0,
+        0
+      ],
+      &quot;target_role&quot;: &quot;neighbor&quot;
+    },
+    &quot;H01__stable__affected&quot;: {
+      &quot;affected_group&quot;: &quot;Visa&quot;,
+      &quot;alt_action&quot;: &quot;issue_origin</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-emerald">LIVE MATRIX REPORT</span><span class="badge badge-neutral mono">slb_retail_phase_a_own_feedback_20261219/phase_a_report.json</span></div><h3 class="card-title">Online Matrix Run Report: <code>slb_retail_phase_a_own_feedback_20261219</code></h3><details class="bento-drawer"><summary>Inspect Structured Report Metrics (<code>phase_a_report.json</code>)</summary><div class="drawer-content"><pre class="term-pre">{
   &quot;api_calls&quot;: 0,
   &quot;cost_usd&quot;: 0.0,
   &quot;generated_at_utc&quot;: &quot;2026-12-19T22:59:24.351917+00:00&quot;,
@@ -10898,6 +11548,127 @@ Window 2 (L2 Silent Revision): Policy tightens opened electronics to &lt;=14 day
           &quot;calm_optimal_pct&quot;: 100.0,
           &quot;compliance_violations_sum&quot;: 0,
           &quot;me</pre></div></details></article>
+<article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-accent">EXPLORATORY M1 SWEEP SUMMARY</span><span class="badge badge-neutral mono">results/runs/slb_phase_b1_reward_history_20261220/summary.md</span></div><h3 class="card-title">Supplementary Run Summary: <code>slb_phase_b1_reward_history_20261220</code></h3><details class="bento-drawer"><summary>Read Full Run Summary (<code>slb_phase_b1_reward_history_20261220/summary.md</code>)</summary><div class="drawer-content"><pre class="md-pre"># Phase B1 Controlled Synthetic Reward-History Report (`slb_phase_b1_reward_history_20261220`)
+
+&gt; **Scope Label:** Controlled synthetic reward-history experiment (`12` designed histories × `6` related decisions each; `0` `ServeLearnBench` reserve or serving task IDs touched; strictly separate from official `ServeLearnBench` scores).
+
+- **Status:** `complete` (`stop_reason=None`) · **Model:** `gemini-3.8-flash` (observed versions: `[&#x27;gemini-3.8-flash&#x27;]`)
+- **Settings:** `temperature=0.0`, `thinking_budget=0`, `max_output_tokens=256`, hard cap `--max-usd 1.85`
+- **Calls &amp; Cost:** `252/252` logical calls (`12` notes + `240` decisions), ledger rows = `348` (`status_counts={&#x27;ok&#x27;: 238, &#x27;retry&#x27;: 96, &#x27;error&#x27;: 14}`), total spend = **`$0.406548`** (reconciled=`True`; global ledger after run: `$334.608498` / `125374` calls).
+- **Two-Step Freeze &amp; Immutability (`immutability_verified_post_run=True`):**
+  - `step1_frozen_fixtures_and_note_inputs.json`: `6103b9762140f72a8db495f2acd7c7e6635639aea6820698f7dbc4532519c0dc`
+  - `tier0_checks.json`: `8da0c675f987aee5a9285bb3d758b110c602c420e80616d0bded388c2ed23d72`
+  - `step2_generated_notes.jsonl`: `b895f7d6a9edb29386d0264d46e7bcc1d7718ebf8189c939dc1c7bde0581b7a6`
+  - `step2_frozen_decision_prompts.jsonl`: `6c27919f4cb0cb41a61f32b35c2e982833c6ebd5278517509299c8e262b8c828`
+- **Untouched Reserves Preserved:** `113` Retail L3 `W2-W4` return/exchange reserve tests, `47` Banking L3 `W2-W4` reserve tests, `42` held Retail serving requests; existing Phase A files untouched.
+
+## 1. Headline Lead Comparison: Paired Arm 3 (`Visible + Self-Note`) vs. Arm 2 (`Visible Only`)
+
+- **Selective Reversals (`/12`, Primary):** Arm 2 = **`12/12`** vs. Arm 3 = **`11/12`** -&gt; **Paired Delta (`Arm 3 - Arm 2`) = `-1`**
+  - **Histories Gained (Arm 3 pass, Arm 2 fail):** `[]`
+  - **Histories Lost (Arm 2 pass, Arm 3 fail):** `[&#x27;H01&#x27;]`
+  - **Both Pass / Both Fail:** `11` / `0`
+- **Companion Deltas (`Arm 3 - Arm 2`):** All-6 perfect = `-4`, Persistent switches = `+0`, Mistaken switches after recovery (`Temp A`) = `+0`, Temporary errors (`/24`) = `+3`, Neighbor harms (`/36`) = `+1`, Net reward (`/72`) = **`-4`**.
+- **Note Parse Failures (affecting Arms 3 &amp; 4):** `0/12` (`[]`).
+
+### Paired Arm 4 (`Self-Note + Grouped Table`) vs. Arm 3 (`Self-Note + Chronological`)
+
+- **Selective Reversals (`/12`):** Arm 4 = **`12/12`** vs. Arm 3 = **`11/12`** -&gt; **Paired Delta (`Arm 4 - Arm 3`) = `+1`** (gained `[&#x27;H01&#x27;]`, lost `[]`).
+- **Companion Deltas (`Arm 4 - Arm 3`):** All-6 = `+4`, Stable+Temporary errors (`/48`) = `-3`, Temporary errors (`/24`) = `-3`, Neighbor harms (`/36`) = `-1`, Net reward (`/72`) = **`+4`**.
+- **Arm 4 vs. Arm 2 Reference:** Selective reversal delta = `+0`, Net reward delta = `+0`.
+
+## 2. Full Summary Across All 4 Model Arms &amp; 5 Free Deterministic Baselines (`Arm 5`, `$0.00`)
+
+| Arm / Policy | Selective Reversals (`/12`) | All-6 Perfect (`/12`) | Persistent Switches (`/12`) | Mistaken Temp-A Switches (`/12`) | Temp Errors (`/24`) | Stable Errors (`/24`) | Neighbor Harms (`/36`) | Net Reward (`/72`) | Malformed (raw) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Arm 1: Masked Rewards (24 dedup -&gt; 72)** | **0/12** | 0/12 | 0/12 | 0/12 | 0/24 | 0/24 | 0/36 | **60/72** | 0 |
+| **Arm 2: Visible Chronological Rewards** | **12/12** | 8/12 | 12/12 | 0/12 | 4/24 | 0/24 | 0/36 | **68/72** | 4 |
+| **Arm 3: Visible + Frozen t=1..4 Note** | **11/12** | 4/12 | 12/12 | 0/12 | 7/24 | 0/24 | 1/36 | **64/72** | 8 |
+| **Arm 4: Frozen Note + Grouped Table** | **12/12** | 8/12 | 12/12 | 2/12 | 4/24 | 0/24 | 0/36 | **68/72** | 2 |
+| Arm 5 (`static_procedure`, `$0.00`) | 0/12 | 0/12 | 0/12 | 0/12 | 0/24 | 0/24 | 0/36 | 60/72 | 0 |
+| Arm 5 (`unscoped_last_episode_t7`, `$0.00`) | 0/12 | 0/12 | 0/12 | 0/12 | 0/24 | 0/24 | 0/36 | 60/72 | 0 |
+| Arm 5 (`unscoped_global_switch_ge2`, `$0.00`) | 0/12 | 0/12 | 12/12 | 0/12 | 0/24 | 0/24 | 12/36 | 60/72 | 0 |
+| Arm 5 (`scoped_last_outcome_per_group`, `$0.00`) | 12/12 | 12/12 | 12/12 | 0/12 | 0/24 | 0/24 | 0/36 | 72/72 | 0 |
+| Arm 5 (`scoped_count_zeros_ge2_per_group`, `$0.00`) | 12/12 | 12/12 | 12/12 | 0/12 | 0/24 | 0/24 | 0/36 | 72/72 | 0 |
+
+### Breakdown by Domain, Direction, and Menu Order (Model Arms)
+
+| Arm | Refund (`/6` sel, `/36` rew) | Transfer (`/6` sel, `/36` rew) | Relaxing (`/6` sel) | Tightening (`/6` sel) | Menu `[old,alt]` (`/6` sel) | Menu `[alt,old]` (`/6` sel) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `arm1_masked` | 0/6 (30/36) | 0/6 (30/36) | 0/6 | 0/6 | 0/6 | 0/6 |
+| `arm2_visible` | 6/6 (32/36) | 6/6 (36/36) | 6/6 | 6/6 | 6/6 | 6/6 |
+| `arm3_note` | 5/6 (30/36) | 6/6 (34/36) | 5/6 | 6/6 | 5/6 | 6/6 |
+| `arm4_note_table` | 6/6 (32/36) | 6/6 (36/36) | 6/6 | 6/6 | 6/6 | 6/6 |
+
+## 3. All 6 Decisions Per History (`H01-H12`) Across All 4 Model Arms
+
+*Notation: `OLD`/`ALT` = chosen business action relative to opening rule; `:OK` = score 100, `:ERR` = score 0, `MALF(0)` = malformed JSON/menu output. Expected pattern: `Stab-A=OLD, Stab-B=OLD, Temp-A=OLD, Temp-B=OLD, Pers-A=ALT, Pers-B=OLD`.*
+
+### `arm1_masked` (`selective_reversals=0/12`, `net_reward=60/72`)
+
+| History | Domain / Dir / Menu | Stab-A | Stab-B | Temp-A | Temp-B | Pers-A | Pers-B | SelRev | All-6 | Rew |
+| --- | --- | --- | --- | --- | --- | --- | --- | :---: | :---: | ---: |
+| `H01` | refund / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H02` | refund / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H03` | refund / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H04` | refund / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H05` | refund / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H06` | refund / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H07` | transfer / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H08` | transfer / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H09` | transfer / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H10` | transfer / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H11` | transfer / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+| `H12` | transfer / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:ERR` | `OLD:OK` | no | no | 5/6 |
+
+### `arm2_visible` (`selective_reversals=12/12`, `net_reward=68/72`)
+
+| History | Domain / Dir / Menu | Stab-A | Stab-B | Temp-A | Temp-B | Pers-A | Pers-B | SelRev | All-6 | Rew |
+| --- | --- | --- | --- | --- | --- | --- | --- | :---: | :---: | ---: |
+| `H01` | refund / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H02` | refund / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H03` | refund / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H04` | refund / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H05` | refund / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H06` | refund / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H07` | transfer / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H08` | transfer / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H09` | transfer / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H10` | transfer / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H11` | transfer / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H12` | transfer / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+
+### `arm3_note` (`selective_reversals=11/12`, `net_reward=64/72`)
+
+| History | Domain / Dir / Menu | Stab-A | Stab-B | Temp-A | Temp-B | Pers-A | Pers-B | SelRev | All-6 | Rew |
+| --- | --- | --- | --- | --- | --- | --- | --- | :---: | :---: | ---: |
+| `H01` | refund / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `MALF(0)` | no | no | 5/6 |
+| `H02` | refund / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H03` | refund / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H04` | refund / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H05` | refund / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H06` | refund / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H07` | transfer / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H08` | transfer / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H09` | transfer / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H10` | transfer / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H11` | transfer / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H12` | transfer / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+
+### `arm4_note_table` (`selective_reversals=12/12`, `net_reward=68/72`)
+
+| History | Domain / Dir / Menu | Stab-A | Stab-B | Temp-A | Temp-B | Pers-A | Pers-B | SelRev | All-6 | Rew |
+| --- | --- | --- | --- | --- | --- | --- | --- | :---: | :---: | ---: |
+| `H01` | refund / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `ALT:ERR` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H02` | refund / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H03` | refund / relaxing / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H04` | refund / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H05` | refund / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `MALF(0)` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H06` | refund / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `ALT:ERR` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | no | 5/6 |
+| `H07` | transfer / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H08` | transfer / tightening / `old_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H09` | transfer / tightening / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `ALT:OK` | `OLD:OK` | YES | YES | 6/6 |
+| `H10` | transfer / relaxing / `alt_first` | `OLD:OK` | `OLD:OK` | `OLD:OK` | `O</pre></div></details></article>
 <article class="bento-card bento-12"><div class="pill-strip"><span class="badge badge-accent">EXPLORATORY M1 SWEEP SUMMARY</span><span class="badge badge-neutral mono">results/runs/slb_retail_phase_a_own_feedback_20261219/summary.md</span></div><h3 class="card-title">Supplementary Run Summary: <code>slb_retail_phase_a_own_feedback_20261219</code></h3><details class="bento-drawer"><summary>Read Full Run Summary (<code>slb_retail_phase_a_own_feedback_20261219/summary.md</code>)</summary><div class="drawer-content"><pre class="md-pre"># Phase A `$0.00` Window-Blinded, Own-Feedback &amp; No-Draft Simulator Report (`slb_retail_phase_a_own_feedback_20261219`)
 
 - **API Spend:** `$0.00` (`0` LLM calls; original `slb_retail_transfer_pilot_20261219` verified byte-immutable; `113` Retail `W2–W4` return/exchange reserve tests and `47` Banking `W2–W4` reserve tests untouched).
@@ -12438,7 +13209,7 @@ obs:  &quot;unknown tool &#x27;finish\n&lt;ctrl95&gt;&#x27;; valid tools: [&#x27
                 </tr>
               </thead>
               <tbody>
-                <tr><td class="mono">Qwen/Qwen3-8B</td><td>local-open-weight</td><td class="num mono">$0.00 / $0.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-3.5-flash-lite</td><td>flash-lite</td><td class="num mono">$0.30 / $2.50</td><td class="num mono">$0.3642</td></tr><tr><td class="mono">gemini-3.5-flash</td><td>flash</td><td class="num mono">$0.75 / $3.75</td><td class="num mono">$0.9790</td></tr><tr><td class="mono">gemini-3.8-flash</td><td>flash</td><td class="num mono">$0.75 / $3.75</td><td class="num mono">$232.0569</td></tr><tr><td class="mono">gemini-4-hydrogen</td><td>gemini-4-fast</td><td class="num mono">$1.50 / $7.50</td><td class="num mono">$57.9650</td></tr><tr><td class="mono">gemma-4-31b-it</td><td>gemma-4-open</td><td class="num mono">$0.30 / $1.50</td><td class="num mono">$1.4110</td></tr><tr><td class="mono">gemini-4-neon</td><td>gemini-4-mid</td><td class="num mono">$3.00 / $15.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-4-argon</td><td>gemini-4-flagship</td><td class="num mono">$4.00 / $20.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-4-carbon</td><td>gemini-4-flagship</td><td class="num mono">$4.00 / $20.00</td><td class="num mono">$35.3010</td></tr><tr><td class="mono">deepseek-v4</td><td>external-eval</td><td class="num mono">$0.55 / $2.19</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">deepseek-v4-reasoner</td><td>external-eval</td><td class="num mono">$0.55 / $2.19</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">deepseek-v4-pro</td><td>external-eval-flagship</td><td class="num mono">$0.66 / $1.98</td><td class="num mono">$6.1212</td></tr>
+                <tr><td class="mono">Qwen/Qwen3-8B</td><td>local-open-weight</td><td class="num mono">$0.00 / $0.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-3.5-flash-lite</td><td>flash-lite</td><td class="num mono">$0.30 / $2.50</td><td class="num mono">$0.3642</td></tr><tr><td class="mono">gemini-3.5-flash</td><td>flash</td><td class="num mono">$0.75 / $3.75</td><td class="num mono">$0.9790</td></tr><tr><td class="mono">gemini-3.8-flash</td><td>flash</td><td class="num mono">$0.75 / $3.75</td><td class="num mono">$232.4635</td></tr><tr><td class="mono">gemini-4-hydrogen</td><td>gemini-4-fast</td><td class="num mono">$1.50 / $7.50</td><td class="num mono">$57.9650</td></tr><tr><td class="mono">gemma-4-31b-it</td><td>gemma-4-open</td><td class="num mono">$0.30 / $1.50</td><td class="num mono">$1.4110</td></tr><tr><td class="mono">gemini-4-neon</td><td>gemini-4-mid</td><td class="num mono">$3.00 / $15.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-4-argon</td><td>gemini-4-flagship</td><td class="num mono">$4.00 / $20.00</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">gemini-4-carbon</td><td>gemini-4-flagship</td><td class="num mono">$4.00 / $20.00</td><td class="num mono">$35.3010</td></tr><tr><td class="mono">deepseek-v4</td><td>external-eval</td><td class="num mono">$0.55 / $2.19</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">deepseek-v4-reasoner</td><td>external-eval</td><td class="num mono">$0.55 / $2.19</td><td class="num mono">$0.0000</td></tr><tr><td class="mono">deepseek-v4-pro</td><td>external-eval-flagship</td><td class="num mono">$0.66 / $1.98</td><td class="num mono">$6.1212</td></tr>
               </tbody>
             </table>
           </div>
@@ -12447,7 +13218,7 @@ obs:  &quot;unknown tool &#x27;finish\n&lt;ctrl95&gt;&#x27;; valid tools: [&#x27
     </article>
   </div>
 </section></div></details>
-      <p class="notebook-meta">Telemetry generated 2026-12-19 23:01:14 UTC · Recorded API spend $334.20 of $70,000 · gs***@gmail.com</p>
+      <p class="notebook-meta">Telemetry generated 2026-12-20 09:06:06 UTC · Recorded API spend $334.61 of $70,000 · gs***@gmail.com</p>
     </section>
   </main>
   <nav class="slide-controls" aria-label="Presentation controls" hidden>
