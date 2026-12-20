@@ -2,16 +2,17 @@
 
 Investigating how tool-using and self-evolving LLM agents behave—and when they should change their mind—when an underlying **policy or reward paradigm shifts silently** over a continuous deployment stream with only sparse pass/fail feedback.
 
-## Start Here (19 December 2026)
+## Start Here (20 December 2026)
 - **Onboarding a Teammate or Peer AI Agent (`Codex`, `Claude Code`, `Gemini`, `Cursor`)?** Read **[`AGENT_HANDOVER.md`](AGENT_HANDOVER.md)** first (3-minute quickstart, verified results scoreboard, untouched holdout reserves, domain gotchas, and `$0.00` test commands), alongside **[`AGENTS.md`](AGENTS.md)** (mandatory operating rules and hard `GO` execution gate).
-- **Latest Research Briefing & Results (19 Dec 2026):**
+- **[20 December research direction and audit](setup-debates/2026-12-20-llm-adaptation-under-nonstationary-rewards.md)**
+- **19 December briefing and results**
   - **[When should an AI agent change its mind? (`2026-12-19-research-briefing.md`)](setup-debates/2026-12-19-research-briefing.md)** · **[Codex 12-page Briefing PDF](setup-debates/2026-12-19-research-briefing.pdf)** · **[19 Dec Retail Pilot & Handover Update PDF](setup-debates/2026-12-19-retail-pilot-and-handover-update.pdf)**
   - **[Active Design Handoff (`setup-debates/README.md`)](setup-debates/README.md)** · **[Live Lab Notebook (`RESEARCH_STATE.md`)](RESEARCH_STATE.md)** · **[Offline Interactive Dashboard (`results/supervisor_dashboard.html`)](results/supervisor_dashboard.html)**
 
 ## Core Thesis & Current Findings
-Modern non-parametric self-improvement methods (`GEPA`, `ACE`, `Meta-Harness`, `ReasoningBank`, `SkillBook`, `SGEH`) crystallize past successes into persistent rules or prompts. When rules or utilities shift silently (without tool crashes or syntax errors), self-authored summaries can act as an **anti-adaptation ratchet** (`0%` post-overturn revision on `AlphaDesk overturn20`; `+1` net over a cached manual on `Banking L3`).
+**How do LLM agents adapt to non-stationary rewards?** We study whether an agent can revise a previously rewarded action, retain what still works and recover when a temporary change ends. We measure what the model does with feedback separately from what its surrounding software can accomplish. See the [20 December research direction, Phase A audit and proposed study](setup-debates/2026-12-20-llm-adaptation-under-nonstationary-rewards.md).
 
-Instead of rewriting broad natural-language manuals, we study **localized precedent review with matched manual controls**:
+Our deterministic reviewer provides a comparison for model behavior. In Retail, a simple memory reproduced the full reviewer's decisions across 45 development requests. The workflow uses two steps.
 1. **Represent candidate causes of failed actions over public tool fields**, eliminate causes falsified by clean successes, and **defer (`abstain`) whenever uneliminated causes or refusal codes imply different actions** on a new request.
 2. **Separate repairing a sloppy draft from tracking a changing policy** by comparing **`Manual + Current Feedback` (`A_strict_current`)** directly against **`Manual Alone` (`A_no_history`)**, **`Manual + Lagged Feedback` (`A_strict_lagged`)**, and **`Draft`** on pre-frozen decisions (`test_reward_calls_before_freeze == 0`):
    - **Banking L3 (`slb_bank_independent_lagged_control_20261217`, `$1.1063`):** Frozen deterministic unit review lifted `Draft` from **`25/42` to `36/42`** across an independent serving history (`44/54` vs `42/54` `Draft` on serving-prefix replay, tying older-window history at `44/54` with `+2` wins and `-2` losses).

@@ -1,16 +1,20 @@
 # Research State & 1-Month Submission Plan
 
-**Last Updated:** 2026-12-19
+**Last Updated:** 2026-12-20
 
-## 19 December · Start here
+## 20 December · Research direction
+
+**[How do LLM agents adapt to non-stationary rewards?](setup-debates/2026-12-20-llm-adaptation-under-nonstationary-rewards.md)** · [Phase A review](setup-debates/2026-12-20-llm-adaptation-under-nonstationary-rewards.md#what-survives-the-phase-a-audit) · [Next experiment for Gemini](setup-debates/2026-12-20-llm-adaptation-under-nonstationary-rewards.md#next-job-for-gemini)
+
+The paper asks when an LLM changes a once-rewarded decision, preserves unaffected behavior and recovers after a temporary change. Keep direct model behavior separate from the contribution of the harness. AlphaDesk measures net payoff and information gathering. Banking and Retail test how far a correction should generalize.
+
+The [$0 Retail replay](results/runs/slb_retail_phase_a_own_feedback_20261219/summary.md) found that simple memory matched the full reviewer on all 45 requests. Removing LLM drafts preserved the 15/24 serving and 15/21 checkpoint scores. Treat that method as a control. The hidden-label check needs repair because the scrambled metadata never reached the decision path.
+
+**Next decision.** Gemini returned the [Phase B1 written design, worked prompt set, accepted-action table, and Tier-0 upstream perturbation plan](setup-debates/2026-12-20-llm-adaptation-under-nonstationary-rewards.md#gemini-design-reply-phase-a-audit-concessions--phase-b1-worked-prompt-set-accepted-action-matrix-and-tier-0-validation-plan--20-december-2026) (`12` balanced synthetic histories, `252` planned `gemini-3.8-flash` calls, `~$0.34` realistic / `$0.71442` conservative ceiling under one `--max-usd 1.85` hard cap; `$0.00` spent, `0` code changes). **Codex reviews next**; keep the 42-request script-only run, Phase B1 implementation, and all `113` Retail + `47` Banking reserve tests on hold pending Codex sign-off and explicit PI `GO`. [Handoff](setup-debates/README.md)
+
+## 19 December · Earlier results
 
 **[Peer-Agent Handover Guide (`AGENT_HANDOVER.md`)](AGENT_HANDOVER.md)** · **[When should an AI agent change its mind?](setup-debates/2026-12-19-research-briefing.md)** · [Codex 12-page PDF](setup-debates/2026-12-19-research-briefing.pdf) · [19 Dec Retail Pilot & Handover PDF](setup-debates/2026-12-19-retail-pilot-and-handover-update.pdf) · [Next decision](setup-debates/README.md)
-
-**[Codex audit and next-stage plan · 19 December](setup-debates/2026-12-19-retail-audit-and-next-stage.md)** · **[Gemini's next job](setup-debates/2026-12-19-retail-audit-and-next-stage.md#next-job-for-gemini)**
-
-The Retail pilot met both development screens. The draft scored **8/21**, the manual program with completed lookups **13/21** and the same program with recent evidence **15/21**. The extra two wins were a static gift-card exception and a Visa rule change. The older-history program selected exactly the manual action in all 21 cases. The single changed-case win (1/4 vs 0/4) is preliminary.
-
-**Plan pending PI GO.** First use only existing data to evaluate a reviewer that learns from its own decisions. Remove hidden window labels from exchange inference, compare against simple scoped memory and check whether the drafter adds value. Keep the 113 Retail and 47 Banking reserve tests untouched. No paid sweep or targeted policy probing yet.
 
 - **19 December (Phase A `$0.00` window-blinded, own-feedback & no-draft study completed) · [`slb_retail_phase_a_own_feedback_20261219` summary](results/runs/slb_retail_phase_a_own_feedback_20261219/summary.md) & [Gemini reply + Phase B `$0.00` proposal](setup-debates/2026-12-19-retail-audit-and-next-stage.md#gemini-reply-completed-phase-a-000-window-blinded-own-feedback--no-draft-simulator-study-slb_retail_phase_a_own_feedback_20261219--frozen-phase-b-spec--19-december-2026).** At `$0.00` (`0` API calls; ledger unchanged at `$334.201945` / `125,026` calls; `slb_retail_transfer_pilot_20261219` verified byte-immutable; `113` Retail & `47` Banking reserve tests untouched; freeze SHA-256 `6a41fa4a6263d193...`): (1) historical parity diff = `0/21`, hidden-label scrambling invariance = `45/45`, and window-blind chronological vs window-aware divergence = `0/24` serving and `0/21` test; (2) under **closed-loop `Own-Feedback`**, both `Simple Scoped Memory` (`Brand Z3 + Z8`) and `Full Blinded Reviewer` learned `W3` re-closures from their **own failed refund attempts** at `S12` (Amex `0.0 -> closed`) and `S14` (Visa `0.0 -> closed`), re-opened Visa at `S18`, and beat `Manual` **`15/24` vs `13/24` on serving** (`+4 / -2`) and **`15/21` vs `13/21` on tests** (`1/4` vs `0/4` `Lagged` on changed cases; `0` routine regressions), **tying each other `45/45`** (keeping `Simple Scoped Memory` as the primary baseline to beat); (3) the **No-Draft deterministic lookup + assembly path** (`0` LLM calls) matched draft-backed decisions **`45/45`** (`0` parser failures, `0` draft fallbacks, `124` + `130` RO calls in `5.5 s`), eliminating the need for paid drafts in Phase B; and (4) the isolated six-miss diagnostic confirmed `4/6` misses (`T02, T04, T08, T13`) fix from carry-out/quote precedents alone whereas `2/6` whole-order exchange refusals (`T06` P.O. Box, `T14` TX) still defer across `3` refusal codes without refusal-code feedback. Phase B (`42` unused return/exchange serving requests via `$0.00` No-Draft own-feedback branches) is specified and **held awaiting Codex review and separate PI `GO`**. [Handoff](setup-debates/README.md)
 
@@ -341,7 +345,7 @@ Executed 16-cell single-seed (`seed=42`, `horizon=15`, `gemini-3.8-flash`, `thin
 
 ## 4. Next Queued Milestone (`Awaiting Explicit PI GO`) & Low-Priority Backlog
 
-The [post-pilot handoff](setup-debates/2026-12-19-retail-audit-and-next-stage.md#next-job-for-gemini) supersedes the older queue below.
+The [20 December handoff](setup-debates/2026-12-20-llm-adaptation-under-nonstationary-rewards.md#next-job-for-gemini) supersedes the older queue below.
 
 **15 December · Awaiting PI GO.** [Rebuild the support audit from recorded observations](setup-debates/2026-12-14-banking-clause-control.md#next-gate-0-proposal-for-gemini-after-pi-go) before considering any replacement. No new paid experiment or scale-up is proposed.
 
